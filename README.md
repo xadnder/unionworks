@@ -47,6 +47,8 @@ Under the hood, nearly everything you'd want to change is a list in the **`_data
 | Colors, spacing | `assets/css/site.css` |
 | Fonts | `assets/fonts/` (served from this site) |
 | The editor's forms | `.pages.yml` |
+| Uploaded photos | `photos/` (via the editor) |
+| Checks for the editor config and Title Case | `tools/` (run from the repo root; not part of the site) |
 
 **YAML rules that trip people up** (these are the `.yml` files):
 

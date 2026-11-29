@@ -11,7 +11,8 @@ layout: default
 <!-- Banner -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-photo">
-    <img src="{{ hero.photo }}" alt="" fetchpriority="high" style="object-position: {{ hero.photo_focus | default: 'center center' }}">
+    {%- comment -%} Photo source and framing rules: _includes/photo-src.html, photo-pos.html {%- endcomment %}
+    <img src="{% include photo-src.html item=hero %}" alt="" fetchpriority="high" style="object-position: {% include photo-pos.html item=hero %}">
   </div>
   <div class="wrap">
     <div class="hero-inner">
@@ -72,7 +73,7 @@ layout: default
     <div class="news-grid">
       {%- for n in home.news limit:3 %}
       <a class="card{% if forloop.first %} lead{% endif %}" href="{% include href.html url=n.url %}">
-        <div class="ph"><img src="{{ n.photo }}" alt="{{ n.alt }}" loading="lazy"{% if n.photo_focus %} style="object-position: {{ n.photo_focus }}"{% endif %}></div>
+        <div class="ph"><img src="{% include photo-src.html item=n %}" alt="{{ n.alt }}" loading="lazy" style="object-position: {% include photo-pos.html item=n %}"></div>
         <div class="body">
           <span class="eyebrow">{{ n.tag }}</span>
           <h3>{{ n.title }}</h3>

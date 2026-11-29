@@ -39,7 +39,7 @@ GitHub repo ──push──▶ GitHub Pages runs Jekyll ──▶ static site a
 - **Hosting:** GitHub Pages (free, proprietary). Domain: itsmyunion.org (prototype, not the official site).
 - **Editor:** Pages CMS hosted app (MIT-licensed code; hosted service run by its maintainers).
 - **Fonts:** served from this repo (`assets/fonts/`, SIL Open Font License). No Google Fonts.
-- **Images:** hot-linked from ofnhp.aft.org, plus public-domain images from Wikimedia Commons where a story has no photo (DECISIONS D-8).
+- **Images:** either uploaded through the editor into `photos/` (served by this site) or hot-linked by address, from ofnhp.aft.org or elsewhere, including public-domain images from Wikimedia Commons (D-8, D-15).
 
 ## Brand
 
@@ -52,6 +52,7 @@ OFNHP style guide, Local Colors: OFNHP Red #E52B28, Charcoal #58595B, White, Cer
 - **The staffing rule for Kaiser inpatient Techs, Lab Pros and Pros is unconfirmed.** `_data/staffing.yml` copies the live page's 2024 notice (they use ADO). Confirm before anyone relies on it.
 - **Saving in the editor strips `#` comments from data files.** Guidance for editors lives in `.pages.yml` descriptions; reasoning lives in DECISIONS.md.
 - **The Pages CMS config is checked mechanically, not in the live editor.** Every data key maps to a field and every value passes its field's rules (checked 2026-11-28). It hasn't been opened in app.pagescms.org yet, and nested lists (leadership: employer → worksite → unit → vice chairs) are the part most likely to need adjustment.
+- **Photo uploads are untested in the live editor.** The upload box, the "Keep in view" dropdown and the photo rules were checked by building pages with test data for every combination (2026-11-28), not by uploading through app.pagescms.org. The leadership headshot fields are reused building blocks nested inside another building block; the docs say nesting works, but this exact arrangement hasn't been opened in the editor.
 - **Not tested with a real Jekyll build before the first push.** The templates were rendered with LiquidJS in Jekyll-compatible mode and checked at desktop and phone widths. The first GitHub Pages build is the real test; check the Actions tab.
 - **Not the live site.** Members don't know this exists. It is a prototype and a reference for the StateWeb version (see the StateWeb kit and setup guide from 2026-11-22).
 

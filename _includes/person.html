@@ -7,13 +7,16 @@
   below: line under the name (board position), optional
   rank:  "chair" or "vice" — sets the left accent so chairs read first
   size:  "lg" for the executive officers
-  A headshot shows only if the person has a photo; there's no placeholder.
+  A headshot shows only if the person has a photo (uploaded or by address;
+  see _includes/photo-src.html); there's no placeholder.
 {%- endcomment -%}
 {%- assign p = include.person -%}
 {%- assign first = p.name | split: " " | first -%}
 <article class="person{% if include.size == 'lg' %} person--lg{% endif %}{% if include.rank %} person--{{ include.rank }}{% endif %}">
-  {%- if p.photo %}
-  <img class="photo" src="{{ p.photo }}" alt="Photo of {{ p.name }}" loading="lazy">
+  {%- capture photo_src %}{% include photo-src.html item=p %}{% endcapture %}
+  {%- assign photo_src = photo_src | strip %}
+  {%- if photo_src != "" %}
+  <img class="photo" src="{{ photo_src }}" alt="Photo of {{ p.name }}" loading="lazy" style="object-position: {% include photo-pos.html item=p %}">
   {%- endif %}
   <div class="person__text">
     {%- if include.above %}<span class="person__unit">{{ include.above }}</span>{% endif %}

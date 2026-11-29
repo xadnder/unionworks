@@ -1,0 +1,27 @@
+{%- comment -%}
+  Prints which part of a photo stays in view when its frame crops it
+  (a CSS object-position). Usage: style="object-position: {% include photo-pos.html item=n %}"
+  WHY no real cropping: each photo shows in several shapes (wide banner on
+  desktop, tall on phones; card strips), so the site keeps a chosen point in
+  view instead of cutting one fixed crop.
+  Order of precedence:
+    1. photo_focus    (advanced: exact percentages, e.g. "70% 60%")
+    2. photo_position (the "Keep in view" dropdown: nine plain choices)
+    3. center
+{%- endcomment -%}
+{%- assign i = include.item -%}
+{%- if i.photo_focus and i.photo_focus != "" -%}
+{{ i.photo_focus }}
+{%- else -%}
+{%- case i.photo_position -%}
+{%- when "Top left" -%}left top
+{%- when "Top" -%}center top
+{%- when "Top right" -%}right top
+{%- when "Left" -%}left center
+{%- when "Right" -%}right center
+{%- when "Bottom left" -%}left bottom
+{%- when "Bottom" -%}center bottom
+{%- when "Bottom right" -%}right bottom
+{%- else -%}center center
+{%- endcase -%}
+{%- endif -%}

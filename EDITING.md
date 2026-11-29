@@ -43,10 +43,34 @@ Every **Save** goes live about **one minute** later.
 - **Anything that stands alone uses Title Case:** headings, card titles, news headlines, menu items, buttons and link wording ("Choose Your Employer →"). Capitalize every word except *a, an, the, and, or, for, to, of, in, on, at, by*, unless it's the first or last word: "Benefits Come With Membership", "Stronger Together, Safer for Patients". Keep acronyms and web addresses as they are (OFNHP, KSMC, ofnhp.aft.org). **Full sentences stay in sentence case:** summaries, descriptions, and links inside a sentence.
 
 - **News:** keep three cards, newest first. Write the summary yourself and end on a full sentence.
-- **Photos:** paste the photo's address from ofnhp.aft.org (right-click the photo, then *Copy image address*). Always fill in the photo description: say what's in the picture, not the file name.
+- **Photos:** see *Photos* below. Always fill in the photo description: say what's in the picture, not the file name.
 - **Urgent campaigns:** only for something members must act on now, like a vote or a deadline. If everything is urgent, nothing stands out.
 - **Leadership:** each bargaining unit has one **Chair** and any number of **Vice chairs**; the page always shows the chair first. For an empty seat, tick **Open seat** and leave the name blank. It moves to the "Open seats" box automatically.
 - **Links:** start with `https://`, or with `/` for a page on this site (`/staffing/`). The box won't save anything else.
+
+### Photos
+
+Photos appear in the **homepage banner**, the **news cards**, and as optional **headshots** on the Leadership page.
+
+**Adding a photo: two ways** (if both are filled, the upload is used):
+1. **Upload a photo:** click the upload box and choose a file from your computer or phone, or pick one uploaded before. Uploads are saved into the site's `photos/` folder.
+2. **…or paste a photo address:** any image on the web. On ofnhp.aft.org, right-click the photo → *Copy image address*.
+
+**Size before uploading:** photos straight off a phone are often 4–8 MB and make the page slow on phones. Shrink them first: about **2000 px wide** for the banner, **1200 px** for news, **600 px square** for headshots. (Mac: open in Preview → *Tools → Adjust Size*. Windows: open in Photos → *… → Resize image*.)
+
+**Framing ("Keep in view"):** the site doesn't cut a fixed crop, because the same photo shows in different shapes:
+
+| Where | On a computer | On a phone |
+|---|---|---|
+| Homepage banner | a wide strip | a tall slice |
+| News cards | a short wide strip | a 16:10 rectangle |
+| Headshots | a circle | a circle |
+
+So you choose **which part must stay visible**, and the site keeps it in view in every shape. Pick from **Keep in view**: Center suits most photos; choose *Top* for faces near the top, *Right* if the action is on the right, and so on. After saving, check the page **on a computer and on a phone**.
+
+**Exact position (advanced):** if none of the nine choices is quite right, type two percentages: first left→right, then top→bottom. `50% 50%` is the center, `70% 60%` is a bit right of center and a bit low. Leave it blank to use the dropdown; when filled, it overrides the dropdown.
+
+**Old uploads** stay in `photos/` even after you stop using them. Delete unused ones now and then from the Media section of Pages CMS.
 
 ### If something looks wrong
 

@@ -113,3 +113,15 @@
 **Why:** Joshua spotted "Become a member" on a button next to "Become a Member" in the menu, two names for the same page. One rule ("if it stands alone, Title Case") is also easier for editors than separating titles from buttons.
 
 **Supersedes the part of D-13** that kept buttons and "go" links in sentence case.
+
+### D-15 · 2026-11-28 · Photos: upload or address; framing by "Keep in view"
+
+**Decision:** Every photo spot (banner, news cards, headshots) takes an uploaded photo (saved into `photos/` by Pages CMS) **or** a photo address from anywhere. If both are filled, the upload wins. Framing uses a nine-choice "Keep in view" dropdown; an optional exact-percentages box (the old `photo_focus`) overrides it; with neither, the photo is centered.
+
+**Why:** Editors need to use their own photos, not only ones already on ofnhp.aft.org (Joshua: "photos shouldn't only have to be uploaded"). A focal point instead of a fixed crop, because each photo shows in several shapes (wide banner on desktop, tall on phones, card strips, circles); one fixed crop would cut faces in another shape. Pages CMS has no cropping tool, so a dropdown of plain choices replaces guessing percentages.
+
+**Design notes:** The address box keeps its old field name (`photo`), so existing data needed no migration, and the old `photo_focus` values (banner `70% 60%`, courthouse `center 35%`) keep working as the advanced override. The rules live in two small includes, `_includes/photo-src.html` and `_includes/photo-pos.html`, so every page applies them the same way.
+
+**Narrows D-3:** uploaded photos are hosted by this site. Hot-linking still works for anything pasted by address.
+
+**Cost:** the repo grows with uploads. Guarded by a size guideline in EDITING.md (about 2000 px wide), not by automation; add an image-shrinking workflow only if oversized uploads become a problem.
