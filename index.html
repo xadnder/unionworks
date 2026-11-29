@@ -19,8 +19,8 @@ layout: default
       <h1 id="hero-title">{{ hero.headline }}</h1>
       <p>{{ hero.text }}</p>
       <div class="hero-ctas">
-        <a class="btn btn-white" href="{{ site.data.site.join_url }}">Become a member</a>
-        <a class="btn btn-ghost" href="https://ofnhp.aft.org/learn-about-how-our-union-works">How our union works</a>
+        <a class="btn btn-white" href="{{ site.data.site.join_url }}">Become a Member</a>
+        <a class="btn btn-ghost" href="https://ofnhp.aft.org/learn-about-how-our-union-works">How Our Union Works</a>
       </div>
     </div>
   </div>
@@ -46,7 +46,7 @@ layout: default
   <div class="wrap">
     <div class="section-head">
       <div><span class="eyebrow">Right now</span><h2 id="camp-title">Active Campaigns</h2></div>
-      <a class="more" href="https://ofnhp.aft.org/bargaining-updates-2">All bargaining updates →</a>
+      <a class="more" href="https://ofnhp.aft.org/bargaining-updates-2">All Bargaining Updates →</a>
     </div>
     <div class="camp-grid">
       {%- for c in home.campaigns %}
@@ -54,7 +54,7 @@ layout: default
         <span class="chip{% if c.urgent %} live{% endif %}">{{ c.label }}</span>
         <h3>{{ c.title }}</h3>
         <p>{{ c.text }}</p>
-        <span class="camp-go">{{ c.action | default: "Read more" }} →</span>
+        <span class="camp-go">{{ c.action | default: "Read More" }} →</span>
       </a>
       {%- endfor %}
     </div>
@@ -67,7 +67,7 @@ layout: default
   <div class="wrap">
     <div class="section-head">
       <div><span class="eyebrow">News</span><h2 id="news-title">Latest From OFNHP</h2></div>
-      <a class="more" href="https://ofnhp.aft.org/news">All news →</a>
+      <a class="more" href="https://ofnhp.aft.org/news">All News →</a>
     </div>
     <div class="news-grid">
       {%- for n in home.news limit:3 %}
@@ -77,7 +77,7 @@ layout: default
           <span class="eyebrow">{{ n.tag }}</span>
           <h3>{{ n.title }}</h3>
           <p>{{ n.summary }}</p>
-          <span class="read">{% if forloop.first %}Read the details{% else %}Read more{% endif %} →</span>
+          <span class="read">{% if forloop.first %}Read the Details{% else %}Read More{% endif %} →</span>
         </div>
       </a>
       {%- endfor %}
@@ -93,7 +93,7 @@ layout: default
       <h2 id="staff-title">Short-Staffed, Missed a Break, or Mandated to Stay?</h2>
       <p>Report it. Every report builds the record the union uses to enforce staffing standards. Pick your workplace and we'll send you to the right form.</p>
     </div>
-    <a class="btn btn-white" href="{{ '/staffing/' | relative_url }}">Report unsafe staffing</a>
+    <a class="btn btn-white" href="{{ '/staffing/' | relative_url }}">Report Unsafe Staffing</a>
   </div>
 </section>
 
@@ -102,7 +102,7 @@ layout: default
   <div class="wrap">
     <div class="section-head">
       <div><span class="eyebrow">Get involved</span><h2 id="inv-title">The Union Is Us</h2></div>
-      <a class="more" href="https://ofnhp.aft.org/events-calendar">Events calendar →</a>
+      <a class="more" href="https://ofnhp.aft.org/events-calendar">Events Calendar →</a>
     </div>
     <div class="inv-grid">
       {%- for i in home.involved %}
@@ -117,7 +117,7 @@ layout: default
   <div class="wrap">
     <div class="section-head">
       <div><span class="eyebrow">For members</span><h2 id="res-title">Member Resources</h2></div>
-      <a class="more" href="https://ofnhp.aft.org/resources">All resources →</a>
+      <a class="more" href="https://ofnhp.aft.org/resources">All Resources →</a>
     </div>
     <ul>
       {%- for r in home.resources %}
@@ -132,6 +132,6 @@ layout: default
   <div class="wrap">
     <h2 id="join-title">Stronger Together, Safer for Patients</h2>
     <p>Membership is how we win fair contracts, safe staffing and a voice in the decisions that affect our patients. Know your rights and join your coworkers.</p>
-    <a class="btn btn-white" href="{{ site.data.site.join_url }}">Become a member</a>
+    <a class="btn btn-white" href="{{ site.data.site.join_url }}">Become a Member</a>
   </div>
 </section>

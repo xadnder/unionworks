@@ -25,15 +25,15 @@ groups:
         for: "All members"
         summary: "If you face a claim or charge arising from your work, AFT's group plan helps with legal defense costs and court judgments. OFNHP buys it on members' behalf; limits and exclusions are in the brochure."
         links:
-          - { title: "Program brochure (PDF)", url: "https://ofnhp.aft.org/sites/default/files/article_pdf_files/2017-12/oli_plan-info_2016.pdf" }
-          - { title: "Member claim form (PDF)", url: "https://ofnhp.aft.org/sites/default/files/article_pdf_files/2017-12/oliclaimsform-johnseastern_2016.pdf" }
+          - { title: "Program Brochure (PDF)", url: "https://ofnhp.aft.org/sites/default/files/article_pdf_files/2017-12/oli_plan-info_2016.pdf" }
+          - { title: "Member Claim Form (PDF)", url: "https://ofnhp.aft.org/sites/default/files/article_pdf_files/2017-12/oliclaimsform-johnseastern_2016.pdf" }
         details: "https://ofnhp.aft.org/member-benefits/occupational-liability-insurance-program"
 
       - title: "AFT+ Member Discounts and Services"
         for: "All members"
         summary: "As an AFT member you can use AFT+ programs: discounts and services for union members."
         links:
-          - { title: "See AFT member benefits", url: "https://www.aft.org/member-benefits" }
+          - { title: "See AFT Member Benefits", url: "https://www.aft.org/member-benefits" }
 
   - name: "For Kaiser Permanente Members"
     benefits:
@@ -42,14 +42,14 @@ groups:
         summary: "Money for professional education beyond KP Tuition Reimbursement: travel, meals, childcare, licensure fees, memberships, publications and materials. No manager approval needed. Submit within 2 months of the expense."
         highlight: "$1,200 a year at 1.0 FTE · up to $1,200 rolls over"
         links:
-          - { title: "Read the full guide", url: "https://ofnhp.aft.org/member-benefits/guide-pro-ed-fund" }
-          - { title: "Find your contract (Article 9)", url: "/contracts/" }
+          - { title: "Read the Full Guide", url: "https://ofnhp.aft.org/member-benefits/guide-pro-ed-fund" }
+          - { title: "Find Your Contract (Article 9)", url: "/contracts/" }
 
       - title: "Emergency Dental Reimbursement"
         for: "Kaiser Members"
         summary: "Paid an extra copay for emergency dental care? You may be able to get it reimbursed. The instructions walk you through the process."
         links:
-          - { title: "Reimbursement instructions (PDF)", url: "https://ofnhp.aft.org/files/dental_reimbursement_instructions.pdf" }
+          - { title: "Reimbursement Instructions (PDF)", url: "https://ofnhp.aft.org/files/dental_reimbursement_instructions.pdf" }
         details: "https://ofnhp.aft.org/member-benefits/kaiser-emergency-dental-benefit"
 
 # The "not a member yet?" panel at the bottom.

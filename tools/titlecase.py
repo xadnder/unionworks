@@ -11,6 +11,8 @@ def _word(w, force):
     if not core: return w
     if any(c.isupper() for c in core[1:]) or core.isupper() and len(core) > 1:
         return w                                        # acronym / brand: keep
+    if "." in core or "@" in core or core[0].isdigit():
+        return w                                        # web address, email, number: keep
     if "-" in core:
         return "-".join(_word(p, True) for p in w.split("-"))
     if not force and core.lower() in SMALL:
@@ -43,6 +45,11 @@ if __name__ == "__main__":
       "St. Charles (Bend)": "St. Charles (Bend)",
       "The union is us": "The Union Is Us",
       "Page not found": "Page Not Found",
+      "Search the current site, ofnhp.aft.org": "Search the Current Site, ofnhp.aft.org",
+      "See what's in the TA": "See What's in the TA",
+      "Open the packet (PDF)": "Open the Packet (PDF)",
+      "Call (503) 657-9974": "Call (503) 657-9974",
+      "Full details on the current site →": "Full Details on the Current Site →",
       "Adventist Health Columbia Gorge (The Dalles)": "Adventist Health Columbia Gorge (The Dalles)",
     }
     bad = [(k, title_case(k), v) for k, v in tests.items() if title_case(k) != v]

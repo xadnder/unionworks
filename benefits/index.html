@@ -27,7 +27,7 @@ description: "OFNHP member benefits: liability insurance, AFT+ discounts, the Pr
         <a class="{% if forloop.first %}btn btn-red btn-sm{% else %}benefit__link{% endif %}" href="{% include href.html url=l.url %}">{{ l.title }}</a>
         {%- endfor %}
       </div>
-      {%- if b.details %}<a class="benefit__details" href="{{ b.details }}">Full details on the current site →</a>{% endif %}
+      {%- if b.details %}<a class="benefit__details" href="{{ b.details }}">Full Details on the Current Site →</a>{% endif %}
     </article>
     {%- endfor %}
   </div>
@@ -42,8 +42,8 @@ description: "OFNHP member benefits: liability insurance, AFT+ discounts, the Pr
     <p>{{ B.join.text }}</p>
   </div>
   <div class="neo-help__actions">
-    <a class="btn btn-red" href="{{ B.join.form_url }}">Fill out the membership form</a>
-    <a class="btn btn-outline" href="{{ B.join.rights_url }}">Know your rights</a>
+    <a class="btn btn-red" href="{{ B.join.form_url }}">Fill Out the Membership Form</a>
+    <a class="btn btn-outline" href="{{ B.join.rights_url }}">Know Your Rights</a>
   </div>
 </aside>
 {%- endif %}

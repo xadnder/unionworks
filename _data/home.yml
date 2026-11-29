@@ -6,10 +6,10 @@
 # The four reasons members visit. "icon" must be one of:
 # contract, staffing, steward, grievance (drawn in _includes/icon.html).
 tasks:
-  - { icon: contract,  title: "Find My Contract",       url: "/contracts/", text: "Your contract, wage scale and side letters, by employer.", go: "Choose your employer" }
-  - { icon: staffing,  title: "Report Unsafe Staffing", url: "/staffing/",  text: "Short-staffed, missed breaks or mandatory overtime? Document it.", go: "Pick your form" }
-  - { icon: steward,   title: "Find My Steward",        url: "https://ofnhp.aft.org/steward-roster", text: "A trained coworker who can answer questions and back you up.", go: "See the roster" }
-  - { icon: grievance, title: "File a Grievance",       url: "https://ofnhp.aft.org/grievance-form", text: "Think your contract was violated? Start the process here.", go: "Open the form" }
+  - { icon: contract,  title: "Find My Contract",       url: "/contracts/", text: "Your contract, wage scale and side letters, by employer.", go: "Choose Your Employer" }
+  - { icon: staffing,  title: "Report Unsafe Staffing", url: "/staffing/",  text: "Short-staffed, missed breaks or mandatory overtime? Document it.", go: "Pick Your Form" }
+  - { icon: steward,   title: "Find My Steward",        url: "https://ofnhp.aft.org/steward-roster", text: "A trained coworker who can answer questions and back you up.", go: "See the Roster" }
+  - { icon: grievance, title: "File a Grievance",       url: "https://ofnhp.aft.org/grievance-form", text: "Think your contract was violated? Start the process here.", go: "Open the Form" }
 
 # Active campaigns: retire one when the fight ends.
 # label:  the small badge, e.g. "Bargaining", "In court", "Vote now".
@@ -23,22 +23,22 @@ tasks:
 #     live site yet. Update this card when it is.
 campaigns:
   - title: "Kaiser Northwest Jobs"
-    label: "In court"
+    label: "In Court"
     urgent: false
     text: "We've asked a federal court to stop Kaiser moving about 50 local patient-care jobs to Georgia."
-    action: "Read about the injunction"
+    action: "Read About the Injunction"
     url: "https://ofnhp.aft.org/news/ofnhp-files-federal-injunction-against-kaisers-layoffs"
   - title: "PeaceHealth Southwest Pros"
     label: "Bargaining"
     urgent: false
     text: "Nearly 250 professionals fighting for a fair first contract."
-    action: "Follow bargaining"
+    action: "Follow Bargaining"
     url: "https://ofnhp.aft.org/bargaining-updates/phsw-pro-bargaining-central-0"
   - title: "Legacy Meridian Park Techs"
-    label: "TA reached"
+    label: "TA Reached"
     urgent: false
     text: "Raises of 3–9%, daily overtime restored and a new Labor Management Committee."
-    action: "See what's in the TA"
+    action: "See What's in the TA"
     url: "https://ofnhp.aft.org/news/whats-legacy-meridian-park-2026-tentative-agreement"
 
 # News cards: newest first; the first one shows larger. Keep it to three.

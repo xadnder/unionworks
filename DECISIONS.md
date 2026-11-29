@@ -105,3 +105,11 @@
 **Why:** Chosen by Joshua. Menu items count as titles because they're page names.
 
 **Tool:** the rule is written down in `tools/titlecase.py` (not part of the site build) with test cases; the editor's title fields carry it as help text.
+
+### D-14 · 2026-11-28 · Title Case extends to buttons and standalone links
+
+**Decision:** Buttons and standalone links ("Become a Member", "All News →", "Choose Your Employer →") use the same Title Case rule as titles. Only full sentences (summaries, descriptions, links inside a sentence) stay in sentence case. Web addresses, email addresses and numbers are left as written.
+
+**Why:** Joshua spotted "Become a member" on a button next to "Become a Member" in the menu, two names for the same page. One rule ("if it stands alone, Title Case") is also easier for editors than separating titles from buttons.
+
+**Supersedes the part of D-13** that kept buttons and "go" links in sentence case.

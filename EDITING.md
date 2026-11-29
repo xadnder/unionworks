@@ -40,7 +40,7 @@ Every **Save** goes live about **one minute** later.
 
 ### House rules
 
-- **Titles use Title Case.** Capitalize every word except *a, an, the, and, or, for, to, of, in, on, at, by*, unless it's the first or last word: "Benefits Come With Membership", "Stronger Together, Safer for Patients". Keep acronyms as they are (OFNHP, KSMC). This applies to headings, card titles, news headlines and menu items, **not** to descriptions or button text ("Choose your employer →").
+- **Anything that stands alone uses Title Case:** headings, card titles, news headlines, menu items, buttons and link wording ("Choose Your Employer →"). Capitalize every word except *a, an, the, and, or, for, to, of, in, on, at, by*, unless it's the first or last word: "Benefits Come With Membership", "Stronger Together, Safer for Patients". Keep acronyms and web addresses as they are (OFNHP, KSMC, ofnhp.aft.org). **Full sentences stay in sentence case:** summaries, descriptions, and links inside a sentence.
 
 - **News:** keep three cards, newest first. Write the summary yourself and end on a full sentence.
 - **Photos:** paste the photo's address from ofnhp.aft.org (right-click the photo, then *Copy image address*). Always fill in the photo description: say what's in the picture, not the file name.
