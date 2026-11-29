@@ -1,0 +1,91 @@
+---
+layout: page
+title: "Photo Framer"
+eyebrow: "Editor tool"
+lede: "Check how a photo will look everywhere it appears, pick the part that must stay visible, and get a resized copy ready to upload."
+description: "A tool for OFNHP site editors to frame photos."
+robots: "noindex, nofollow"
+scripts: ["photo-framer.js"]
+---
+{%- comment -%}
+  Editor tool, not linked from the menus. Everything runs in the browser:
+  photos are never sent anywhere. Logic: assets/js/photo-framer.js.
+  The preview shapes there copy the site's real photo frames; if those
+  change in assets/css/site.css, update SHAPES in the script to match.
+{%- endcomment -%}
+<div class="framer" id="framer">
+
+  <section class="framer-step" aria-labelledby="fs1">
+    <h2 id="fs1"><span class="framer-num">1</span> Choose the Photo</h2>
+    <div class="framer-sources">
+      <label class="framer-drop" id="framer-drop">
+        <input type="file" id="framer-file" accept="image/*">
+        <strong>Choose a Photo From This Device</strong>
+        <span>or drag one here</span>
+      </label>
+      <form class="framer-url" id="framer-url-form">
+        <label for="framer-url">…or Paste a Photo Address</label>
+        <div class="framer-url-row">
+          <input type="url" id="framer-url" placeholder="https://ofnhp.aft.org/sites/default/files/…" autocomplete="off">
+          <button class="btn btn-outline btn-sm" type="submit">Load</button>
+        </div>
+      </form>
+    </div>
+    <p class="framer-msg" id="framer-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="framer-step" aria-labelledby="fs2">
+    <h2 id="fs2"><span class="framer-num">2</span> What Is It For?</h2>
+    <div class="framer-modes" role="radiogroup" aria-labelledby="fs2">
+      <label><input type="radio" name="framer-mode" value="banner" checked> Homepage Banner</label>
+      <label><input type="radio" name="framer-mode" value="news"> News Card</label>
+      <label><input type="radio" name="framer-mode" value="headshot"> Headshot</label>
+    </div>
+  </section>
+
+  <div class="framer-work" id="framer-work" hidden>
+    <section class="framer-step" aria-labelledby="fs3">
+      <h2 id="fs3"><span class="framer-num">3</span> Click the Most Important Spot</h2>
+      <p class="framer-hint">A face, a sign, the action. That spot will stay visible in every shape. You can also use the arrow keys (hold Shift for bigger steps).</p>
+      <div class="framer-stage-wrap">
+        <div class="framer-stage" id="framer-stage" tabindex="0" role="application" aria-label="Photo. Click or use arrow keys to set the most important spot.">
+          <img id="framer-img" alt="The photo being framed">
+          <span class="framer-crop" id="framer-crop" hidden></span>
+          <span class="framer-marker" id="framer-marker" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="framer-zoom" id="framer-zoom-row" hidden>
+        <label for="framer-zoom">Zoom In on the Face</label>
+        <input type="range" id="framer-zoom" min="1" max="3" step="0.05" value="1">
+      </div>
+    </section>
+
+    <section class="framer-step" aria-labelledby="fs4">
+      <h2 id="fs4"><span class="framer-num">4</span> Check Every Shape</h2>
+      <div class="framer-previews" id="framer-previews"></div>
+    </section>
+
+    <section class="framer-step" aria-labelledby="fs5">
+      <h2 id="fs5"><span class="framer-num">5</span> Use It in the Editor</h2>
+      <div class="framer-result">
+        <div class="framer-out" id="framer-out-position">
+          <label for="framer-value">Exact Position</label>
+          <div class="framer-url-row">
+            <input type="text" id="framer-value" readonly>
+            <button class="btn btn-red btn-sm" type="button" id="framer-copy">Copy</button>
+          </div>
+          <p class="framer-small">Paste into <strong>Exact position (advanced, optional)</strong> in Pages CMS. Or choose <strong id="framer-nearest">Center</strong> in <strong>Keep in view</strong>, the closest of the nine choices.</p>
+        </div>
+        <div class="framer-out" id="framer-out-download">
+          <p class="framer-small" id="framer-size"></p>
+          <button class="btn btn-outline btn-sm" type="button" id="framer-download">Download Resized Copy</button>
+          <p class="framer-small" id="framer-download-note"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="callout">
+    <p><strong>Private by design.</strong> Your photo stays on this device: nothing is uploaded until you upload it yourself in Pages CMS. Resizing works for photos from this device; photos loaded by address can be framed and previewed, but browsers don't let a page copy pixels from another website.</p>
+  </aside>
+</div>

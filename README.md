@@ -48,6 +48,7 @@ Under the hood, nearly everything you'd want to change is a list in the **`_data
 | Fonts | `assets/fonts/` (served from this site) |
 | The editor's forms | `.pages.yml` |
 | Uploaded photos | `photos/` (via the editor) |
+| Photo Framer (editor tool: preview, framing, resize) | `photo-framer/index.html` + `assets/js/photo-framer.js` |
 | Checks for the editor config and Title Case | `tools/` (run from the repo root; not part of the site) |
 
 **YAML rules that trip people up** (these are the `.yml` files):

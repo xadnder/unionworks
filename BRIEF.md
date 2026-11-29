@@ -39,7 +39,7 @@ GitHub repo ──push──▶ GitHub Pages runs Jekyll ──▶ static site a
 - **Hosting:** GitHub Pages (free, proprietary). Domain: itsmyunion.org (prototype, not the official site).
 - **Editor:** Pages CMS hosted app (MIT-licensed code; hosted service run by its maintainers).
 - **Fonts:** served from this repo (`assets/fonts/`, SIL Open Font License). No Google Fonts.
-- **Images:** either uploaded through the editor into `photos/` (served by this site) or hot-linked by address, from ofnhp.aft.org or elsewhere, including public-domain images from Wikimedia Commons (D-8, D-15).
+- **Images:** either uploaded through the editor into `photos/` (served by this site) or hot-linked by address, from ofnhp.aft.org or elsewhere, including public-domain images from Wikimedia Commons (D-8, D-15). Editors frame and resize them with the Photo Framer page, `/photo-framer/` (D-16).
 
 ## Brand
 

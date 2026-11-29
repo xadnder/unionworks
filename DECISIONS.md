@@ -125,3 +125,14 @@
 **Narrows D-3:** uploaded photos are hosted by this site. Hot-linking still works for anything pasted by address.
 
 **Cost:** the repo grows with uploads. Guarded by a size guideline in EDITING.md (about 2000 px wide), not by automation; add an image-shrinking workflow only if oversized uploads become a problem.
+
+## D-16: Photo Framer, a preview-and-crop page instead of a crop tool inside the editor (2026-11-28)
+
+**Decision:** a standalone page at `/photo-framer/` (hidden from menus and search engines) lets an editor load a photo (from their device or by address), click the spot that must stay visible, see live previews of every shape the photo appears in (banner wide/laptop/phone, news lead/side/phone, headshot circle), copy the resulting position into the editor, and download a resized copy. For headshots from the device it cuts a real square crop (with zoom) instead.
+
+**Why:** Pages CMS has no image cropper and no preview of our frame shapes, and we can't add one to it. The site deliberately uses focal-point framing (D-15) instead of fixed crops because one photo shows in several shapes, so a classic crop tool would be the wrong tool anyway. A separate page is plain HTML/JS on our own site: no new service, no account, no upload, and it reuses the exact same CSS rule (object-fit + object-position) the real pages use, so the preview can't drift from reality. Headshots are the exception: they're always the same shape (a circle), so cutting a real square is simpler for everyone.
+
+**Limits:** photos loaded by address can be framed but not resized or cropped, because browsers block reading pixels from another site (CORS). The frame shapes are copied into `assets/js/photo-framer.js` (`SHAPES`); **if you change a frame size in `site.css`, update `SHAPES` too**, or the previews will lie.
+
+**Rejected:** forking Pages CMS to add a cropper (we'd own a fork forever); an external editor like Photopea/Canva (extra accounts, and no preview of our shapes); fixed crops per shape (several files per photo, and every editor would have to make them).
+

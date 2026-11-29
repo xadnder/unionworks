@@ -56,7 +56,7 @@ Photos appear in the **homepage banner**, the **news cards**, and as optional **
 1. **Upload a photo:** click the upload box and choose a file from your computer or phone, or pick one uploaded before. Uploads are saved into the site's `photos/` folder.
 2. **…or paste a photo address:** any image on the web. On ofnhp.aft.org, right-click the photo → *Copy image address*.
 
-**Size before uploading:** photos straight off a phone are often 4–8 MB and make the page slow on phones. Shrink them first: about **2000 px wide** for the banner, **1200 px** for news, **600 px square** for headshots. (Mac: open in Preview → *Tools → Adjust Size*. Windows: open in Photos → *… → Resize image*.)
+**Size before uploading:** photos straight off a phone are often 4–8 MB and make the page slow on phones. Shrink them first: about **2000 px wide** for the banner, **1200 px** for news, **600 px square** for headshots. The easiest way is the Photo Framer (below), which does it for you. (Or by hand: Mac, open in Preview → *Tools → Adjust Size*; Windows, open in Photos → *… → Resize image*.)
 
 **Framing ("Keep in view"):** the site doesn't cut a fixed crop, because the same photo shows in different shapes:
 
@@ -69,6 +69,18 @@ Photos appear in the **homepage banner**, the **news cards**, and as optional **
 So you choose **which part must stay visible**, and the site keeps it in view in every shape. Pick from **Keep in view**: Center suits most photos; choose *Top* for faces near the top, *Right* if the action is on the right, and so on. After saving, check the page **on a computer and on a phone**.
 
 **Exact position (advanced):** if none of the nine choices is quite right, type two percentages: first left→right, then top→bottom. `50% 50%` is the center, `70% 60%` is a bit right of center and a bit low. Leave it blank to use the dropdown; when filled, it overrides the dropdown.
+
+**The Photo Framer: itsmyunion.org/photo-framer/** (not in the menu; bookmark it). Use it whenever you're not sure how a photo will crop:
+
+1. **Choose the photo:** pick one from your device, or paste its address.
+2. **Say what it's for:** Homepage Banner, News Card, or Headshot.
+3. **Click the most important spot** (a face, a sign). The previews show the photo in every shape it will appear in, on a computer and on a phone.
+4. **Copy the position** it gives you (e.g. `62% 30%`) into **Exact position (advanced, optional)** in the editor. It also tells you the closest **Keep in view** choice if you'd rather use the dropdown.
+5. **For photos from your device, click Download** to get a copy shrunk to the right size, then upload that copy in the editor.
+
+**Headshots** work a little differently: the Framer cuts a square around the face (use the zoom slider to get closer) and downloads it ready to upload. A cut photo needs no position, so leave the position boxes empty.
+
+**Photos pasted by address** can be framed and previewed, but not downloaded: browsers won't let one website copy pixels from another. Nothing you put into the Framer leaves your device.
 
 **Old uploads** stay in `photos/` even after you stop using them. Delete unused ones now and then from the Media section of Pages CMS.
 
