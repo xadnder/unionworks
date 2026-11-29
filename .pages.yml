@@ -64,7 +64,7 @@ content:
           max: 6
           collapsible: { collapsed: true, summary: "{title} ({label})" }
         fields:
-          - { name: title, label: Title, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - name: label
             label: Badge
             type: string
@@ -89,7 +89,7 @@ content:
           max: 3
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
-          - { name: title, label: Headline, type: string, required: true }
+          - { name: title, label: Headline, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - { name: tag, label: Label above the headline, type: string, description: "Employer or topic, e.g. Kaiser Permanente, Politics" }
           - name: summary
             label: Summary
@@ -124,7 +124,7 @@ content:
             label: Icon
             type: select
             options: { values: [contract, staffing, steward, grievance] }
-          - { name: title, label: Title, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - { name: text, label: Description, type: text }
           - { name: go, label: Link wording, type: string }
           - { name: url, component: link }
@@ -135,7 +135,7 @@ content:
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
-          - { name: title, label: Title, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - { name: text, label: Description, type: text }
           - { name: url, component: link }
 
@@ -145,7 +145,7 @@ content:
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
-          - { name: title, label: Title, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - { name: url, component: link }
 
   # --------------------------------------------------------------------------
@@ -285,7 +285,7 @@ content:
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
-          - { name: title, label: Step, type: string, required: true }
+          - { name: title, label: Step, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - { name: text, label: Description, type: text }
           - name: url
             label: Link
@@ -301,7 +301,7 @@ content:
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
-          - { name: title, label: Title, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - { name: text, label: Description (optional), type: string }
           - { name: audience, label: For (optional), type: string, description: "e.g. Kaiser employees" }
           - { name: url, component: link }
@@ -320,14 +320,14 @@ content:
         list:
           collapsible: { collapsed: true, summary: "{name}" }
         fields:
-          - { name: name, label: Group heading, type: string, required: true }
+          - { name: name, label: Group heading, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - name: benefits
             label: Benefits
             type: object
             list:
               collapsible: { collapsed: true, summary: "{title}" }
             fields:
-              - { name: title, label: Benefit, type: string, required: true }
+              - { name: title, label: Benefit, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
               - { name: for, label: Who it's for, type: string, description: "Small label on the card, e.g. All members, Kaiser Pro unit" }
               - { name: summary, label: What it is, type: text, required: true, description: "One or two plain sentences." }
               - { name: highlight, label: Key fact (optional), type: string, description: "e.g. $1,200 a year" }
@@ -416,14 +416,14 @@ content:
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
-          - { name: title, label: Menu name, type: string, required: true }
+          - { name: title, label: Menu name, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - name: items
             label: Items
             type: object
             list:
               collapsible: { collapsed: true, summary: "{title}" }
             fields:
-              - { name: title, label: Label, type: string, required: true }
+              - { name: title, label: Label, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
               - { name: url, component: link }
               - { name: note, label: Small grey note (optional), type: string }
               - { name: lead, label: Bold (main item in this menu), type: boolean }
