@@ -1,86 +1,101 @@
-# ============================================================================
-# Homepage content. Edit the words here; the page layout picks them up.
-# Every photo address points at the live site's Files & Media.
-# ============================================================================
-
-# The four reasons members visit. "icon" must be one of:
-# contract, staffing, steward, grievance (drawn in _includes/icon.html).
-tasks:
-  - { icon: contract,  title: "Find my contract",       url: "/contracts/", text: "Your contract, wage scale and side letters, by employer.", go: "Choose your employer" }
-  - { icon: staffing,  title: "Report unsafe staffing", url: "/staffing/",  text: "Short-staffed, missed breaks or mandatory overtime? Document it.", go: "Pick your form" }
-  - { icon: steward,   title: "Find my steward",        url: "https://ofnhp.aft.org/steward-roster", text: "A trained coworker who can answer questions and back you up.", go: "See the roster" }
-  - { icon: grievance, title: "File a grievance",       url: "https://ofnhp.aft.org/grievance-form", text: "Think your contract was violated? Start the process here.", go: "Open the form" }
-
-# Active campaigns: retire one when the fight ends.
-# label:  the small badge, e.g. "Bargaining", "In court", "Vote now".
-# urgent: true makes the card dark with a bright badge. Use it only for
-#   something members must act on now (a vote, a deadline), or it stops standing out.
-# action: the words on the card's link line. Say what clicking does.
-# Last reviewed 2026-11-27 against ofnhp.aft.org/news:
-#   - Sacred Heart Techs ratified (Nov 25) → card retired.
-#   - Kaiser injunction filed (Nov 25) → card added.
-#   - Legacy Meridian Park: TA vote ran Oct 27–29; no result posted on the
-#     live site yet. Update this card when it is.
 campaigns:
-  - title: "Kaiser Northwest jobs"
-    label: "In court"
+  - title: Kaiser Northwest jobs
+    label: In court
     urgent: false
-    text: "We've asked a federal court to stop Kaiser moving about 50 local patient-care jobs to Georgia."
-    action: "Read about the injunction"
-    url: "https://ofnhp.aft.org/news/ofnhp-files-federal-injunction-against-kaisers-layoffs"
-  - title: "PeaceHealth Southwest Pros"
-    label: "Bargaining"
+    text: We've asked a federal court to stop Kaiser moving about 50 local
+      patient-care jobs to Georgia.
+    action: Read about the injunction
+    url: https://ofnhp.aft.org/news/ofnhp-files-federal-injunction-against-kaisers-layoffs
+  - title: PeaceHealth Southwest Pros
+    label: Bargaining
     urgent: false
-    text: "Nearly 250 professionals fighting for a fair first contract."
-    action: "Follow bargaining"
-    url: "https://ofnhp.aft.org/bargaining-updates/phsw-pro-bargaining-central-0"
-  - title: "Legacy Meridian Park Techs"
-    label: "TA reached"
+    text: Nearly 250 professionals fighting for a fair first contract.
+    action: Follow bargaining
+    url: https://ofnhp.aft.org/bargaining-updates/phsw-pro-bargaining-central-0
+  - title: Legacy Meridian Park Techs
+    label: TA reached
     urgent: false
-    text: "Raises of 3–9%, daily overtime restored and a new Labor Management Committee."
-    action: "See what's in the TA"
-    url: "https://ofnhp.aft.org/news/whats-legacy-meridian-park-2026-tentative-agreement"
-
-# News cards: newest first; the first one shows larger. Keep it to three.
-# Write each summary by hand and end on a full sentence.
-# Last reviewed 2026-11-27 against ofnhp.aft.org/news.
+    text: Raises of 3–9%, daily overtime restored and a new Labor Management
+      Committee.
+    action: See what's in the TA
+    url: https://ofnhp.aft.org/news/whats-legacy-meridian-park-2026-tentative-agreement
 news:
-  - title: "OFNHP files for a federal injunction to stop Kaiser's layoffs"
-    tag: "Kaiser Permanente"
-    summary: "Kaiser plans to eliminate about 50 local patient-care jobs, including RTMC support agents and care coordinators, by January 12 and move the work to Georgia. We've asked a federal court to block it because it violates our ratified contract."
-    url: "https://ofnhp.aft.org/news/ofnhp-files-federal-injunction-against-kaisers-layoffs"
-    # Photo: public domain (released by its author, Ajbenj, on English Wikipedia),
-    # via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hatfieldcourthouse.jpg
-    # The OFNHP story doesn't name the court; the alt text describes the building only.
-    photo: "https://upload.wikimedia.org/wikipedia/commons/6/69/Hatfieldcourthouse.jpg"
-    photo_focus: "center 35%"
-    alt: "The Mark O. Hatfield U.S. Courthouse in downtown Portland"
-  - title: "Sacred Heart Techs ratify their new contract"
-    tag: "PeaceHealth Sacred Heart"
-    summary: "Nearly 85% voted yes. The three-year deal brings raises of 4%, 4% and 3%, market adjustments for hard-to-fill roles, and higher differentials. Raises start with the next paycheck."
-    url: "https://ofnhp.aft.org/news/phsh-techs-ratify-union-contract"
-    photo: "https://ofnhp.aft.org/sites/default/files/styles/open_graph_image/public/media/images/2026/840133850_18597728746066636_3802888524304629735_n-1.jpg?h=d9386138&itok=NDEpyl9d"
-    alt: "PHSH Techs holding a Union Strong sign signed by their coworkers"
-  - title: "PeaceHealth must invest in caregivers, not corporate profits"
-    tag: "PeaceHealth Southwest"
-    summary: "Nearly 250 professionals, joined by community supporters and labor leaders, walked the picket line on November 10 for a fair first contract."
-    url: "https://ofnhp.aft.org/news/peacehealth-must-invest-caregivers-not-corporate-profits"
-    photo: "https://ofnhp.aft.org/sites/default/files/media/images/2026/675119475_1378656964285270_5322376573180650404_n.jpg"
-    alt: "PeaceHealth Professionals holding a Compassion Includes Caregivers sign"
-
+  - title: OFNHP files for a federal injunction to stop Kaiser's layoffs
+    tag: Kaiser Permanente
+    summary: Kaiser plans to eliminate about 50 local patient-care jobs, including
+      RTMC support agents and care coordinators, by January 12 and move the work
+      to Georgia. We've asked a federal court to block it because it violates
+      our ratified contract.
+    url: https://ofnhp.aft.org/news/ofnhp-files-federal-injunction-against-kaisers-layoffs
+    photo: https://upload.wikimedia.org/wikipedia/commons/6/69/Hatfieldcourthouse.jpg
+    photo_focus: center 35%
+    alt: The Mark O. Hatfield U.S. Courthouse in downtown Portland
+  - title: Sacred Heart Techs ratify their new contract
+    tag: PeaceHealth Sacred Heart
+    summary: Nearly 85% voted yes. The three-year deal brings raises of 4%, 4% and
+      3%, market adjustments for hard-to-fill roles, and higher differentials.
+      Raises start with the next paycheck.
+    url: https://ofnhp.aft.org/news/phsh-techs-ratify-union-contract
+    photo: https://ofnhp.aft.org/sites/default/files/styles/open_graph_image/public/media/images/2026/840133850_18597728746066636_3802888524304629735_n-1.jpg?h=d9386138&itok=NDEpyl9d
+    alt: PHSH Techs holding a Union Strong sign signed by their coworkers
+  - title: PeaceHealth must invest in caregivers, not corporate profits
+    tag: PeaceHealth Southwest
+    summary: Nearly 250 professionals, joined by community supporters and labor
+      leaders, walked the picket line on November 10 for a fair first contract.
+    url: https://ofnhp.aft.org/news/peacehealth-must-invest-caregivers-not-corporate-profits
+    photo: https://ofnhp.aft.org/sites/default/files/media/images/2026/675119475_1378656964285270_5322376573180650404_n.jpg
+    alt: PeaceHealth Professionals holding a Compassion Includes Caregivers sign
+tasks:
+  - icon: contract
+    title: Find my contract
+    text: Your contract, wage scale and side letters, by employer.
+    go: Choose your employer
+    url: /contracts/
+  - icon: staffing
+    title: Report unsafe staffing
+    text: Short-staffed, missed breaks or mandatory overtime? Document it.
+    go: Pick your form
+    url: /staffing/
+  - icon: steward
+    title: Find my steward
+    text: A trained coworker who can answer questions and back you up.
+    go: See the roster
+    url: https://ofnhp.aft.org/steward-roster
+  - icon: grievance
+    title: File a grievance
+    text: Think your contract was violated? Start the process here.
+    go: Open the form
+    url: https://ofnhp.aft.org/grievance-form
 involved:
-  - { title: "Become a steward", url: "https://ofnhp.aft.org/become-steward", text: "Learn the contract and stand up for coworkers on your unit." }
-  - { title: "Take action",      url: "https://ofnhp.aft.org/take-action",    text: "Current petitions, actions and ways to show up." }
-  - { title: "PEAC",             url: "https://ofnhp.aft.org/get-active",     text: "Political Education & Action Committee: shape the laws that shape our work." }
-  - { title: "Election Central", url: "https://ofnhp.aft.org/election-central", text: "Endorsements and voting information for healthcare workers." }
-
+  - title: Become a steward
+    text: Learn the contract and stand up for coworkers on your unit.
+    url: https://ofnhp.aft.org/become-steward
+  - title: Take action
+    text: Current petitions, actions and ways to show up.
+    url: https://ofnhp.aft.org/take-action
+  - title: PEAC
+    text: "Political Education & Action Committee: shape the laws that shape our
+      work."
+    url: https://ofnhp.aft.org/get-active
+  - title: Election Central
+    text: Endorsements and voting information for healthcare workers.
+    url: https://ofnhp.aft.org/election-central
 resources:
-  - { title: "New employee orientation", url: "https://ofnhp.aft.org/new-employee-orientation-0" }
-  - { title: "Member benefits",          url: "https://ofnhp.aft.org/member-benefits" }
-  - { title: "Forms",                    url: "https://ofnhp.aft.org/forms" }
-  - { title: "Key documents",            url: "https://ofnhp.aft.org/key-documents" }
-  - { title: "Professional development", url: "https://ofnhp.aft.org/professional-development" }
-  - { title: "Bargaining units",         url: "https://ofnhp.aft.org/bargaining-units" }
-  - { title: "Contract specialists",     url: "https://ofnhp.aft.org/contract-specialists" }
-  - { title: "Retirees",                 url: "https://ofnhp.aft.org/retirees" }
-  - { title: "How our union works",      url: "https://ofnhp.aft.org/learn-about-how-our-union-works" }
+  - title: New employee orientation
+    url: /orientation/
+  - title: Member benefits
+    url: https://ofnhp.aft.org/member-benefits
+  - title: Forms
+    url: https://ofnhp.aft.org/forms
+  - title: Key documents
+    url: https://ofnhp.aft.org/key-documents
+  - title: Professional development
+    url: https://ofnhp.aft.org/professional-development
+  - title: Bargaining units
+    url: https://ofnhp.aft.org/bargaining-units
+  - title: Contract specialists
+    url: https://ofnhp.aft.org/contract-specialists
+  - title: Retirees
+    url: https://ofnhp.aft.org/retirees
+  - title: How our union works
+    url: https://ofnhp.aft.org/learn-about-how-our-union-works
