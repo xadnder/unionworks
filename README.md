@@ -4,6 +4,7 @@ A redesigned website for OFNHP (AFT Local 5017), built to test a member-first la
 
 Photos, documents and most pages stay on the live site, **ofnhp.aft.org**. This repo only adds the pages it redesigns (homepage, Report Unsafe Staffing, Find My Contract) and links to everything else.
 
+- **Editing content: [EDITING.md](EDITING.md)** (the Pages CMS editor; no code)
 - What the system is and how it fits together: **[BRIEF.md](BRIEF.md)**
 - Why it's built this way: **[DECISIONS.md](DECISIONS.md)**
 
@@ -25,7 +26,9 @@ Photos, documents and most pages stay on the live site, **ofnhp.aft.org**. This 
 
 ## Change things
 
-Nearly everything you'd want to change is a list in the **`_data/`** folder, not HTML. Open the file on GitHub, click the pencil, edit, commit. The site rebuilds in about a minute.
+**Most edits should go through the Pages CMS editor: see [EDITING.md](EDITING.md).** It gives a form for each file and won't save broken data.
+
+Under the hood, nearly everything you'd want to change is a list in the **`_data/`** folder, not HTML. You can still edit those files directly on GitHub (pencil, edit, commit). The site rebuilds in about a minute.
 
 | To change… | Edit |
 |---|---|
@@ -38,12 +41,16 @@ Nearly everything you'd want to change is a list in the **`_data/`** folder, not
 | Staffing forms (which form for which workplace) | `_data/staffing.yml` |
 | Employers on Find My Contract | `_data/contracts.yml` |
 | The main menu | `_data/nav.yml` |
-| Colors, fonts, spacing | `assets/css/site.css` |
+| Leadership (officers, chairs, open seats) | `_data/leadership.yml` |
+| Colors, spacing | `assets/css/site.css` |
+| Fonts | `assets/fonts/` (served from this site) |
+| The editor's forms | `.pages.yml` |
 
 **YAML rules that trip people up** (these are the `.yml` files):
 
 - Indentation is meaning. Use spaces, never tabs, and line items up with their neighbours.
 - Put text in double quotes. If the text itself contains a double quote, use a curly one (“ ”) instead.
+- Each data file starts with a named key (`menus:`, `employers:`, `campaigns:`…), never a bare list; the editor needs that.
 - A line starting with `#` is a note to humans and is ignored.
 - If a change breaks the build, the **Actions** tab shows a red ✗ and the live site keeps the last good version. Fix the file or undo the commit.
 
@@ -72,10 +79,14 @@ _data/               all the words and links (edit these)
 _layouts/            page frames: default (header/footer), page (inner pages)
 _includes/           header, footer, menu, icons, link helper
 assets/css/site.css  all styles, brand tokens at the top
+assets/fonts/        brand fonts (OFL-licensed) and their @font-face file
 assets/js/site.js    menu niceties only; menus work without it
+.pages.yml           Pages CMS editor configuration (forms)
+EDITING.md           how to edit the site through Pages CMS
 index.html           homepage (layout only; words come from _data)
 staffing/            Report Unsafe Staffing page
 contracts/           Find My Contract page
+leadership/          Leadership page
 404.html             "page not found", points back to the live site
 ```
 

@@ -12,8 +12,9 @@ tasks:
   - { icon: grievance, title: "File a grievance",       url: "https://ofnhp.aft.org/grievance-form", text: "Think your contract was violated? Start the process here.", go: "Open the form" }
 
 # Active campaigns: retire one when the fight ends.
-# status: "vote" makes the card dark with a bright "Vote now" badge (use it for
-#   anything members must act on now). Any other word shows as a quiet label.
+# label:  the small badge, e.g. "Bargaining", "In court", "Vote now".
+# urgent: true makes the card dark with a bright badge. Use it only for
+#   something members must act on now (a vote, a deadline), or it stops standing out.
 # action: the words on the card's link line. Say what clicking does.
 # Last reviewed 2026-11-27 against ofnhp.aft.org/news:
 #   - Sacred Heart Techs ratified (Nov 25) → card retired.
@@ -22,17 +23,20 @@ tasks:
 #     live site yet. Update this card when it is.
 campaigns:
   - title: "Kaiser Northwest jobs"
-    status: "In court"
+    label: "In court"
+    urgent: false
     text: "We've asked a federal court to stop Kaiser moving about 50 local patient-care jobs to Georgia."
     action: "Read about the injunction"
     url: "https://ofnhp.aft.org/news/ofnhp-files-federal-injunction-against-kaisers-layoffs"
   - title: "PeaceHealth Southwest Pros"
-    status: "Bargaining"
+    label: "Bargaining"
+    urgent: false
     text: "Nearly 250 professionals fighting for a fair first contract."
     action: "Follow bargaining"
     url: "https://ofnhp.aft.org/bargaining-updates/phsw-pro-bargaining-central-0"
   - title: "Legacy Meridian Park Techs"
-    status: "TA reached"
+    label: "TA reached"
+    urgent: false
     text: "Raises of 3–9%, daily overtime restored and a new Labor Management Committee."
     action: "See what's in the TA"
     url: "https://ofnhp.aft.org/news/whats-legacy-meridian-park-2026-tentative-agreement"

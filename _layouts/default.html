@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   {%- if page.title %}
   <title>{{ page.title }} | {{ site.title }}</title>
   {%- else %}
@@ -15,10 +14,10 @@
   <meta property="og:image" content="{{ site.share_image }}">
   <link rel="icon" href="{{ site.data.site.favicon }}">
 
-  <!-- Brand fonts per the OFNHP style guide: Oswald (headings), Bebas Neue (labels), Open Sans (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Brand fonts per the OFNHP style guide, served from this site (see assets/fonts/fonts.css) -->
+  <link rel="preload" href="{{ '/assets/fonts/oswald-latin-500-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/open-sans-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>

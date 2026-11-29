@@ -28,30 +28,32 @@ description: "OFNHP's elected officers and bargaining unit leaders, by employer,
 
   <nav class="jump" aria-label="Jump to employer">
     {%- for e in L.employers %}
-    <a href="#{{ e.id }}">{{ e.name }}</a>
+    <a href="#{{ e.name | slugify }}">{{ e.name }}</a>
     {%- endfor %}
   </nav>
 
   {%- for e in L.employers %}
-  <section class="employer-block" id="{{ e.id }}" aria-labelledby="{{ e.id }}-h">
-    <h3 class="employer-name" id="{{ e.id }}-h">{{ e.name }}</h3>
+  {%- comment -%} Jump-link anchor made from the name, so adding an employer needs no extra field {%- endcomment -%}
+  {%- assign eid = e.name | slugify %}
+  <section class="employer-block" id="{{ eid }}" aria-labelledby="{{ eid }}-h">
+    <h3 class="employer-name" id="{{ eid }}-h">{{ e.name }}</h3>
 
     {%- comment -%} Filled seats, by worksite. A site with only open seats prints nothing here. {%- endcomment -%}
     {%- for s in e.sites %}
     {%- assign filled = false -%}
     {%- for u in s.units %}
-      {%- if u.chair and u.chair != "open" %}{% assign filled = true %}{% endif -%}
-      {%- for v in u.vice_chairs %}{% if v != "open" %}{% assign filled = true %}{% endif %}{% endfor -%}
+      {%- if u.chair and u.chair.open != true %}{% assign filled = true %}{% endif -%}
+      {%- for v in u.vice_chairs %}{% if v.open != true %}{% assign filled = true %}{% endif %}{% endfor -%}
     {%- endfor -%}
     {%- if filled %}
     <div class="site">
       {%- if s.name != "" %}<h4 class="site-name">{{ s.name }}</h4>{% endif %}
       <div class="people">
         {%- for u in s.units %}
-          {%- if u.chair and u.chair != "open" %}
+          {%- if u.chair and u.chair.open != true %}
           {% include person.html person=u.chair above=u.name below="Chair" rank="chair" %}
           {%- endif %}
-          {%- for v in u.vice_chairs %}{% if v != "open" %}
+          {%- for v in u.vice_chairs %}{% if v.open != true %}
           {% include person.html person=v above=u.name below="Vice Chair" rank="vice" %}
           {%- endif %}{% endfor %}
         {%- endfor %}
@@ -63,8 +65,8 @@ description: "OFNHP's elected officers and bargaining unit leaders, by employer,
     {%- comment -%} Every open seat at this employer, gathered into one invitation {%- endcomment -%}
     {%- assign has_open = false -%}
     {%- for s in e.sites %}{% for u in s.units %}
-      {%- if u.chair == "open" %}{% assign has_open = true %}{% endif -%}
-      {%- for v in u.vice_chairs %}{% if v == "open" %}{% assign has_open = true %}{% endif %}{% endfor -%}
+      {%- if u.chair.open %}{% assign has_open = true %}{% endif -%}
+      {%- for v in u.vice_chairs %}{% if v.open %}{% assign has_open = true %}{% endif %}{% endfor -%}
     {%- endfor %}{% endfor -%}
     {%- if has_open %}
     <div class="open-seats">
@@ -74,10 +76,10 @@ description: "OFNHP's elected officers and bargaining unit leaders, by employer,
       </div>
       <ul>
         {%- for s in e.sites %}{% for u in s.units %}
-          {%- if u.chair == "open" %}
+          {%- if u.chair.open %}
           <li>{% if s.name != "" %}<span class="seat-site">{{ s.name }}</span>{% endif %}{% if u.name != e.name and u.name != "Labcorp" %}{{ u.name }}, {% endif %}Chair</li>
           {%- endif %}
-          {%- for v in u.vice_chairs %}{% if v == "open" %}
+          {%- for v in u.vice_chairs %}{% if v.open %}
           <li>{% if s.name != "" %}<span class="seat-site">{{ s.name }}</span>{% endif %}{{ u.name }}, Vice Chair</li>
           {%- endif %}{% endfor %}
         {%- endfor %}{% endfor %}

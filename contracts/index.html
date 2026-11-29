@@ -9,7 +9,7 @@ description: "Find your OFNHP union contract, wage scale and side letters by emp
   Employers come from _data/contracts.yml. Edit them there, not here.
 {%- endcomment -%}
 <ul class="employers">
-  {%- for e in site.data.contracts %}
+  {%- for e in site.data.contracts.employers %}
   <li>
     <a class="employer" href="{{ e.url }}">
       <span>

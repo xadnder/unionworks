@@ -6,7 +6,7 @@
   time, close on Escape / outside click).
 {%- endcomment -%}
 <nav class="nav" aria-label="{{ include.label | default: 'Main' }}">
-  {%- for menu in site.data.nav %}
+  {%- for menu in site.data.nav.menus %}
   <details>
     <summary>{{ menu.title }}</summary>
     <div class="panel">

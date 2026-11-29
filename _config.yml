@@ -24,4 +24,5 @@ exclude:
   - README.md
   - BRIEF.md
   - DECISIONS.md
+  - EDITING.md
   - LICENSE

@@ -12,7 +12,8 @@
 # A person:  { name: "...", email: "..." }   (email optional)
 #   photo: (optional) headshot address from the live site's Files & Media.
 #
-# An OPEN seat: write   chair: open   (or list "open" under vice_chairs).
+# An OPEN seat: write   chair: { open: true }   (no name needed), or add
+#   { open: true } under vice_chairs. In the editor it's the "Open seat" checkbox.
 #   Open seats are collected into one "These seats need a leader" panel.
 #
 # ⚠ EMAILS TO CONFIRM (copied from the live page; flagged, not guessed):
@@ -29,13 +30,12 @@ bylaws_url: "https://ofnhp.aft.org/sites/default/files/constitution_cmte_2017_pr
 
 executive:
   - { name: "Sarina Roher",   role: "President",      email: "sroher@ofnhp.org" }
-  - { name: "Jeremy Gardner", role: "Vice President", email: "jgardner@ofnhp.org" }
+  - { name: "Jeremy Gardner", role: "Vice President", email: "jgardener@ofnhp.org" }
   - { name: "Joshua Holt",    role: "Treasurer",      email: "jholt@ofnhp.org" }
-  - { name: "Nicholas Eng",   role: "Secretary",      email: "neng@ofnhp.org" }
+  - { name: "Nicholas Eng",   role: "Secretary",      email: "Neng@ofnhp.org" }
 
 employers:
   - name: "Kaiser Permanente"
-    id: "kaiser"
     sites:
       - name: ""
         units:
@@ -43,9 +43,9 @@ employers:
             chair: { name: "Katie Johnson", email: "kjohnson@ofnhp.org" }
             vice_chairs:
               - { name: "Mary Coffelt", email: "mcoffelt@ofnhp.org" }
-              - { name: "Geoffrey Nighswonger", email: "gnighswonger@ofnhp.org" }
+              - { name: "Geoffrey Nighswonger", email: "gnightswonger@ofnhp.org" }
           - name: "ONA Nurses"
-            chair: { name: "Rachel Scholz", email: "rscholz@ofnhp.org" }
+            chair: { name: "Rachel Scholz", email: "rsholz@ofnhp.org" }
           - name: "Professional Employees"
             chair: { name: "Dylan West", email: "dylan.c.west@outlook.com" }
             vice_chairs:
@@ -60,7 +60,6 @@ employers:
             chair: { name: "Maarof Sadiq", email: "msadiq@ofnhp.org" }
 
   - name: "PeaceHealth"
-    id: "peacehealth"
     sites:
       - name: "Southwest Medical Center"
         units:
@@ -77,10 +76,9 @@ employers:
       - name: "St. John Medical Center"
         units:
           - name: "Lab Professionals"
-            chair: open
+            chair: { open: true }
 
   - name: "Legacy"
-    id: "legacy"
     sites:
       - name: "Legacy Meridian Park"
         units:
@@ -88,7 +86,6 @@ employers:
             chair: { name: "Sean Weiss", email: "sweiss@ofnhp.org" }
 
   - name: "St. Charles"
-    id: "st-charles"
     sites:
       - name: "Bend St. Charles Medical Center"
         units:
@@ -96,27 +93,25 @@ employers:
             chair: { name: "Tom Stewart", email: "stewart@ofnhp.org" }
 
   - name: "Adventist Health"
-    id: "adventist"
     sites:
       - name: "Mid-Columbia Medical Center"
         units:
           - name: "Technical Employees"
-            chair: open
+            chair: { open: true }
 
   - name: "Labcorp"
-    id: "labcorp"
     sites:
       - name: "Central Lab"
-        units: [ { name: "Labcorp", chair: open } ]
+        units: [ { name: "Labcorp", chair: { open: true } } ]
       - name: "Halsey"
-        units: [ { name: "Labcorp", chair: open } ]
+        units: [ { name: "Labcorp", chair: { open: true } } ]
       - name: "Legacy Meridian Park, Tualatin, Bridgeport & Woodburn"
-        units: [ { name: "Labcorp", chair: open } ]
+        units: [ { name: "Labcorp", chair: { open: true } } ]
       - name: "Legacy Emanuel (Inpatient & Outpatient), Cedar Hills & Cornell"
-        units: [ { name: "Labcorp", chair: open } ]
+        units: [ { name: "Labcorp", chair: { open: true } } ]
       - name: "Legacy Salmon Creek & Camas"
-        units: [ { name: "Labcorp", chair: open } ]
+        units: [ { name: "Labcorp", chair: { open: true } } ]
       - name: "Mt. Hood (Inpatient & Outpatient)"
-        units: [ { name: "Labcorp", chair: open } ]
+        units: [ { name: "Labcorp", chair: { open: true } } ]
       - name: "Good Samaritan"
-        units: [ { name: "Labcorp", chair: open } ]
+        units: [ { name: "Labcorp", chair: { open: true } } ]

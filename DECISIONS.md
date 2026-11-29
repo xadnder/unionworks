@@ -63,3 +63,29 @@
 **Narrows D-3** (hot-link from ofnhp.aft.org), which still applies to everything else.
 
 **Watch:** The image describes a place, not an event. Its alt text says what the building is, never that something happened there unless the story says so.
+
+### D-9 · 2026-11-28 · Pages CMS as the editor
+
+**Decision:** Edit content through Pages CMS (hosted at app.pagescms.org), configured by `.pages.yml`.
+
+**Why:** Forms instead of hand-edited YAML, which removes the most likely way an editor breaks the site. It is open source (MIT License), keeps content as plain files in this repo (so there's no lock-in), and invites editors by email without GitHub accounts.
+
+**Rejected:** Sveltia/Decap CMS (needs a separate sign-in service for non-technical users; Sveltia was pre-1.0); a custom backend (ends free static hosting, adds security upkeep).
+
+**Rules that follow:** every data key must have a field in `.pages.yml`; data files start with a named key, never a bare list (D-11).
+
+### D-10 · 2026-11-28 · Fonts served from the repo
+
+**Decision:** Bundle Oswald, Bebas Neue and Open Sans (latin subset, from @fontsource 5.3.0) in `assets/fonts/` instead of loading Google Fonts.
+
+**Why:** One less outside service, and members' browsers no longer contact Google on every page. The SIL Open Font License allows bundling; license files ship alongside.
+
+### D-11 · 2026-11-28 · Data shaped for forms
+
+**Decision:**
+- `nav.yml` and `contracts.yml` wrap their lists under `menus:` / `employers:`. The editor's docs confirm top-level lists only for JSON.
+- Open leadership seats are `{ open: true }` instead of the word `open`, so every seat has one shape and the editor shows an "Open seat" checkbox.
+- Campaigns use `label` (badge text) plus `urgent` (true/false) instead of a `status` that mixed meaning and wording.
+- Leadership jump-link anchors are generated from employer names (`slugify`) instead of a hand-typed `id`.
+
+**Why:** A form needs one consistent shape per field. Rendered output was checked identical before and after the reshape, apart from whitespace.
