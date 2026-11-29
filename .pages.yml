@@ -295,6 +295,39 @@ content:
                       - { name: photo_position, component: photo_position }
 
   # --------------------------------------------------------------------------
+  - name: contract_specialists
+    label: Contract specialists
+    type: file
+    path: _data/contract_specialists.yml
+    format: yaml
+    fields:
+      - name: specialists
+        label: Contract specialists
+        description: "Shown in this order. The 'Find Your Contract Specialist' list at the top is built from each person's units, so enter a unit once, here."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: phone, label: Cell phone, type: string, description: "As it should appear, e.g. 503-555-0123. The Call button dials it." }
+          - name: covers
+            label: Bargaining units covered
+            description: "Each unit keeps its own email address (e.g. cstech@ofnhp.org). If a specialist changes, move the unit to the new person and the address comes with it."
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{unit}" }
+            fields:
+              - { name: unit, label: Bargaining unit, type: string, required: true, description: "e.g. Technical Employees. Title Case." }
+              - { name: focus, label: Focus (optional), type: string, description: "e.g. Inpatient RNs, when two specialists share a unit." }
+              - { name: email, label: Email for this unit, type: string, description: "Address only, e.g. cstech@ofnhp.org" }
+          - { name: bio, label: Short bio, type: text, description: "Two or three sentences. Keep them short so members can scan the page." }
+          - { name: bio_url, label: Full bio link (optional), type: string, description: "Only if a longer bio lives somewhere else." }
+          - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The Photo Framer (itsmyunion.org/photo-framer/) crops one around the face for you. If this is filled, it's used instead of the address below." }
+          - { name: photo, component: photo_address, label: …or paste a headshot address }
+          - { name: photo_position, component: photo_position }
+          - { name: photo_focus, component: photo_focus }
+
+  # --------------------------------------------------------------------------
   - name: orientation
     label: New employee orientation
     type: file
