@@ -31,7 +31,7 @@ components:
   photo_upload:
     label: Upload a photo
     type: image
-    description: "Upload from your computer or phone, or pick one uploaded before. Resize big phone photos to about 2000px wide first. If this is filled, it's used instead of the address below."
+    description: "Upload from your computer or phone, or pick one uploaded before. Big phone photos: shrink them first with the Photo Framer (itsmyunion.org/photo-framer/). If this is filled, it's used instead of the address below."
   photo_address:
     label: …or paste a photo address
     type: string
@@ -42,13 +42,13 @@ components:
   photo_position:
     label: Keep in view
     type: select
-    description: "Which part of the photo must stay visible when the frame crops it. Center suits most photos."
+    description: "Which part of the photo must stay visible when the frame crops it. Center suits most photos. Not sure? Try it in the Photo Framer: itsmyunion.org/photo-framer/"
     options:
       values: [Center, Top left, Top, Top right, Left, Right, Bottom left, Bottom, Bottom right]
   photo_focus:
     label: Exact position (advanced, optional)
     type: string
-    description: "Overrides 'Keep in view'. Two percentages, across then down, e.g. '70% 60%'. Leave blank to use the dropdown."
+    description: "Overrides 'Keep in view'. Two percentages, across then down, e.g. '70% 60%'. The Photo Framer (itsmyunion.org/photo-framer/) gives you this number: click the spot, copy, paste here. Leave blank to use the dropdown."
 
   # A web address: a page on this site ("/staffing/"), a full address, an email or phone link.
   # Components carry no "name": each field that uses one supplies it,
@@ -76,7 +76,7 @@ components:
         label: Email
         type: string
         description: "Address only, e.g. jdoe@ofnhp.org"
-      - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. If this is filled, it's used instead of the address below." }
+      - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The Photo Framer (itsmyunion.org/photo-framer/) crops one around the face for you. If this is filled, it's used instead of the address below." }
       - { name: photo, component: photo_address, label: …or paste a headshot address }
       - { name: photo_position, component: photo_position }
 
@@ -247,7 +247,7 @@ content:
             options: { values: [President, Vice President, Treasurer, Secretary] }
           - { name: name, label: Name, type: string, required: true }
           - { name: email, label: Email, type: string }
-          - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. If this is filled, it's used instead of the address below." }
+          - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The Photo Framer (itsmyunion.org/photo-framer/) crops one around the face for you. If this is filled, it's used instead of the address below." }
           - { name: photo, component: photo_address, label: …or paste a headshot address }
           - { name: photo_position, component: photo_position }
 
@@ -290,7 +290,7 @@ content:
                         description: "Tick if nobody holds this seat. It moves to the 'Open seats' box; leave the name blank."
                       - { name: name, label: Name, type: string }
                       - { name: email, label: Email, type: string, description: "Address only, e.g. jdoe@ofnhp.org" }
-                      - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. If this is filled, it's used instead of the address below." }
+                      - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The Photo Framer (itsmyunion.org/photo-framer/) crops one around the face for you. If this is filled, it's used instead of the address below." }
                       - { name: photo, component: photo_address, label: …or paste a headshot address }
                       - { name: photo_position, component: photo_position }
 
