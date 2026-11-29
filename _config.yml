@@ -25,4 +25,5 @@ exclude:
   - BRIEF.md
   - DECISIONS.md
   - EDITING.md
+  - tools
   - LICENSE

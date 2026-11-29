@@ -14,7 +14,7 @@ description: "OFNHP's elected officers and bargaining unit leaders, by employer,
 {%- assign L = site.data.leadership -%}
 
 <section class="lead-section" aria-labelledby="exec">
-  <h2 id="exec">Executive officers</h2>
+  <h2 id="exec">Executive Officers</h2>
   <div class="people people--exec">
     {%- for p in L.executive %}
     {% include person.html person=p above=p.role size="lg" %}
@@ -23,7 +23,7 @@ description: "OFNHP's elected officers and bargaining unit leaders, by employer,
 </section>
 
 <section class="lead-section" aria-labelledby="units">
-  <h2 id="units">Bargaining unit leaders</h2>
+  <h2 id="units">Bargaining Unit Leaders</h2>
   <p class="lead-intro">Every bargaining unit elects a chair to OFNHP's Executive Board. Larger units also elect vice chairs; the <a href="{{ L.bylaws_url }}">Constitution &amp; Bylaws</a> sets how many.</p>
 
   <nav class="jump" aria-label="Jump to employer">

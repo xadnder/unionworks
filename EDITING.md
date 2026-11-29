@@ -40,6 +40,8 @@ Every **Save** goes live about **one minute** later.
 
 ### House rules
 
+- **Titles use Title Case.** Capitalize every word except *a, an, the, and, or, for, to, of, in, on, at, by*, unless it's the first or last word: "Benefits Come With Membership", "Stronger Together, Safer for Patients". Keep acronyms as they are (OFNHP, KSMC). This applies to headings, card titles, news headlines and menu items, **not** to descriptions or button text ("Choose your employer →").
+
 - **News:** keep three cards, newest first. Write the summary yourself and end on a full sentence.
 - **Photos:** paste the photo's address from ofnhp.aft.org (right-click the photo, then *Copy image address*). Always fill in the photo description: say what's in the picture, not the file name.
 - **Urgent campaigns:** only for something members must act on now, like a vote or a deadline. If everything is urgent, nothing stands out.

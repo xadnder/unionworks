@@ -30,7 +30,7 @@ groups:
         form: "ADO form"
         url: "https://form.jotform.com/211445776373158"
 
-  - name: "Other employers"
+  - name: "Other Employers"
     routes:
       - who: "PeaceHealth"
         note: "All facilities"

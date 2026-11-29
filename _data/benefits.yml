@@ -1,48 +1,60 @@
+# ============================================================================
+# Member Benefits page (/benefits/).
+# Sources (checked 2026-11-28): https://ofnhp.aft.org/member-benefits and its
+# sub-pages: kaiser-emergency-dental-benefit, occupational-liability-insurance-program,
+# guide-pro-ed-fund.
+# Edit through Pages CMS → "Member benefits".
+#
+# Each benefit:
+#   title, for (who it's for: shown as a small label), summary (one or two
+#   sentences), highlight (optional key fact, e.g. "$1,200 a year"),
+#   links (buttons; the first is the main one), details (optional link to the
+#   full article on the live site).
+#
+# ⚠ TO CONFIRM (flagged, not guessed):
+#   - Emergency dental: the live article dates from 2018–2019 and gives no
+#     eligibility or amounts. Confirm the benefit still exists before featuring it.
+#   - Liability insurance: the brochure and claim form are 2016 versions.
+#     Ask AFT for current ones.
+# ============================================================================
+
 groups:
-  - name: For every member
+  - name: "For Every Member"
     benefits:
-      - title: Occupational Liability Insurance
-        for: All members
-        summary: If you face a claim or charge arising from your work, AFT's group plan
-          helps with legal defense costs and court judgments. OFNHP buys it on
-          members' behalf; limits and exclusions are in the brochure.
+      - title: "Occupational Liability Insurance"
+        for: "All members"
+        summary: "If you face a claim or charge arising from your work, AFT's group plan helps with legal defense costs and court judgments. OFNHP buys it on members' behalf; limits and exclusions are in the brochure."
         links:
-          - title: Program brochure
-            url: https://ofnhp.aft.org/sites/default/files/article_pdf_files/2017-12/oli_plan-info_2016.pdf
-          - title: Member claim form
-            url: https://ofnhp.aft.org/sites/default/files/article_pdf_files/2017-12/oliclaimsform-johnseastern_2016.pdf
-        details: https://ofnhp.aft.org/member-benefits/occupational-liability-insurance-program
-      - title: AFT+ member discounts and services
-        for: All members
-        summary: "As an AFT member you can use AFT+ programs: discounts and services for
-          union members."
+          - { title: "Program brochure (PDF)", url: "https://ofnhp.aft.org/sites/default/files/article_pdf_files/2017-12/oli_plan-info_2016.pdf" }
+          - { title: "Member claim form (PDF)", url: "https://ofnhp.aft.org/sites/default/files/article_pdf_files/2017-12/oliclaimsform-johnseastern_2016.pdf" }
+        details: "https://ofnhp.aft.org/member-benefits/occupational-liability-insurance-program"
+
+      - title: "AFT+ Member Discounts and Services"
+        for: "All members"
+        summary: "As an AFT member you can use AFT+ programs: discounts and services for union members."
         links:
-          - title: See AFT member benefits
-            url: https://www.aft.org/member-benefits
-        details: https://www.aft.org/member-benefits
-  - name: For Kaiser Permanente members
+          - { title: "See AFT member benefits", url: "https://www.aft.org/member-benefits" }
+
+  - name: "For Kaiser Permanente Members"
     benefits:
-      - title: Pro Ed Fund
-        for: Kaiser Pro unit
-        summary: "Money for professional education beyond KP Tuition Reimbursement:
-          travel, meals, childcare, licensure fees, memberships, publications
-          and materials. No manager approval needed. Submit within 2 months of
-          the expense."
+      - title: "Pro Ed Fund"
+        for: "Kaiser Pro unit"
+        summary: "Money for professional education beyond KP Tuition Reimbursement: travel, meals, childcare, licensure fees, memberships, publications and materials. No manager approval needed. Submit within 2 months of the expense."
+        highlight: "$1,200 a year at 1.0 FTE · up to $1,200 rolls over"
         links:
-          - title: Read the full guide
-            url: https://ofnhp.aft.org/member-benefits/guide-pro-ed-fund
-        details: https://ofnhp.aft.org/member-benefits/guide-pro-ed-fund
-      - title: Emergency Dental Reimbursement
-        for: Kaiser Members
-        summary: Paid an extra copay for emergency dental care? You may be able to get
-          it reimbursed. The instructions walk you through the process.
+          - { title: "Read the full guide", url: "https://ofnhp.aft.org/member-benefits/guide-pro-ed-fund" }
+          - { title: "Find your contract (Article 9)", url: "/contracts/" }
+
+      - title: "Emergency Dental Reimbursement"
+        for: "Kaiser Members"
+        summary: "Paid an extra copay for emergency dental care? You may be able to get it reimbursed. The instructions walk you through the process."
         links:
-          - title: Reimbursement instructions
-            url: https://ofnhp.aft.org/files/dental_reimbursement_instructions.pdf
-        details: https://ofnhp.aft.org/member-benefits/kaiser-emergency-dental-benefit
+          - { title: "Reimbursement instructions (PDF)", url: "https://ofnhp.aft.org/files/dental_reimbursement_instructions.pdf" }
+        details: "https://ofnhp.aft.org/member-benefits/kaiser-emergency-dental-benefit"
+
+# The "not a member yet?" panel at the bottom.
 join:
-  title: Benefits Come With Membership
-  text: These programs are for OFNHP members. Know your rights as a represented
-    employee, then join your coworkers.
-  rights_url: https://ofnhp.aft.org/member-benefits/review-your-union-rights-and-become-member
-  form_url: https://form.jotform.com/222075452642048
+  title: "Benefits Come With Membership"
+  text: "These programs are for OFNHP members. Know your rights as a represented employee, then join your coworkers."
+  rights_url: "https://ofnhp.aft.org/member-benefits/review-your-union-rights-and-become-member"
+  form_url: "https://form.jotform.com/222075452642048"

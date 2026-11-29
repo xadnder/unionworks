@@ -97,3 +97,11 @@
 **Why:** An embedded YouTube player contacts Google as soon as the page opens, even if nobody watches, which undoes D-10's reason for dropping Google Fonts. The button also skips YouTube's own thumbnail image, which comes from Google's servers too.
 
 **Cost:** No video thumbnail. Accepted: the poster uses brand colors and says what the video is.
+
+### D-13 · 2026-11-28 · Title Case for titles
+
+**Decision:** Headings, card titles, news headlines, page titles, menu items and footer page links use Title Case: capitalize every word except *a, an, the, and, or, for, to, of, in, on, at, by*, unless it's the first or last word, opens a parenthesis, or follows a colon. Acronyms and brand spellings stay as written (OFNHP, KSMC, AFT+, PeaceHealth). Descriptions, buttons and "go" links stay in sentence case. Small labels, eyebrows and badges are shown in capitals by the design, so their case doesn't show.
+
+**Why:** Chosen by Joshua. Menu items count as titles because they're page names.
+
+**Tool:** the rule is written down in `tools/titlecase.py` (not part of the site build) with test cases; the editor's title fields carry it as help text.
