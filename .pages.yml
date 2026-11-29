@@ -15,7 +15,41 @@
 # "description" lines below instead, which show under each box.
 # ============================================================================
 
+# Uploaded photos are saved into photos/ in this repo and served from /photos/.
+# WHY "safe" renaming: turns "IMG 2041 (1).JPG" into a clean web filename.
+media:
+  input: photos
+  output: /photos
+  rename: safe
+  extensions: [jpg, jpeg, png, webp]
+
 components:
+  # --- Photo fields, reused wherever a photo appears ------------------------
+  # Two ways to supply a photo (an upload wins if both are filled), and two
+  # ways to frame it (exact position wins over the dropdown). The rules live
+  # in _includes/photo-src.html and _includes/photo-pos.html.
+  photo_upload:
+    label: Upload a photo
+    type: image
+    description: "Upload from your computer or phone, or pick one uploaded before. Resize big phone photos to about 2000px wide first. If this is filled, it's used instead of the address below."
+  photo_address:
+    label: …or paste a photo address
+    type: string
+    description: "Any image address, e.g. from ofnhp.aft.org: right-click the photo → Copy image address."
+    pattern:
+      regex: "^https?://"
+      message: "Paste a full address starting with https://"
+  photo_position:
+    label: Keep in view
+    type: select
+    description: "Which part of the photo must stay visible when the frame crops it. Center suits most photos."
+    options:
+      values: [Center, Top left, Top, Top right, Left, Right, Bottom left, Bottom, Bottom right]
+  photo_focus:
+    label: Exact position (advanced, optional)
+    type: string
+    description: "Overrides 'Keep in view'. Two percentages, across then down, e.g. '70% 60%'. Leave blank to use the dropdown."
+
   # A web address: a page on this site ("/staffing/"), a full address, an email or phone link.
   # Components carry no "name": each field that uses one supplies it,
   # e.g.  - { name: url, component: link }
@@ -42,10 +76,9 @@ components:
         label: Email
         type: string
         description: "Address only, e.g. jdoe@ofnhp.org"
-      - name: photo
-        label: Headshot address (optional)
-        type: string
-        description: "Square photos work best. Leave blank for none."
+      - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. If this is filled, it's used instead of the address below." }
+      - { name: photo, component: photo_address, label: …or paste a headshot address }
+      - { name: photo_position, component: photo_position }
 
 content:
 
@@ -97,15 +130,10 @@ content:
             required: true
             description: "Two or three sentences, written by hand. End on a full sentence."
           - { name: url, component: link }
-          - name: photo
-            label: Photo address
-            type: string
-            required: true
-            description: "From ofnhp.aft.org: right-click the photo → Copy image address. Wide photos work best."
-          - name: photo_focus
-            label: Photo crop (optional)
-            type: string
-            description: "Which part stays visible, e.g. 'center 35%'. Leave blank for the middle."
+          - { name: photo_upload, component: photo_upload }
+          - { name: photo, component: photo_address }
+          - { name: photo_position, component: photo_position }
+          - { name: photo_focus, component: photo_focus }
           - name: alt
             label: Photo description
             type: string
@@ -219,7 +247,9 @@ content:
             options: { values: [President, Vice President, Treasurer, Secretary] }
           - { name: name, label: Name, type: string, required: true }
           - { name: email, label: Email, type: string }
-          - { name: photo, label: Headshot address (optional), type: string }
+          - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. If this is filled, it's used instead of the address below." }
+          - { name: photo, component: photo_address, label: …or paste a headshot address }
+          - { name: photo_position, component: photo_position }
 
       - name: employers
         label: Bargaining unit leaders, by employer
@@ -260,7 +290,9 @@ content:
                         description: "Tick if nobody holds this seat. It moves to the 'Open seats' box; leave the name blank."
                       - { name: name, label: Name, type: string }
                       - { name: email, label: Email, type: string, description: "Address only, e.g. jdoe@ofnhp.org" }
-                      - { name: photo, label: Headshot address (optional), type: string, description: "Square photos work best. Leave blank for none." }
+                      - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. If this is filled, it's used instead of the address below." }
+                      - { name: photo, component: photo_address, label: …or paste a headshot address }
+                      - { name: photo_position, component: photo_position }
 
   # --------------------------------------------------------------------------
   - name: orientation
@@ -369,8 +401,10 @@ content:
           - { name: eyebrow, label: Small line above the headline, type: string }
           - { name: headline, label: Headline, type: string, required: true }
           - { name: text, label: Sentence under the headline, type: text }
-          - { name: photo, label: Banner photo address, type: string, description: "Wide, landscape photos (1600px+) work best." }
-          - { name: photo_focus, label: Photo crop, type: string, description: "Which part stays visible, e.g. '70% 60%' or 'center center'." }
+          - { name: photo_upload, component: photo_upload, description: "Wide, landscape photos (1600–2000px wide) work best. On phones the banner shows a taller slice, so check both. If this is filled, it's used instead of the address below." }
+          - { name: photo, component: photo_address }
+          - { name: photo_position, component: photo_position }
+          - { name: photo_focus, component: photo_focus }
       - { name: phone, label: Phone (as shown), type: string }
       - { name: phone_link, label: Phone (for tap-to-call), type: string, description: "Digits with country code, e.g. +15036579974" }
       - { name: email, label: Email, type: string }
