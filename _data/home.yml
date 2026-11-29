@@ -28,7 +28,7 @@ news:
       our ratified contract.
     url: https://ofnhp.aft.org/news/ofnhp-files-federal-injunction-against-kaisers-layoffs
     photo: https://upload.wikimedia.org/wikipedia/commons/6/69/Hatfieldcourthouse.jpg
-    photo_focus: center 35%
+    photo_focus: 54% 54%
     alt: The Mark O. Hatfield U.S. Courthouse in downtown Portland
   - title: Sacred Heart Techs Ratify Their New Contract
     tag: PeaceHealth Sacred Heart
@@ -38,6 +38,7 @@ news:
     url: https://ofnhp.aft.org/news/phsh-techs-ratify-union-contract
     photo: https://ofnhp.aft.org/sites/default/files/styles/open_graph_image/public/media/images/2026/840133850_18597728746066636_3802888524304629735_n-1.jpg?h=d9386138&itok=NDEpyl9d
     photo_position: Bottom
+    photo_focus: 47% 23%
     alt: PHSH Techs holding a Union Strong sign signed by their coworkers
   - title: PeaceHealth Must Invest in Caregivers, Not Corporate Profits
     tag: PeaceHealth Southwest
@@ -45,6 +46,7 @@ news:
       leaders, walked the picket line on November 10 for a fair first contract.
     url: https://ofnhp.aft.org/news/peacehealth-must-invest-caregivers-not-corporate-profits
     photo: https://ofnhp.aft.org/sites/default/files/media/images/2026/675119475_1378656964285270_5322376573180650404_n.jpg
+    photo_focus: 54% 34%
     alt: PeaceHealth Professionals holding a Compassion Includes Caregivers sign
 tasks:
   - icon: contract
