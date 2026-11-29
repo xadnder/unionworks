@@ -1,0 +1,337 @@
+# ============================================================================
+# Pages CMS configuration: the forms editors see at app.pagescms.org.
+# Docs: https://pagescms.org/docs/configuration/
+#
+# HOW IT FITS: the site reads its words from _data/*.yml. Each entry below
+# turns one of those files into a form. Saving a form commits the file to
+# GitHub, and GitHub Pages rebuilds the site in about a minute.
+#
+# WHY EVERY KEY IS LISTED: each form defines every key its file uses, so a
+# save never drops data the site needs. If you add a key to a _data file, add
+# it here too.
+#
+# NOTE: saving from the editor rewrites the YAML file, which removes the
+# "# ..." notes inside _data files. The guidance editors need lives in the
+# "description" lines below instead, which show under each box.
+# ============================================================================
+
+components:
+  # A web address: a page on this site ("/staffing/"), a full address, an email or phone link.
+  # Components carry no "name": each field that uses one supplies it,
+  # e.g.  - { name: url, component: link }
+  link:
+    label: Link
+    type: string
+    required: true
+    pattern:
+      regex: "^(https?://|/|mailto:|tel:)"
+      message: "Start with https://, or / for a page on this site."
+
+  # A leader in the Leadership page: a person, or an open seat.
+  person:
+    type: object
+    fields:
+      - name: open
+        label: Open seat
+        type: boolean
+        description: "Tick if nobody holds this seat. It moves to the 'Open seats' box; leave the name blank."
+      - name: name
+        label: Name
+        type: string
+      - name: email
+        label: Email
+        type: string
+        description: "Address only, e.g. jdoe@ofnhp.org"
+      - name: photo
+        label: Headshot address (optional)
+        type: string
+        description: "Square photos work best. Leave blank for none."
+
+content:
+
+  # --------------------------------------------------------------------------
+  - name: home
+    label: Homepage
+    type: file
+    path: _data/home.yml
+    format: yaml
+    fields:
+      - name: campaigns
+        label: Active campaigns
+        description: "Remove a campaign when the fight ends. Three fit best."
+        type: object
+        list:
+          max: 6
+          collapsible: { collapsed: true, summary: "{title} ({label})" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: label
+            label: Badge
+            type: string
+            required: true
+            description: "Short word on the badge: Bargaining, In court, TA reached, Vote now…"
+          - name: urgent
+            label: Urgent
+            type: boolean
+            description: "Makes the card dark with a bright badge. Only for something members must act on now (a vote, a deadline)."
+          - { name: text, label: One-line description, type: text, required: true }
+          - name: action
+            label: Link wording
+            type: string
+            description: "Say what clicking does: 'Follow bargaining', 'See the TA and how to vote'."
+          - { name: url, component: link }
+
+      - name: news
+        label: News cards
+        description: "Newest first; the first one shows larger. The page shows three."
+        type: object
+        list:
+          max: 3
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Headline, type: string, required: true }
+          - { name: tag, label: Label above the headline, type: string, description: "Employer or topic, e.g. Kaiser Permanente, Politics" }
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+            description: "Two or three sentences, written by hand. End on a full sentence."
+          - { name: url, component: link }
+          - name: photo
+            label: Photo address
+            type: string
+            required: true
+            description: "From ofnhp.aft.org: right-click the photo → Copy image address. Wide photos work best."
+          - name: photo_focus
+            label: Photo crop (optional)
+            type: string
+            description: "Which part stays visible, e.g. 'center 35%'. Leave blank for the middle."
+          - name: alt
+            label: Photo description
+            type: string
+            required: true
+            description: "What's in the photo, for blind readers. Not the file name."
+
+      - name: tasks
+        label: The four task buttons
+        description: "The reasons members visit. Change rarely."
+        type: object
+        list:
+          max: 4
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            options: { values: [contract, staffing, steward, grievance] }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Description, type: text }
+          - { name: go, label: Link wording, type: string }
+          - { name: url, component: link }
+
+      - name: involved
+        label: Get Involved cards
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Description, type: text }
+          - { name: url, component: link }
+
+      - name: resources
+        label: Member resources links
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: url, component: link }
+
+  # --------------------------------------------------------------------------
+  - name: staffing
+    label: Staffing forms
+    type: file
+    path: _data/staffing.yml
+    format: yaml
+    fields:
+      - name: groups
+        label: Employer groups
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Group name, type: string, required: true }
+          - name: routes
+            label: Workplaces
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{who} → {form}" }
+            fields:
+              - { name: who, label: Who this is for, type: string, required: true }
+              - { name: note, label: Note, type: string }
+              - name: form
+                label: Which form
+                type: select
+                options: { values: ["OHA form", "ADO form", "ONA form"] }
+                description: "OHA form gets the bright badge."
+              - { name: url, component: link }
+
+  # --------------------------------------------------------------------------
+  - name: contracts
+    label: Contracts (Find My Contract)
+    type: file
+    path: _data/contracts.yml
+    format: yaml
+    fields:
+      - name: employers
+        label: Employers
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Employer, type: string, required: true }
+          - { name: units, label: Bargaining units (optional), type: string, description: "Short labels, e.g. RN · PRO · TECH" }
+          - { name: note, label: Note (optional), type: string }
+          - { name: url, component: link, description: "The employer's contract page on ofnhp.aft.org, or a PDF." }
+
+  # --------------------------------------------------------------------------
+  - name: leadership
+    label: Leadership
+    type: file
+    path: _data/leadership.yml
+    format: yaml
+    fields:
+      - name: bylaws_url
+        label: Constitution & Bylaws link
+        type: string
+
+      - name: executive
+        label: Executive officers
+        type: object
+        list:
+          max: 4
+          collapsible: { collapsed: true, summary: "{role}: {name}" }
+        fields:
+          - name: role
+            label: Office
+            type: select
+            options: { values: [President, Vice President, Treasurer, Secretary] }
+          - { name: name, label: Name, type: string, required: true }
+          - { name: email, label: Email, type: string }
+          - { name: photo, label: Headshot address (optional), type: string }
+
+      - name: employers
+        label: Bargaining unit leaders, by employer
+        description: "Employer → worksite → bargaining unit → chair and vice chairs. The page always shows the chair first."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Employer, type: string, required: true }
+          - name: sites
+            label: Worksites
+            description: "Leave the worksite name blank if the employer has only one group of leaders."
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Worksite, type: string }
+              - name: units
+                label: Bargaining units
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{name}" }
+                fields:
+                  - { name: name, label: Bargaining unit, type: string, required: true, description: "e.g. Registered Nurses, Technical Employees" }
+                  - { name: chair, label: Chair, component: person }
+                  # Written out in full rather than reusing "person": the docs don't
+                  # confirm that a component can be turned into a list.
+                  - name: vice_chairs
+                    label: Vice chairs
+                    description: "Shown after the chair, in this order."
+                    type: object
+                    list:
+                      collapsible: { collapsed: true, summary: "{name}" }
+                    fields:
+                      - name: open
+                        label: Open seat
+                        type: boolean
+                        description: "Tick if nobody holds this seat. It moves to the 'Open seats' box; leave the name blank."
+                      - { name: name, label: Name, type: string }
+                      - { name: email, label: Email, type: string, description: "Address only, e.g. jdoe@ofnhp.org" }
+                      - { name: photo, label: Headshot address (optional), type: string, description: "Square photos work best. Leave blank for none." }
+
+  # --------------------------------------------------------------------------
+  - name: site
+    label: Banner & contact info
+    type: file
+    path: _data/site.yml
+    format: yaml
+    fields:
+      - name: hero
+        label: Homepage banner
+        type: object
+        fields:
+          - { name: eyebrow, label: Small line above the headline, type: string }
+          - { name: headline, label: Headline, type: string, required: true }
+          - { name: text, label: Sentence under the headline, type: text }
+          - { name: photo, label: Banner photo address, type: string, description: "Wide, landscape photos (1600px+) work best." }
+          - { name: photo_focus, label: Photo crop, type: string, description: "Which part stays visible, e.g. '70% 60%' or 'center center'." }
+      - { name: phone, label: Phone (as shown), type: string }
+      - { name: phone_link, label: Phone (for tap-to-call), type: string, description: "Digits with country code, e.g. +15036579974" }
+      - { name: email, label: Email, type: string }
+      - { name: fax, label: Fax, type: string }
+      - name: offices
+        label: Offices
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Office, type: string, required: true }
+          - { name: street, label: Street, type: string }
+          - { name: city, label: City / state / ZIP, type: string }
+          - { name: hours, label: Hours, type: string }
+      - name: social
+        label: Social links
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Network, type: string, required: true }
+          - { name: url, component: link }
+      - { name: join_url, label: "'Become a member' link", type: string }
+      # Identity and branding: shown read-only so a save keeps them intact.
+      - { name: name, label: Short name, type: string, readonly: true }
+      - { name: local, label: Local, type: string, readonly: true }
+      - { name: full_name, label: Full name, type: string, readonly: true }
+      - { name: members, label: Member count, type: string }
+      - { name: logo, label: Logo address, type: string, readonly: true }
+      - { name: favicon, label: Browser-tab icon address, type: string, readonly: true }
+
+  # --------------------------------------------------------------------------
+  - name: nav
+    label: Main menu
+    type: file
+    path: _data/nav.yml
+    format: yaml
+    fields:
+      - name: menus
+        label: Menus
+        description: "Shown left to right in this order. The footer's About column uses the 'About' menu."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Menu name, type: string, required: true }
+          - name: items
+            label: Items
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Label, type: string, required: true }
+              - { name: url, component: link }
+              - { name: note, label: Small grey note (optional), type: string }
+              - { name: lead, label: Bold (main item in this menu), type: boolean }
+              - { name: divider, label: Thin line before this item, type: boolean }
