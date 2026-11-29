@@ -1,0 +1,60 @@
+# ============================================================================
+# Contract specialists. Drives /contract-specialists/.
+# Source: https://ofnhp.aft.org/contract-specialists and
+#         https://ofnhp.aft.org/contract-specialists/bernadette-yauney (checked 2026-11-29)
+#
+# HOW IT'S ORGANIZED
+#   One entry per specialist. Each lists the bargaining units they cover
+#   ("covers"), and each unit carries its OWN email address.
+#   WHY the email sits on the unit, not the person: the cs… mailboxes belong to
+#   the unit (csinpatientrn, cstech…). When a specialist changes, the mailbox
+#   stays with the unit, so you move the unit to the new person and the
+#   address comes with it.
+#
+#   The "Find Yours" list at the top of the page is built from "covers", in
+#   the order written here: specialists in order, then their units in order.
+#
+# Bios are shortened from the live site's versions to keep the page scannable.
+# Bernadette's full bio is on her own live page, so she has a "full bio" link.
+#
+# ⚠ Bernadette's phone and email are on her profile page but NOT on the live
+#   list page. Copied from her profile here.
+# ============================================================================
+
+specialists:
+  - name: "Bernadette Yauney"
+    photo: "https://ofnhp.aft.org/sites/default/files/styles/teaser_288px/public/media/images/2026/bernadette-yauney.png?itok=SMyxOJpW"
+    phone: "503-319-6998"
+    covers:
+      - { unit: "Registered Nurses", focus: "Inpatient RNs", email: "csinpatientrn@ofnhp.org" }
+    bio: "Bernadette has 37 years in health care, 26 of them as a nurse, mostly in ICU and Neuro ICU. She came to Kaiser in 2020 in the PACU at WMC, after serving as a steward at Providence."
+    bio_url: "https://ofnhp.aft.org/contract-specialists/bernadette-yauney"
+
+  - name: "Aaron O'Malley"
+    photo: "https://ofnhp.aft.org/sites/default/files/styles/teaser_288px/public/media/images/2026/aaron-o-malley-cs-1.png?itok=6zhgZAGp"
+    phone: "503-349-6376"
+    covers:
+      - { unit: "Registered Nurses (OFNHP & ONA)", focus: "Outpatient RNs", email: "csoutpatientrn@ofnhp.org" }
+    bio: "Aaron grew up in Vancouver, WA, and has been a nurse since 2014: Med-Surg Telemetry, the Emergency Department, then Regional Advice Nursing from 2019. Aaron served on the 2025 RN bargaining team and is active on the RAN Joint Staffing Committee and UBT. Off the clock: a small farm with poultry, pigs and dahlias."
+
+  - name: "Leza Hayes"
+    photo: "https://ofnhp.aft.org/sites/default/files/styles/teaser_288px/public/media/images/2026/leza-hayes.png?itok=dQi12vOk"
+    phone: "971-347-4743"
+    covers:
+      - { unit: "Professional Employees", focus: "", email: "cspro@ofnhp.org" }
+    bio: "Leza has been an Urgent Care Physician Associate at Kaiser since 2016 and has served as a steward, CAT Coordinator and Urgent Care stakeholder. Off the clock: hiking, trail running, water and snow sports, gardening and fiber arts."
+
+  - name: "Brenda Boyle"
+    photo: "https://ofnhp.aft.org/sites/default/files/styles/teaser_288px/public/media/images/2026/brenda-boyle-cs-1.png?itok=2FQuHDec"
+    phone: "503-457-6432"
+    covers:
+      - { unit: "Technical Employees", focus: "", email: "cstech@ofnhp.org" }
+    bio: "Brenda joined Kaiser's Tech unit in 2019 and has been a steward and UBT Co-Lead since 2022. She chairs the Tech Recruitment, Retention and Adjustments Committee and sits on the Tech Staffing and Education committees and the SDA. Off the clock: movies, the coast, camping on the Cowlitz and rockhounding."
+
+  - name: "Kerri McNally"
+    photo: "https://ofnhp.aft.org/sites/default/files/styles/teaser_288px/public/media/images/2026/kerri-mcnally.png?itok=jHu7_buL"
+    phone: "503-729-5090"
+    covers:
+      - { unit: "Lab Professionals", focus: "", email: "cslabpro@ofnhp.org" }
+      - { unit: "Dental Hygienists", focus: "", email: "csdental@ofnhp.org" }
+    bio: "Kerri has been an OFNHP member since 2011 and a medical laboratory scientist since 2019, with a focus on stewardship. She was a lab labor co-lead for the HB 2697 staffing law and served on the staffing committee. Off the clock: cooking, reading and her cat, Milo."

@@ -42,6 +42,7 @@ Under the hood, nearly everything you'd want to change is a list in the **`_data
 | Employers on Find My Contract | `_data/contracts.yml` |
 | The main menu | `_data/nav.yml` |
 | Leadership (officers, chairs, open seats) | `_data/leadership.yml` |
+| Contract specialists (units covered, unit emails, bios) | `_data/contract_specialists.yml` |
 | New employee orientation (steps, video, documents) | `_data/orientation.yml` |
 | Member benefits | `_data/benefits.yml` |
 | Colors, spacing | `assets/css/site.css` |

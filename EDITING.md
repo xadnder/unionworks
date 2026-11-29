@@ -33,6 +33,7 @@ Every **Save** goes live about **one minute** later.
 | Which form each workplace uses for staffing reports | **Staffing forms** |
 | Employers on Find My Contract | **Contracts** |
 | Officers, chairs, vice chairs, open seats | **Leadership** |
+| Contract specialists: who covers which unit, phones, unit emails, bios | **Contract specialists** |
 | Orientation steps, video, documents | **New employee orientation** |
 | Member benefits cards | **Member benefits** |
 | Phone, email, offices, social links | **Banner & contact info** |

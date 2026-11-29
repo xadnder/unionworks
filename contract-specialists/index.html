@@ -1,0 +1,78 @@
+---
+layout: page
+title: "Contract Specialists"
+eyebrow: "About OFNHP"
+lede: "Each Kaiser Permanente bargaining unit has a contract specialist. Find yours, then call or email them directly."
+description: "OFNHP's contract specialists for Kaiser Permanente bargaining units, with phone numbers and email addresses."
+---
+{%- comment -%}
+  Everything about the specialists comes from _data/contract_specialists.yml.
+  The "Find Yours" list is built from each specialist's "covers" list, so a
+  unit only has to be entered once and the two halves of the page can't
+  disagree. Card anchors come from the name (slugify), so no extra field.
+{%- endcomment -%}
+{%- assign CS = site.data.contract_specialists.specialists -%}
+
+<section class="cs-finder" aria-labelledby="find">
+  <h2 id="find">Find Your Contract Specialist</h2>
+  <ul class="cs-finder__list">
+    {%- for s in CS %}
+    {%- assign sid = s.name | slugify %}
+    {%- for c in s.covers %}
+    <li>
+      <a class="cs-finder__row" href="#{{ sid }}">
+        <span class="cs-finder__unit">{{ c.unit }}{% if c.focus and c.focus != "" %}<span class="cs-finder__focus">{{ c.focus }}</span>{% endif %}</span>
+        <span class="cs-finder__name">{{ s.name }} <span aria-hidden="true">→</span></span>
+      </a>
+    </li>
+    {%- endfor %}
+    {%- endfor %}
+  </ul>
+  <p class="cs-finder__note"><strong>Not at Kaiser Permanente?</strong> Call the office at <a href="tel:{{ site.data.site.phone_link }}">{{ site.data.site.phone }}</a> and we'll connect you with the right person.</p>
+</section>
+
+<aside class="callout">
+  <p><strong>Questions about your contract?</strong> Your <a href="https://ofnhp.aft.org/steward-roster">steward</a> works alongside you and is usually the fastest first call. Your contract specialist is the next. Looking for the contract itself? <a href="{% include href.html url='/contracts/' %}">Find your contract</a>.</p>
+</aside>
+
+<section class="cs-section" aria-labelledby="meet">
+  <h2 id="meet">Meet the Specialists</h2>
+  <div class="cs-cards">
+    {%- for s in CS %}
+    {%- assign sid = s.name | slugify %}
+    {%- assign first = s.name | split: " " | first %}
+    {%- comment -%} "tel:" links need digits only; the page shows the number as written {%- endcomment -%}
+    {%- assign tel = s.phone | remove: "(" | remove: ")" | remove: "-" | remove: " " | remove: "." %}
+    <article class="cs-card" id="{{ sid }}">
+      {%- capture photo_src %}{% include photo-src.html item=s %}{% endcapture %}
+      {%- assign photo_src = photo_src | strip %}
+      {%- if photo_src != "" %}
+      <img class="cs-card__photo" src="{{ photo_src }}" alt="Photo of {{ s.name }}" loading="lazy" style="object-position: {% include photo-pos.html item=s %}">
+      {%- endif %}
+      <div class="cs-card__body">
+        <ul class="cs-card__units" aria-label="Covers">
+          {%- for c in s.covers %}
+          <li>{{ c.unit }}{% if c.focus and c.focus != "" %}: {{ c.focus }}{% endif %}</li>
+          {%- endfor %}
+        </ul>
+        <h3>{{ s.name }}</h3>
+        {%- if s.bio and s.bio != "" %}
+        <p class="cs-card__bio">{{ s.bio }}{% if s.bio_url and s.bio_url != "" %} <a href="{% include href.html url=s.bio_url %}">Full bio<span class="visually-hidden"> of {{ s.name }}</span></a>{% endif %}</p>
+        {%- endif %}
+        <ul class="cs-card__contact">
+          {%- if s.phone and s.phone != "" %}
+          <li><a class="btn btn-red" href="tel:+1{{ tel }}">Call {{ first }}</a><span class="cs-card__detail">{{ s.phone }} (cell)</span></li>
+          {%- endif %}
+          {%- for c in s.covers %}{% if c.email and c.email != "" %}
+          <li><a class="btn btn-outline" href="mailto:{{ c.email }}">Email {{ first }}{% if s.covers.size > 1 %}: {{ c.unit }}{% endif %}</a><span class="cs-card__detail">{{ c.email }}</span></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<aside class="callout">
+  <p><strong>Looking for someone else?</strong> Your elected bargaining unit chairs are on the <a href="{% include href.html url='/leadership/' %}">Leadership</a> page. Organizers and office staff are on the <a href="https://ofnhp.aft.org/union-staff">union staff page</a>.</p>
+</aside>

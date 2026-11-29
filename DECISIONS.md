@@ -136,3 +136,17 @@
 
 **Rejected:** forking Pages CMS to add a cropper (we'd own a fork forever); an external editor like Photopea/Canva (extra accounts, and no preview of our shapes); fixed crops per shape (several files per photo, and every editor would have to make them).
 
+## D-17: Contract Specialists page, organized by bargaining unit (2026-11-29)
+
+**Decision:** `/contract-specialists/` opens with a "Find Your Contract Specialist" list (bargaining unit → name, linking down to that person's card), then one card per specialist: units covered, short bio, a Call button and an Email button per unit. Order follows the units (RN inpatient, RN outpatient, Professionals, Techs, Lab, Dental), not the live page's order.
+
+**Why:** members arrive knowing their unit, not the specialist's name, so the unit is the way in. The list is built from the same data as the cards, so they can't disagree.
+
+**Email belongs to the unit, not the person.** The cs… mailboxes are named for units (cstech, csinpatientrn), and Kerri has two because she covers two units. Storing the address on the unit means a staffing change is "move the unit to the new person" and the address follows. It also gives Kerri two clearly labeled email buttons instead of one ambiguous one.
+
+**Bios are shortened** from the live site to two or three sentences so the page stays scannable; Bernadette's links to her full live bio.
+
+**Not covered:** non-Kaiser units have no specialist listed on the live site, so the page sends those members to the office number rather than guessing.
+
+**Links:** Leadership and Find My Contract now point here. The menu and the homepage resources list still point at the live page until changed in the editor (they're data, and this update doesn't overwrite data files).
+
