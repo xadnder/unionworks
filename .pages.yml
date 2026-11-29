@@ -69,7 +69,7 @@ content:
             label: Badge
             type: string
             required: true
-            description: "Short word on the badge: Bargaining, In court, TA reached, Vote now…"
+            description: "Short words on the badge, in Title Case: Bargaining, In Court, TA Reached, Vote Now…"
           - name: urgent
             label: Urgent
             type: boolean
@@ -78,7 +78,7 @@ content:
           - name: action
             label: Link wording
             type: string
-            description: "Say what clicking does: 'Follow bargaining', 'See the TA and how to vote'."
+            description: "Say what clicking does, in Title Case: 'Follow Bargaining', 'See the TA and How to Vote'."
           - { name: url, component: link }
 
       - name: news
@@ -126,7 +126,7 @@ content:
             options: { values: [contract, staffing, steward, grievance] }
           - { name: title, label: Title, type: string, required: true, description: "Titles use Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - { name: text, label: Description, type: text }
-          - { name: go, label: Link wording, type: string }
+          - { name: go, label: Link wording, type: string, description: "Title Case, like titles: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
           - { name: url, component: link }
 
       - name: involved
@@ -294,7 +294,7 @@ content:
             pattern:
               regex: "^(https?://|/|mailto:|tel:|#)"
               message: "Start with https://, /, #, mailto: or tel:"
-          - { name: go, label: Link wording, type: string }
+          - { name: go, label: Link wording, type: string, description: "Title Case, like titles: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
       - name: documents
         label: Documents
         type: object
@@ -338,7 +338,7 @@ content:
                 list:
                   collapsible: { collapsed: true, summary: "{title}" }
                 fields:
-                  - { name: title, label: Button text, type: string, required: true }
+                  - { name: title, label: Button text, type: string, required: true, description: "Title Case, like titles: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
                   - { name: url, component: link }
               - name: details
                 label: Full article on the current site (optional)
