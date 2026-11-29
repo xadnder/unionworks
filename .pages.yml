@@ -263,6 +263,50 @@ content:
                       - { name: photo, label: Headshot address (optional), type: string, description: "Square photos work best. Leave blank for none." }
 
   # --------------------------------------------------------------------------
+  - name: orientation
+    label: New employee orientation
+    type: file
+    path: _data/orientation.yml
+    format: yaml
+    fields:
+      - name: video_id
+        label: YouTube video ID
+        type: string
+        required: true
+        description: "Only the part after v= in the YouTube address, e.g. bIFZa2TKC-8"
+        pattern:
+          regex: "^[A-Za-z0-9_-]{6,20}$"
+          message: "Just the ID (letters, numbers, - and _), not the whole address."
+      - { name: video_title, label: Video title, type: string, required: true }
+      - name: steps
+        label: First steps
+        description: "Shown numbered, in this order. Keep it to about six."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Step, type: string, required: true }
+          - { name: text, label: Description, type: text }
+          - name: url
+            label: Link
+            type: string
+            description: "A page (/contracts/), a full address, '#video' for the video on this page, or tel:+1… for a phone number."
+            pattern:
+              regex: "^(https?://|/|mailto:|tel:|#)"
+              message: "Start with https://, /, #, mailto: or tel:"
+          - { name: go, label: Link wording, type: string }
+      - name: documents
+        label: Documents
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Description (optional), type: string }
+          - { name: audience, label: For (optional), type: string, description: "e.g. Kaiser employees" }
+          - { name: url, component: link }
+
+  # --------------------------------------------------------------------------
   - name: site
     label: Banner & contact info
     type: file
