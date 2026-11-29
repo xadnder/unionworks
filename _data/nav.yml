@@ -115,7 +115,7 @@ menus:
         lead: true
         divider: false
       - title: Member benefits
-        url: https://ofnhp.aft.org/member-benefits
+        url: /benefits/
         lead: false
         divider: false
       - title: New employee orientation
