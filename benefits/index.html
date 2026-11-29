@@ -1,0 +1,49 @@
+---
+layout: page
+title: "Member benefits"
+eyebrow: "Membership"
+lede: "What your membership gets you, beyond a strong contract. Look for the label on each card to see who it's for."
+description: "OFNHP member benefits: liability insurance, AFT+ discounts, the Pro Ed Fund and more, with direct links to forms and guides."
+---
+{%- comment -%}
+  Content comes from _data/benefits.yml. Edit it there or in Pages CMS.
+  Layout: one section per audience group → benefit cards (label, summary,
+  key fact, buttons) → "not a member yet?" panel.
+{%- endcomment -%}
+{%- assign B = site.data.benefits -%}
+
+{%- for g in B.groups %}
+<section class="lead-section" aria-labelledby="bg{{ forloop.index }}">
+  <h2 id="bg{{ forloop.index }}">{{ g.name }}</h2>
+  <div class="benefits">
+    {%- for b in g.benefits %}
+    <article class="benefit">
+      {%- if b.for %}<span class="person__unit">{{ b.for }}</span>{% endif %}
+      <h3>{{ b.title }}</h3>
+      {%- if b.highlight %}<p class="benefit__highlight">{{ b.highlight }}</p>{% endif %}
+      <p>{{ b.summary }}</p>
+      <div class="benefit__links">
+        {%- for l in b.links %}
+        <a class="{% if forloop.first %}btn btn-red btn-sm{% else %}benefit__link{% endif %}" href="{% include href.html url=l.url %}">{{ l.title }}</a>
+        {%- endfor %}
+      </div>
+      {%- if b.details %}<a class="benefit__details" href="{{ b.details }}">Full details on the current site →</a>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}
+
+{%- if B.join %}
+<aside class="neo-help" aria-labelledby="join-h">
+  <div>
+    <span class="eyebrow">Not a member yet?</span>
+    <h2 id="join-h">{{ B.join.title }}</h2>
+    <p>{{ B.join.text }}</p>
+  </div>
+  <div class="neo-help__actions">
+    <a class="btn btn-red" href="{{ B.join.form_url }}">Fill out the membership form</a>
+    <a class="btn btn-outline" href="{{ B.join.rights_url }}">Know your rights</a>
+  </div>
+</aside>
+{%- endif %}

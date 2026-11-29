@@ -43,6 +43,7 @@ Under the hood, nearly everything you'd want to change is a list in the **`_data
 | The main menu | `_data/nav.yml` |
 | Leadership (officers, chairs, open seats) | `_data/leadership.yml` |
 | New employee orientation (steps, video, documents) | `_data/orientation.yml` |
+| Member benefits | `_data/benefits.yml` |
 | Colors, spacing | `assets/css/site.css` |
 | Fonts | `assets/fonts/` (served from this site) |
 | The editor's forms | `.pages.yml` |
@@ -89,6 +90,7 @@ staffing/            Report Unsafe Staffing page
 contracts/           Find My Contract page
 leadership/          Leadership page
 orientation/         New Employee Orientation page
+benefits/            Member Benefits page
 404.html             "page not found", points back to the live site
 ```
 

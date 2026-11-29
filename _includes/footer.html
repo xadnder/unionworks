@@ -31,7 +31,7 @@
         {%- for task in site.data.home.tasks %}
         <li><a href="{% include href.html url=task.url %}">{{ task.title }}</a></li>
         {%- endfor %}
-        <li><a href="https://ofnhp.aft.org/member-benefits">Member benefits</a></li>
+        <li><a href="{{ '/benefits/' | relative_url }}">Member benefits</a></li>
         <li><a href="https://ofnhp.aft.org/events-calendar">Events calendar</a></li>
       </ul>
     </div>

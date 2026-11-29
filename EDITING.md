@@ -34,6 +34,7 @@ Every **Save** goes live about **one minute** later.
 | Employers on Find My Contract | **Contracts** |
 | Officers, chairs, vice chairs, open seats | **Leadership** |
 | Orientation steps, video, documents | **New employee orientation** |
+| Member benefits cards | **Member benefits** |
 | Phone, email, offices, social links | **Banner & contact info** |
 | The menu at the top of every page | **Main menu** |
 
