@@ -89,3 +89,11 @@
 - Leadership jump-link anchors are generated from employer names (`slugify`) instead of a hand-typed `id`.
 
 **Why:** A form needs one consistent shape per field. Rendered output was checked identical before and after the reshape, apart from whitespace.
+
+### D-12 · 2026-11-28 · Videos load only when clicked
+
+**Decision:** The orientation video appears as a brand-colored "Play" button. Clicking it swaps in YouTube's privacy-enhanced player (youtube-nocookie.com). Without JavaScript it's a plain link to the video on YouTube.
+
+**Why:** An embedded YouTube player contacts Google as soon as the page opens, even if nobody watches, which undoes D-10's reason for dropping Google Fonts. The button also skips YouTube's own thumbnail image, which comes from Google's servers too.
+
+**Cost:** No video thumbnail. Accepted: the poster uses brand colors and says what the video is.

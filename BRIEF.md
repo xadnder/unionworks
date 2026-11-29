@@ -12,7 +12,7 @@ Members come to the site for four jobs: **find my contract, report unsafe staffi
 
 ## Scope
 
-**Rebuilt here:** the homepage, `/staffing/` (Report Unsafe Staffing), `/contracts/` (Find My Contract) and `/leadership/` (Leadership).
+**Rebuilt here:** the homepage, `/staffing/` (Report Unsafe Staffing), `/contracts/` (Find My Contract), `/leadership/` (Leadership) and `/orientation/` (New Employee Orientation).
 
 **Not rebuilt (linked to the live site):** every other page, every photo, every PDF, the grievance form, the steward roster, membership signup, news articles.
 

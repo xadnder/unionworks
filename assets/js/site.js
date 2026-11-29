@@ -1,9 +1,10 @@
 /* ==========================================================================
-   OFNHP site: small menu niceties.
+   OFNHP site: small menu niceties, plus click-to-play videos.
    The menus already work with no script (<details>/<summary>). This only adds:
      - one dropdown open at a time,
      - close on Escape or a click outside,
-     - close the phone menu after following an in-page link.
+     - close the phone menu after following an in-page link,
+     - click-to-play videos (see the bottom of this file).
    ========================================================================== */
 (function () {
   "use strict";
@@ -38,4 +39,24 @@
       a.addEventListener("click", function () { toggle.open = false; });
     });
   }
+
+  // Click-to-play videos (New Employee Orientation).
+  // WHY: an embedded YouTube player contacts Google as soon as the page loads,
+  // even if nobody watches. The page shows a plain button instead and loads the
+  // player (privacy-enhanced youtube-nocookie.com) only when someone clicks.
+  // Without JavaScript, the button is an ordinary link to the video on YouTube.
+  document.querySelectorAll("a[data-video-id]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var id = link.getAttribute("data-video-id");
+      if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return; // unexpected ID: just follow the link
+      e.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      frame.title = link.getAttribute("data-video-title") || "Video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
 })();

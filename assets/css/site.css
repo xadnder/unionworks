@@ -63,6 +63,8 @@ h1, h2, h3 { font-family: var(--head); font-weight: 500; line-height: 1.15; marg
 .btn-ghost { border-color: rgba(255,255,255,.75); color: #fff; }
 .btn-ghost:hover { background: rgba(255,255,255,.14); }
 .btn-sm { padding: 11px 20px; }
+.btn-outline { border-color: var(--line); color: var(--ink); background: #fff; }
+.btn-outline:hover { border-color: var(--red); color: var(--red-dark); }
 
 /* ---------- Logo crop ----------
    The live logo file (1000x165) is mostly transparent padding; the mark sits
@@ -343,6 +345,58 @@ section.block.news { background: var(--mist); }
 .open-seats li { background: #fff; border-radius: 8px; padding: 9px 12px; font-weight: 600; color: var(--ink); font-size: 15.5px; }
 .seat-site { display: block; font-weight: 400; font-size: 13.5px; color: var(--charcoal); }
 @media (max-width: 760px) { .open-seats { grid-template-columns: 1fr; } }
+
+/* ---------- New employee orientation ----------
+   A numbered path (steps), a click-to-play video, documents, and who to ask. */
+.neo-lede { font-size: 20px; line-height: 1.55; max-width: 40em; color: var(--ink); margin: 0 0 44px; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 980px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .steps { grid-template-columns: 1fr; gap: 10px; } }
+.step { display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 20px; }
+.step__num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff;
+  display: grid; place-items: center; font: 500 22px/1 var(--head); }
+.step__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.step h3 { font-size: 22px; }
+.step p { margin: 0; font-size: 16px; line-height: 1.5; }
+.step__go { margin-top: 4px; font-weight: 700; font-size: 15px; text-decoration: none; }
+.step__go:hover { text-decoration: underline; }
+
+/* Video: a brand-colored poster until clicked (assets/js/site.js swaps in the player) */
+.neo-video { scroll-margin-top: 100px; }
+.video-frame { position: relative; aspect-ratio: 16/9; max-width: 860px; border-radius: var(--radius); overflow: hidden;
+  background: var(--charcoal); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-poster { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  text-decoration: none; color: #fff; text-align: center; padding: 20px;
+  background: linear-gradient(135deg, var(--charcoal) 0%, var(--ink) 100%); }
+.video-play { width: 84px; height: 84px; border-radius: 50%; background: var(--red); display: grid; place-items: center;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); transition: transform .15s, background .15s; }
+.video-play svg { margin-left: 4px; }
+.video-poster:hover .video-play { transform: scale(1.06); background: var(--red-dark); }
+.video-label strong { display: block; font: 500 clamp(20px, 2.6vw, 28px)/1.2 var(--head); }
+.video-label span { display: block; font-size: 14px; color: #E4E4E4; margin-top: 4px; }
+
+/* Documents */
+.docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.doc { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; text-decoration: none; color: var(--ink); height: 100%; }
+.doc:hover { border-color: var(--red); }
+.doc__icon { flex: none; width: 48px; height: 58px; border-radius: 6px; background: var(--red-tint); color: var(--red-dark);
+  display: grid; place-items: center; font: 700 13px/1 var(--body); letter-spacing: .06em; }
+.doc__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.doc__text strong { font: 500 20px/1.2 var(--head); }
+.doc__audience { font: 700 12px/1.3 var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--red-dark); }
+
+/* Who to ask */
+.neo-help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px;
+  background: var(--mist); border-radius: var(--radius); padding: 28px; }
+.neo-help h2 { font-size: clamp(26px, 3vw, 34px); margin: 6px 0 8px; }
+.neo-help p { margin: 0; max-width: 34em; }
+.neo-help__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.neo-help__email { font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.neo-help__email:hover { text-decoration: underline; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #E4E4E4; font-size: 16px; }

@@ -1,0 +1,86 @@
+---
+layout: page
+title: "Welcome to your union"
+eyebrow: "New employee orientation"
+description: "New to OFNHP? Your first steps: watch the orientation video, read your welcome packet, join, find your contract and meet your steward."
+---
+{%- comment -%}
+  Words, steps, documents and the video ID come from _data/orientation.yml.
+  Layout: intro → numbered first steps → video (loads only when clicked) →
+  documents → who to ask.
+{%- endcomment -%}
+{%- assign O = site.data.orientation -%}
+{%- assign S = site.data.site -%}
+
+<p class="neo-lede">You're one of {{ S.members }} nurses and health professionals across Oregon and Southwest Washington who make up OFNHP, {{ S.local }}. We bargain the contract that sets your pay and protections, and we have each other's backs at work. Here's how to get started.</p>
+
+<!-- First steps -->
+<section class="lead-section" aria-labelledby="steps-h">
+  <h2 id="steps-h">Your first steps</h2>
+  <ol class="steps">
+    {%- for step in O.steps %}
+    <li class="step">
+      <span class="step__num" aria-hidden="true">{{ forloop.index }}</span>
+      <div class="step__body">
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+        {%- if step.url %}
+        <a class="step__go" href="{% include href.html url=step.url %}">{{ step.go | default: "Go" }} →</a>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<!-- Video. WHY a click-to-load button instead of an embedded player: an
+     embedded YouTube player contacts Google as soon as the page opens, even if
+     nobody presses play. This button contacts no one until it's clicked. Without
+     JavaScript it's a plain link to the video on YouTube. -->
+<section class="lead-section neo-video" id="video" aria-labelledby="video-h">
+  <h2 id="video-h">Orientation video</h2>
+  <div class="video-frame">
+    <a class="video-poster" href="https://www.youtube.com/watch?v={{ O.video_id }}" data-video-id="{{ O.video_id }}" data-video-title="{{ O.video_title }}">
+      <span class="video-play" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <span class="video-label">
+        <strong>Play: {{ O.video_title }}</strong>
+        <span>Plays here, from YouTube</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- Documents -->
+<section class="lead-section" aria-labelledby="docs-h">
+  <h2 id="docs-h">Documents to keep</h2>
+  <ul class="docs">
+    {%- for d in O.documents %}
+    <li>
+      <a class="doc" href="{% include href.html url=d.url %}">
+        <span class="doc__icon" aria-hidden="true">PDF</span>
+        <span class="doc__text">
+          {%- if d.audience %}<span class="doc__audience">{{ d.audience }}</span>{% endif %}
+          <strong>{{ d.title }}</strong>
+          {%- if d.text %}<span class="who">{{ d.text }}</span>{% endif %}
+        </span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<!-- Who to ask -->
+<aside class="neo-help" aria-labelledby="help-h">
+  <div>
+    <span class="eyebrow">Questions?</span>
+    <h2 id="help-h">Ask a steward, or call us</h2>
+    <p>Stewards are coworkers trained to help. For anything else, the union office is a call or email away.</p>
+  </div>
+  <div class="neo-help__actions">
+    <a class="btn btn-red" href="https://ofnhp.aft.org/steward-roster">Find my steward</a>
+    <a class="btn btn-outline" href="tel:{{ S.phone_link }}">{{ S.phone }}</a>
+    <a class="neo-help__email" href="mailto:{{ S.email }}">{{ S.email }}</a>
+  </div>
+</aside>

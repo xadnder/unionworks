@@ -1,0 +1,51 @@
+# ============================================================================
+# New Employee Orientation page (/orientation/).
+# Source: https://ofnhp.aft.org/new-employee-orientation-0 (checked 2026-11-28)
+# Edit through Pages CMS → "New employee orientation".
+# ============================================================================
+
+# The orientation video. Only the YouTube video ID: the part after "v=" in
+# https://www.youtube.com/watch?v=bIFZa2TKC-8
+video_id: "bIFZa2TKC-8"
+video_title: "OFNHP new employee orientation"
+
+# Numbered steps, shown in this order. "url" can be a page on this site
+# ("/contracts/"), a full address, a PDF, "#video" (the video on this page),
+# or "tel:+1…" for a phone number.
+steps:
+  - title: "Watch the orientation video"
+    text: "A short introduction to OFNHP, your contract and how your union works."
+    url: "#video"
+    go: "Watch now"
+  - title: "Read your welcome packet"
+    text: "The essentials from orientation, in one document to keep."
+    url: "https://ofnhp.aft.org/sites/default/files/contract_specialist79.pdf"
+    go: "Open the packet (PDF)"
+  - title: "Join OFNHP"
+    text: "Membership is how we win fair contracts and safe staffing. It takes a few minutes online."
+    url: "https://ofnhp.aft.org/member-benefits/review-your-union-rights-and-become-member"
+    go: "Become a member"
+  - title: "Find your contract"
+    text: "Your pay, schedule rules and protections are written down. Know where to look."
+    url: "/contracts/"
+    go: "Choose your employer"
+  - title: "Meet your steward"
+    text: "A trained coworker on your unit who can answer questions and back you up."
+    url: "https://ofnhp.aft.org/steward-roster"
+    go: "See the steward roster"
+  - title: "Save the union's number"
+    text: "Put the office number in your phone now, before you need it."
+    url: "tel:+15036579974"
+    go: "Call (503) 657-9974"
+
+# Documents from orientation. "audience" is optional, e.g. "Kaiser employees".
+documents:
+  - title: "Welcome packet"
+    text: "Everything from orientation in one place."
+    url: "https://ofnhp.aft.org/sites/default/files/contract_specialist79.pdf"
+  - title: "Kaiser new member handout"
+    text: "Information specific to working at Kaiser Permanente."
+    audience: "Kaiser employees"
+    url: "https://ofnhp.aft.org/sites/default/files/contract_specialist95.pdf"
+  - title: "Union Security Notice"
+    url: "https://ofnhp.aft.org/sites/default/files/article_pdf_files/2023-03/usn_all.pdf"
