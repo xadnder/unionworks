@@ -307,6 +307,55 @@ content:
           - { name: url, component: link }
 
   # --------------------------------------------------------------------------
+  - name: benefits
+    label: Member benefits
+    type: file
+    path: _data/benefits.yml
+    format: yaml
+    fields:
+      - name: groups
+        label: Groups
+        description: "One section per audience, e.g. 'For every member', 'For Kaiser Permanente members'."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Group heading, type: string, required: true }
+          - name: benefits
+            label: Benefits
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Benefit, type: string, required: true }
+              - { name: for, label: Who it's for, type: string, description: "Small label on the card, e.g. All members, Kaiser Pro unit" }
+              - { name: summary, label: What it is, type: text, required: true, description: "One or two plain sentences." }
+              - { name: highlight, label: Key fact (optional), type: string, description: "e.g. $1,200 a year" }
+              - name: links
+                label: Buttons
+                description: "The first one is the main red button."
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields:
+                  - { name: title, label: Button text, type: string, required: true }
+                  - { name: url, component: link }
+              - name: details
+                label: Full article on the current site (optional)
+                type: string
+                pattern:
+                  regex: "^https?://"
+                  message: "Start with https://"
+      - name: join
+        label: "'Not a member yet?' panel"
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: rights_url, label: "'Know your rights' link", component: link }
+          - { name: form_url, label: Membership form link, component: link }
+
+  # --------------------------------------------------------------------------
   - name: site
     label: Banner & contact info
     type: file
