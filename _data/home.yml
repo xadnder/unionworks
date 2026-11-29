@@ -84,7 +84,7 @@ resources:
   - title: New employee orientation
     url: /orientation/
   - title: Member benefits
-    url: https://ofnhp.aft.org/member-benefits
+    url: /benefits/
   - title: Forms
     url: https://ofnhp.aft.org/forms
   - title: Key documents
