@@ -28,23 +28,20 @@ groups:
           travel, meals, childcare, licensure fees, memberships, publications
           and materials. No manager approval needed. Submit within 2 months of
           the expense."
-        highlight: $1,200 a year at 1.0 FTE · up to $1,200 rolls over
         links:
           - title: Read the full guide
             url: https://ofnhp.aft.org/member-benefits/guide-pro-ed-fund
-          - title: Find your contract (Article 9)
-            url: /contracts/
         details: https://ofnhp.aft.org/member-benefits/guide-pro-ed-fund
-      - title: Emergency dental reimbursement
-        for: Kaiser members
+      - title: Emergency Dental Reimbursement
+        for: Kaiser Members
         summary: Paid an extra copay for emergency dental care? You may be able to get
           it reimbursed. The instructions walk you through the process.
         links:
-          - title: Reimbursement instructions (PDF)
+          - title: Reimbursement instructions
             url: https://ofnhp.aft.org/files/dental_reimbursement_instructions.pdf
         details: https://ofnhp.aft.org/member-benefits/kaiser-emergency-dental-benefit
 join:
-  title: Benefits come with membership
+  title: Benefits Come With Membership
   text: These programs are for OFNHP members. Know your rights as a represented
     employee, then join your coworkers.
   rights_url: https://ofnhp.aft.org/member-benefits/review-your-union-rights-and-become-member
