@@ -5,12 +5,6 @@ eyebrow: "About OFNHP"
 lede: "Each Kaiser Permanente bargaining unit has a contract specialist. Find yours, then call or email them directly."
 description: "OFNHP's contract specialists for Kaiser Permanente bargaining units, with phone numbers and email addresses."
 ---
-{%- comment -%}
-  Everything about the specialists comes from _data/contract_specialists.yml.
-  The "Find Yours" list is built from each specialist's "covers" list, so a
-  unit only has to be entered once and the two halves of the page can't
-  disagree. Card anchors come from the name (slugify), so no extra field.
-{%- endcomment -%}
 {%- assign CS = site.data.contract_specialists.specialists -%}
 
 <section class="cs-finder" aria-labelledby="find">
@@ -41,7 +35,6 @@ description: "OFNHP's contract specialists for Kaiser Permanente bargaining unit
     {%- for s in CS %}
     {%- assign sid = s.name | slugify %}
     {%- assign first = s.name | split: " " | first %}
-    {%- comment -%} "tel:" links need digits only; the page shows the number as written {%- endcomment -%}
     {%- assign tel = s.phone | remove: "(" | remove: ")" | remove: "-" | remove: " " | remove: "." %}
     <article class="cs-card" id="{{ sid }}">
       {%- capture photo_src %}{% include photo-src.html item=s %}{% endcapture %}
