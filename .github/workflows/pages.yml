@@ -1,0 +1,86 @@
+# ============================================================================
+# Build and publish the site (itsmyunion.org) with GitHub Pages.
+#
+# WHY THIS FILE EXISTS (DECISIONS.md, D-18)
+#   The Events Calendar page needs OFNHP's Google Calendar downloaded fresh
+#   before each build. GitHub's built-in "Deploy from a branch" can't run that
+#   step, so this workflow does the same Jekyll build GitHub always did, with
+#   one extra step first.
+#
+#   For this to take effect, the repo's Settings → Pages → Source must be
+#   "GitHub Actions". (With "Deploy from a branch", this file's deploy step fails
+#   and the old built-in build keeps publishing, without fresh events.)
+#
+# WHEN IT RUNS
+#   - every push to main (including every save in Pages CMS)
+#   - every hour, at 17 minutes past (picks up calendar changes)
+#   - by hand: Actions tab → "Build and deploy site" → Run workflow
+#
+# IF THE HOURLY RUNS STOP
+#   GitHub pauses scheduled runs in a repo with no activity for 60 days.
+#   The Events page then says "This list may be out of date". To restart:
+#   Actions tab → "Build and deploy site" → "Enable workflow" (or just save
+#   anything in Pages CMS). See EDITING.md, "Events Calendar".
+# ============================================================================
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+# Only what's needed: read the repo, publish to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publish at a time; a queued run waits rather than cancelling one mid-publish.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the site files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the calendar tools
+        run: pip install -r tools/requirements.txt
+
+      # Writes _data/events.json. Never fails the build: if Google doesn't
+      # answer, the Events page shows a link to Google Calendar instead.
+      - name: Download the events calendar
+        run: python tools/build_events.py
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Package the site
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
