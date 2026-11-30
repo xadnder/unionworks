@@ -1,15 +1,3 @@
-# ============================================================================
-# Where each member reports unsafe staffing. Drives /staffing/.
-# Source: https://ofnhp.aft.org/ado (checked 2026-11-22)
-#
-# form: the label on the badge. "OHA form" gets the bright badge.
-#
-# ⚠ CONFIRM: the Kaiser "Inpatient Techs, Lab Pros & Pros" row follows the
-#   2024 notice on the live page (they keep using the ADO form until the OHA
-#   rollout completes). If they now file with OHA, change that row's url to
-#   the OHA form and its form to "OHA form".
-# ============================================================================
-
 groups:
   - name: "Kaiser Permanente"
     routes:
