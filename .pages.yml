@@ -328,6 +328,44 @@ content:
           - { name: photo_focus, component: photo_focus }
 
   # --------------------------------------------------------------------------
+  - name: staff
+    label: Union staff
+    type: file
+    path: _data/staff.yml
+    format: yaml
+    fields:
+      - name: groups
+        label: Staff groups
+        description: "Groups show on the page in this order. Contract specialists are on their own page, not here."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Group name, type: string, required: true, description: "e.g. Internal Organizers. Title Case." }
+          - { name: role, label: Job title for everyone in this group (optional), type: string, description: "Shown under each name that has no job title of its own. Saves typing 'Internal Organizer' twelve times." }
+          - { name: intro, label: Short description (optional), type: text, description: "One sentence about what this group does for members." }
+          - name: people
+            label: People
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: title, label: Job title (optional), type: string, description: "Leave blank to use the group's job title." }
+              - { name: covers, label: Worksites or units covered (optional), type: string, description: "e.g. Kaiser Westside, PeaceHealth Southwest. Helps members find their organizer." }
+              - { name: phone, label: Phone, type: string, description: "As it should appear, e.g. 503-555-0123 or (503) 657-9974 ext. 8621. Tapping it dials." }
+              - name: phone_label
+                label: Phone type
+                type: select
+                default: Cell
+                options: { values: [Cell, Office, Phone] }
+              - { name: email, label: Email, type: string, description: "Address only, e.g. name@ofnhp.org" }
+              - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The Photo Framer (itsmyunion.org/photo-framer/) crops one around the face for you. If this is filled, it's used instead of the address below." }
+              - { name: photo, component: photo_address, label: …or paste a headshot address }
+              - { name: photo_position, component: photo_position }
+              - { name: photo_focus, component: photo_focus }
+
+  # --------------------------------------------------------------------------
   - name: orientation
     label: New employee orientation
     type: file
