@@ -1,0 +1,85 @@
+---
+layout: page
+title: "Contact Us"
+eyebrow: "About OFNHP"
+lede: "Call, email or visit. If you're not sure who to ask, start with the office and we'll get you to the right person."
+description: "How to reach OFNHP: phone, email, fax, and our Tigard, Vancouver and Springfield offices."
+---
+{%- comment -%}
+  All the contact details come from _data/site.yml (the "Site" entry in the
+  editor), the same place the header and footer read them. Change a phone
+  number there once and every page follows.
+
+  WHY no embedded maps: a Google map embed loads Google on every visit, before
+  anyone asks for it (the same privacy line as click-to-play video, D-12).
+  "Directions" links open Google Maps only when someone taps them.
+  WHY no contact form: this site has no server to receive one; email does the
+  same job without a third-party form service.
+{%- endcomment -%}
+{%- assign S = site.data.site -%}
+
+<section class="contact-main" aria-labelledby="reach">
+  <h2 id="reach" class="visually-hidden">Reach the Union Office</h2>
+  <a class="contact-big" href="tel:{{ S.phone_link }}">
+    <span class="contact-big__label">Call</span>
+    <span class="contact-big__value">{{ S.phone }}</span>
+  </a>
+  <a class="contact-big" href="mailto:{{ S.email }}">
+    <span class="contact-big__label">Email</span>
+    <span class="contact-big__value">{{ S.email }}</span>
+  </a>
+  {%- if S.fax and S.fax != "" %}
+  <div class="contact-big contact-big--plain">
+    <span class="contact-big__label">Fax</span>
+    <span class="contact-big__value">{{ S.fax }}</span>
+  </div>
+  {%- endif %}
+</section>
+
+<section class="contact-routes" aria-labelledby="who">
+  <h2 id="who">Who to Contact</h2>
+  <ul class="contact-routes__list">
+    <li>
+      <h3>A Problem at Work</h3>
+      <p>Your <a href="https://ofnhp.aft.org/steward-roster">steward</a> is the fastest first call. Contract questions, discipline and grievances: your <a href="{% include href.html url='/contract-specialists/' %}">contract specialist</a>.</p>
+    </li>
+    <li>
+      <h3>A Specific Staff Member</h3>
+      <p>Organizers, communications and office staff are all on the <a href="{% include href.html url='/union-staff/' %}">Union Staff</a> page with direct phone numbers and email.</p>
+    </li>
+    <li>
+      <h3>Your Elected Leaders</h3>
+      <p>Officers and bargaining unit chairs are on the <a href="{% include href.html url='/leadership/' %}">Leadership</a> page.</p>
+    </li>
+    <li>
+      <h3>Joining OFNHP</h3>
+      <p>New to your job? See <a href="{% include href.html url='/orientation/' %}">New Employee Orientation</a>, or <a href="{{ S.join_url }}">become a member</a> now.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="contact-offices" aria-labelledby="offices">
+  <h2 id="offices">Our Offices</h2>
+  <ul class="contact-offices__list">
+    {%- for o in S.offices %}
+    {%- capture addr %}{{ o.street }}, {{ o.city }}{% endcapture %}
+    <li class="office">
+      <h3>{{ o.name }}</h3>
+      <address>{{ o.street }}<br>{{ o.city }}</address>
+      {%- if o.hours and o.hours != "" %}<p class="office__hours">{{ o.hours }}</p>{% endif %}
+      <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query={{ addr | url_encode }}" rel="noopener">Directions<span class="visually-hidden"> to the {{ o.name }} office</span></a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+{%- if S.social.size > 0 %}
+<section class="contact-social" aria-labelledby="follow">
+  <h2 id="follow">Follow Us</h2>
+  <ul class="contact-social__list">
+    {%- for s in S.social %}
+    <li><a class="btn btn-outline btn-sm" href="{{ s.url }}" rel="noopener">{{ s.name }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

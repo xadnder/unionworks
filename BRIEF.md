@@ -12,7 +12,7 @@ Members come to the site for four jobs: **find my contract, report unsafe staffi
 
 ## Scope
 
-**Rebuilt here:** the homepage, `/staffing/` (Report Unsafe Staffing), `/contracts/` (Find My Contract), `/leadership/` (Leadership), `/orientation/` (New Employee Orientation), `/benefits/` (Member Benefits) `/contract-specialists/` (Contract Specialists), `/union-staff/` (Union Staff) and `/events/` (Events Calendar, rebuilt hourly from OFNHP's public Google Calendar, D-18).
+**Rebuilt here:** the homepage, `/staffing/` (Report Unsafe Staffing), `/contracts/` (Find My Contract), `/leadership/` (Leadership), `/orientation/` (New Employee Orientation), `/benefits/` (Member Benefits) `/contract-specialists/` (Contract Specialists), `/union-staff/` (Union Staff), `/contact/` (Contact Us) and `/events/` (Events Calendar, rebuilt hourly from OFNHP's public Google Calendar, D-18).
 
 **Not rebuilt (linked to the live site):** every other page, every photo, every PDF, the grievance form, the steward roster, membership signup, news articles.
 

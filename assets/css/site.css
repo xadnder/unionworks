@@ -625,3 +625,29 @@ section.block.news { background: var(--mist); }
 .staff-card__contact { list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; display: grid; gap: 4px; }
 .staff-card__contact a { font-weight: 600; overflow-wrap: anywhere; }
 .staff-card__label { display: inline-block; min-width: 3.6em; color: var(--charcoal); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* ===== Contact Us (/contact/) =============================================
+   Big tap targets for the two things most people want (call, email), then
+   "who to contact" routes, offices with Directions links, social.
+   All details come from _data/site.yml. */
+.contact-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; margin-bottom: 44px; }
+.contact-big { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border-radius: var(--radius);
+  background: var(--red); color: #fff; text-decoration: none; }
+a.contact-big:hover { background: var(--red-dark); }
+.contact-big__label { font: 600 13px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.contact-big__value { font: 500 clamp(22px, 2.4vw, 28px)/1.2 var(--head); overflow-wrap: anywhere; }
+.contact-big--plain { background: var(--mist); color: var(--ink); }
+.contact-routes, .contact-offices, .contact-social { margin-bottom: 44px; }
+.contact-routes > h2, .contact-offices > h2, .contact-social > h2 { font-size: clamp(30px, 3.4vw, 40px); color: var(--ink); margin-bottom: 18px; }
+.contact-routes__list, .contact-offices__list, .contact-social__list { list-style: none; margin: 0; padding: 0; }
+.contact-routes__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.contact-routes__list li { background: var(--mist); border-radius: var(--radius); padding: 18px 20px; border-top: 4px solid var(--red); }
+.contact-routes__list h3 { font-size: 22px; margin: 0 0 6px; }
+.contact-routes__list p { margin: 0; font-size: 16px; }
+.contact-offices__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.office { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; align-items: flex-start; }
+.office h3 { font-size: 26px; margin: 0 0 6px; }
+.office address { font-style: normal; margin: 0 0 6px; }
+.office__hours { margin: 0 0 14px; color: var(--charcoal); font-size: 15px; }
+.office .btn { margin-top: auto; }
+.contact-social__list { display: flex; flex-wrap: wrap; gap: 10px; }

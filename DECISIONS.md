@@ -182,3 +182,19 @@
 
 **Photos:** optional, using the same photo fields as Leadership. No initials or placeholder circles (per Joshua, 2026-11-26).
 
+## D-20: Optional fields with a format check must allow "empty" (2026-11-29)
+
+**Problem:** Pages CMS applies a field's `pattern` even when the box is empty. So `regex: "^https?://"` on the optional photo address made every photo mandatory (found on Union Staff, where nobody has a photo).
+
+**Rule:** a pattern on an optional field wraps the check in `(…)?` and ends with `$`, e.g. `^(https?://.*)?$`, which means "empty, or starts with https://". Applied to the photo address, the orientation step link and the benefits "full article" link. Required fields (e.g. the YouTube video ID, the `link` component) keep their strict patterns.
+
+## D-21: Contact Us page with no embedded maps and no form (2026-11-30)
+
+**Decision:** `/contact/` shows big Call / Email tiles (fax beside them), four "Who to Contact" routes (problem at work, a staff member, elected leaders, joining), the three offices with a **Directions** link each, and social links. Every detail comes from `_data/site.yml`, the same data as the header and footer, so there is one place to change a phone number.
+
+**Why no map embeds:** the live page embeds three Google maps, which load Google on every visit. A Directions link opens Google Maps only when tapped (same privacy line as D-12), and it opens the phone's maps app with turn-by-turn directions, which an embed doesn't.
+
+**Why no contact form:** the site has no server to receive one. A form would need a third-party service and someone to watch it; the office email already does that job.
+
+**Fixed from the live page:** blank Tigard office hours, and an "email the staff member" line that linked to a page instead of an email (now the office's appointment note, with Union Staff one click away under Who to Contact).
+
