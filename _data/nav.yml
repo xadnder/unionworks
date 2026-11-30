@@ -79,7 +79,7 @@ menus:
         lead: false
         divider: false
       - title: Contact the Union Office
-        url: https://ofnhp.aft.org/contact-us
+        url: /contact/
         lead: false
         divider: false
   - title: Get Involved
@@ -159,7 +159,7 @@ menus:
         lead: false
         divider: false
       - title: Contact Us
-        url: https://ofnhp.aft.org/contact-us
+        url: /contact/
         lead: false
         divider: false
       - title: Alliance of Health Care Unions
