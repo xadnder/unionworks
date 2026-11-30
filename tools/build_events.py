@@ -318,4 +318,17 @@ def main():
         },
     }
     try:
-        events, months, cats = build
+        events, months, cats = build(load_feed(cal_id, sys.argv[1] if len(sys.argv) > 1 else None), now.date())
+        result.update({"count": len(events), "categories": cats,
+                       "highlights": highlights(events),
+                       "months": months})
+        print("events.json: %d events in %d months" % (len(events), len(months)))
+    except Exception as exc:
+        result.update({"ok": False, "error": str(exc)[:200], "count": 0,
+                       "categories": [], "highlights": [], "months": []})
+        print("WARNING: calendar not loaded:", exc, file=sys.stderr)
+    OUT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()
