@@ -4,11 +4,6 @@ title: "Welcome to Your Union"
 eyebrow: "New employee orientation"
 description: "New to OFNHP? Your first steps: watch the orientation video, read your welcome packet, join, find your contract and meet your steward."
 ---
-{%- comment -%}
-  Words, steps, documents and the video ID come from _data/orientation.yml.
-  Layout: intro → numbered first steps → video (loads only when clicked) →
-  documents → who to ask.
-{%- endcomment -%}
 {%- assign O = site.data.orientation -%}
 {%- assign S = site.data.site -%}
 
@@ -33,10 +28,7 @@ description: "New to OFNHP? Your first steps: watch the orientation video, read 
   </ol>
 </section>
 
-<!-- Video. WHY a click-to-load button instead of an embedded player: an
-     embedded YouTube player contacts Google as soon as the page opens, even if
-     nobody presses play. This button contacts no one until it's clicked. Without
-     JavaScript it's a plain link to the video on YouTube. -->
+<!-- Video -->
 <section class="lead-section neo-video" id="video" aria-labelledby="video-h">
   <h2 id="video-h">Orientation Video</h2>
   <div class="video-frame">
