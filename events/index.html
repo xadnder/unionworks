@@ -6,20 +6,6 @@ lede: "Union meetings, trainings and actions from OFNHP and our community partne
 description: "Upcoming OFNHP meetings, steward councils, trainings and actions, with Zoom and map links and one-click add to your calendar."
 scripts: ["events.js"]
 ---
-{%- comment -%}
-  WHERE THE EVENTS COME FROM
-  Nobody edits events here. They're added in OFNHP's Google Calendar as always.
-  Before each build, tools/build_events.py downloads that calendar's public
-  feed and writes _data/events.json (every hour, plus on every push).
-  All the cleanup (Title Case, categories, times, Zoom links, maps) happens
-  there, so this template only lays out what it's given.
-
-  If events.json is missing or the download failed ("ok": false), the page
-  shows a link to Google Calendar instead of an empty list.
-
-  events.js (optional, the page works without it) adds the filter buttons
-  and hides events that ended earlier today.
-{%- endcomment -%}
 {%- assign EV = site.data.events -%}
 
 {%- if EV and EV.ok %}
@@ -51,14 +37,12 @@ scripts: ["events.js"]
 <section class="ev-list" aria-labelledby="all-title">
   <h2 id="all-title">All Events</h2>
 
-  {%- comment -%} Filter buttons: hidden until events.js shows them (they do nothing without it) {%- endcomment %}
   <div class="ev-filters" role="group" aria-label="Show only" hidden>
     <button type="button" class="ev-chip" data-filter="all" aria-pressed="true">All</button>
     {%- for c in EV.categories %}
     <button type="button" class="ev-chip" data-filter="{{ c.key }}" aria-pressed="false">{{ c.label }}</button>
     {%- endfor %}
   </div>
-  {%- comment -%} Shown by events.js only if every listed event has already ended: the hourly update has stopped {%- endcomment %}
   <p class="ev-stale" hidden>This list may be out of date. See all upcoming events on <a href="{{ EV.subscribe.view }}">Google Calendar</a>.</p>
   <p class="ev-empty" hidden>Nothing in this group in the next three months. Try <button type="button" class="ev-linkbtn" data-filter="all">all events</button>.</p>
 
@@ -116,7 +100,6 @@ scripts: ["events.js"]
 
 {%- else %}
 
-{%- comment -%} No feed: events.json missing (e.g. before the workflow has run) or Google didn't answer. {%- endcomment %}
 <aside class="callout">
   <p><strong>The calendar is being updated.</strong> In the meantime, see all upcoming events on <a href="https://calendar.google.com/calendar/embed?src={{ site.events_calendar_id | url_encode }}&amp;ctz=America%2FLos_Angeles&amp;mode=AGENDA">Google Calendar</a>.</p>
 </aside>
