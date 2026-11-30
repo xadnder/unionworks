@@ -1,15 +1,3 @@
-{%- comment -%}
-  One leader's card. Used by /leadership/.
-  Usage:
-    {% include person.html person=p above="Registered Nurses" below="Chair" rank="chair" %}
-    {% include person.html person=p above="President" size="lg" %}
-  above: small label over the name (bargaining unit, or office for executives)
-  below: line under the name (board position), optional
-  rank:  "chair" or "vice" — sets the left accent so chairs read first
-  size:  "lg" for the executive officers
-  A headshot shows only if the person has a photo (uploaded or by address;
-  see _includes/photo-src.html); there's no placeholder.
-{%- endcomment -%}
 {%- assign p = include.person -%}
 {%- assign first = p.name | split: " " | first -%}
 <article class="person{% if include.size == 'lg' %} person--lg{% endif %}{% if include.rank %} person--{{ include.rank }}{% endif %}">
