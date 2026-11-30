@@ -1,78 +1,29 @@
 ---
 layout: page
-title: "Union Staff"
-eyebrow: "About OFNHP"
-lede: "The people who work for OFNHP members every day. Call or email anyone here directly."
-description: "OFNHP union staff: internal organizers, communications, political and operations staff, with phone numbers and email addresses."
+title: "Report Unsafe Staffing"
+eyebrow: "Get help"
+lede: "Short-staffed, missed a break, or mandated to stay? Pick where you work. Every report builds the record the union uses to enforce staffing standards, and it documents that you objected to the assignment."
+description: "Report unsafe staffing, missed breaks or mandatory overtime: the right OHA, ADO or ONA form for every OFNHP workplace."
 ---
-{%- comment -%}
-  Everything about the staff comes from _data/staff.yml (groups → people).
-  Contract specialists have their own page (/contract-specialists/), so
-  they're linked here rather than listed twice.
-{%- endcomment -%}
-{%- assign G = site.data.staff.groups -%}
-
-<div class="staff-route">
-  <div class="staff-route__item">
-    <h2>A Problem at Work or a Contract Question?</h2>
-    <p>Start with your <a href="https://ofnhp.aft.org/steward-roster">steward</a>, then your <a href="{% include href.html url='/contract-specialists/' %}">contract specialist</a>. They know your contract and your workplace.</p>
-  </div>
-  <div class="staff-route__item">
-    <h2>Not Sure Who to Ask?</h2>
-    <p>Call the office at <a href="tel:{{ site.data.site.phone_link }}">{{ site.data.site.phone }}</a> or email <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>, and we'll get you to the right person.</p>
-  </div>
+<div class="route-grid">
+  {%- for group in site.data.staffing.groups %}
+  <section class="route-group" aria-labelledby="g{{ forloop.index }}">
+    <h2 id="g{{ forloop.index }}">{{ group.name }}</h2>
+    <ul class="routes">
+      {%- for r in group.routes %}
+      <li>
+        <a class="route" href="{{ r.url }}">
+          <span><strong>{{ r.who }}</strong>{% if r.note %}<span class="who">{{ r.note }}</span>{% endif %}</span>
+          <span class="dest{% if r.form contains 'OHA' %} oha{% endif %}">{{ r.form }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
 </div>
 
-{%- if G.size > 1 %}
-<nav class="jump" aria-label="Staff groups">
-  {%- for g in G %}
-  <a href="#{{ g.title | slugify }}">{{ g.title }}</a>
-  {%- endfor %}
-  <a href="{% include href.html url='/contract-specialists/' %}">Contract Specialists</a>
-</nav>
-{%- endif %}
-
-{%- for g in G %}
-<section class="staff-group" aria-labelledby="{{ g.title | slugify }}">
-  <h2 id="{{ g.title | slugify }}">{{ g.title }}</h2>
-  {%- if g.intro and g.intro != "" %}<p class="staff-group__intro">{{ g.intro }}</p>{% endif %}
-  <ul class="staff-grid">
-    {%- for p in g.people %}
-    {%- assign role = p.title %}
-    {%- if role == nil or role == "" %}{% assign role = g.role %}{% endif %}
-    <li class="staff-card" id="{{ p.name | slugify }}">
-      {%- capture photo_src %}{% include photo-src.html item=p %}{% endcapture %}
-      {%- assign photo_src = photo_src | strip %}
-      {%- if photo_src != "" %}
-      <img class="staff-card__photo" src="{{ photo_src }}" alt="Photo of {{ p.name }}" loading="lazy" style="object-position: {% include photo-pos.html item=p %}">
-      {%- endif %}
-      <div class="staff-card__body">
-        <h3>{{ p.name }}</h3>
-        {%- if role and role != "" %}<p class="staff-card__role">{{ role }}</p>{% endif %}
-        {%- if p.covers and p.covers != "" %}<p class="staff-card__covers">{{ p.covers }}</p>{% endif %}
-        <ul class="staff-card__contact">
-          {%- if p.phone and p.phone != "" %}
-          {%- comment -%}
-            tel: links need digits only. "ext. 8621" becomes ",8621": the phone
-            dials the main number, waits, then dials the extension.
-          {%- endcomment %}
-          {%- assign parts = p.phone | downcase | split: "ext" %}
-          {%- assign main = parts[0] | remove: "(" | remove: ")" | remove: "-" | remove: " " | remove: "." %}
-          {%- assign tel = "+1" | append: main %}
-          {%- if parts.size > 1 %}{% assign ext = parts[1] | remove: "." | remove: " " | remove: ":" %}{% assign tel = tel | append: "," | append: ext %}{% endif %}
-          <li><span class="staff-card__label">{{ p.phone_label | default: "Cell" }}</span> <a href="tel:{{ tel }}">{{ p.phone }}</a></li>
-          {%- endif %}
-          {%- if p.email and p.email != "" %}
-          <li><span class="staff-card__label">Email</span> <a href="mailto:{{ p.email }}">{{ p.email }}</a></li>
-          {%- endif %}
-        </ul>
-      </div>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-{%- endfor %}
-
 <aside class="callout">
-  <p><strong>Looking for someone else?</strong> <a href="{% include href.html url='/contract-specialists/' %}">Contract specialists</a> are listed by bargaining unit, and your elected officers and unit chairs are on the <a href="{% include href.html url='/leadership/' %}">Leadership</a> page.</p>
+  <p><strong>What's an ADO?</strong> An Assignment Despite Objection form records unsafe staffing, missed breaks and mandatory overtime, and shows you accepted the assignment under protest.</p>
+  <p>Not sure which form is yours? <a href="https://ofnhp.aft.org/steward-roster">Ask your steward</a> or call the union office at <a href="tel:{{ site.data.site.phone_link }}">{{ site.data.site.phone }}</a>. Background: <a href="https://ofnhp.aft.org/resources/resources-oregons-hospital-staffing-bill">Oregon Staffing Law Resources</a> · <a href="https://ofnhp.aft.org/ado">ADO Page on the Current Site</a>.</p>
 </aside>
