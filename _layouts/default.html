@@ -17,7 +17,6 @@
   <meta property="og:image" content="{{ site.share_image }}">
   <link rel="icon" href="{{ site.data.site.favicon }}">
 
-  <!-- Brand fonts per the OFNHP style guide, served from this site (see assets/fonts/fonts.css) -->
   <link rel="preload" href="{{ '/assets/fonts/oswald-latin-500-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/open-sans-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}">
@@ -33,7 +32,6 @@
   {% include footer.html %}
 
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
-  {%- comment -%} Page-only scripts, listed in a page's front matter as  scripts: ["name.js"] {%- endcomment %}
   {%- for js in page.scripts %}
   <script src="{{ '/assets/js/' | append: js | relative_url }}" defer></script>
   {%- endfor %}
