@@ -2,13 +2,16 @@
 layout: page
 title: "Contact Us"
 eyebrow: "About OFNHP"
+lede_from: contact
 lede: "Call, email or visit. If you're not sure who to ask, start with the office and we'll get you to the right person."
 description: "How to reach OFNHP: phone, email, fax, and our Tigard, Vancouver and Springfield offices."
 ---
 {%- comment -%}
-  All the contact details come from _data/site.yml (the "Site" entry in the
-  editor), the same place the header and footer read them. Change a phone
-  number there once and every page follows.
+  Two data files, both editable in Pages CMS:
+    _data/contact.yml ("Contact Us page"): the intro and the Who to Contact boxes.
+    _data/site.yml ("Banner & contact info"): phone, email, fax, offices and
+      social links, shared with the header and footer, so a phone number is
+      changed in one place and every page follows.
 
   WHY no embedded maps: a Google map embed loads Google on every visit, before
   anyone asks for it (the same privacy line as click-to-play video, D-12).
@@ -17,6 +20,7 @@ description: "How to reach OFNHP: phone, email, fax, and our Tigard, Vancouver a
   same job without a third-party form service.
 {%- endcomment -%}
 {%- assign S = site.data.site -%}
+{%- assign C = site.data.contact -%}
 
 <section class="contact-main" aria-labelledby="reach">
   <h2 id="reach" class="visually-hidden">Reach the Union Office</h2>
@@ -36,30 +40,30 @@ description: "How to reach OFNHP: phone, email, fax, and our Tigard, Vancouver a
   {%- endif %}
 </section>
 
+{%- if C.routes.size > 0 %}
 <section class="contact-routes" aria-labelledby="who">
   <h2 id="who">Who to Contact</h2>
   <ul class="contact-routes__list">
+    {%- for r in C.routes %}
     <li>
-      <h3>A Problem at Work</h3>
-      <p>Your <a href="https://ofnhp.aft.org/steward-roster">steward</a> is the fastest first call. Contract questions, discipline and grievances: your <a href="{% include href.html url='/contract-specialists/' %}">contract specialist</a>.</p>
+      <h3>{{ r.title }}</h3>
+      {%- if r.text and r.text != "" %}<p>{{ r.text }}</p>{% endif %}
+      {%- if r.links.size > 0 %}
+      <ul class="contact-routes__links">
+        {%- for l in r.links %}
+        <li><a href="{% include href.html url=l.url %}">{{ l.title }} <span aria-hidden="true">→</span></a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
     </li>
-    <li>
-      <h3>A Specific Staff Member</h3>
-      <p>Organizers, communications and office staff are all on the <a href="{% include href.html url='/union-staff/' %}">Union Staff</a> page with direct phone numbers and email.</p>
-    </li>
-    <li>
-      <h3>Your Elected Leaders</h3>
-      <p>Officers and bargaining unit chairs are on the <a href="{% include href.html url='/leadership/' %}">Leadership</a> page.</p>
-    </li>
-    <li>
-      <h3>Joining OFNHP</h3>
-      <p>New to your job? See <a href="{% include href.html url='/orientation/' %}">New Employee Orientation</a>, or <a href="{{ S.join_url }}">become a member</a> now.</p>
-    </li>
+    {%- endfor %}
   </ul>
 </section>
+{%- endif %}
 
 <section class="contact-offices" aria-labelledby="offices">
-  <h2 id="offices">Our Offices</h2>
+  <h2 id="offices">{{ C.offices_title | default: "Our Offices" }}</h2>
+  {%- if C.offices_note and C.offices_note != "" %}<p class="contact-offices__note">{{ C.offices_note }}</p>{% endif %}
   <ul class="contact-offices__list">
     {%- for o in S.offices %}
     {%- capture addr %}{{ o.street }}, {{ o.city }}{% endcapture %}

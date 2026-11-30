@@ -196,5 +196,7 @@
 
 **Why no contact form:** the site has no server to receive one. A form would need a third-party service and someone to watch it; the office email already does that job.
 
+**Editable in two places (by design):** the page's own words (intro, Who to Contact boxes, an optional offices note) are in `_data/contact.yml` ("Contact Us page" in the editor). Phone, email, fax, offices and social stay in `_data/site.yml` ("Banner & contact info") because the header and footer show them too; copying them would let the two drift apart. To make the intro editable, `_layouts/page.html` gained `lede_from:`: a page can take its intro from a data file's `intro` field, with the front-matter `lede` as fallback. Other pages can use it the same way.
+
 **Fixed from the live page:** blank Tigard office hours, and an "email the staff member" line that linked to a page instead of an email (now the office's appointment note, with Union Staff one click away under Who to Contact).
 

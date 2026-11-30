@@ -35,6 +35,7 @@ Every **Save** goes live about **one minute** later.
 | Officers, chairs, vice chairs, open seats | **Leadership** |
 | Contract specialists: who covers which unit, phones, unit emails, bios | **Contract specialists** |
 | Union staff: organizers, communications, operations | **Union staff** |
+| Contact Us page: intro, 'Who to Contact' boxes, offices note | **Contact Us page** (phone, email, fax, offices, social are in **Banner & contact info**) |
 | Orientation steps, video, documents | **New employee orientation** |
 | Member benefits cards | **Member benefits** |
 | Phone, email, offices, social links | **Banner & contact info** |

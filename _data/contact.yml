@@ -1,0 +1,31 @@
+# ============================================================================
+# Contact Us page (/contact/): the intro and the "Who to Contact" boxes.
+# Phone, email, fax, offices and social links are NOT here: they live in
+# _data/site.yml ("Banner & contact info" in the editor), because the header
+# and footer use them too. One place to change a phone number.
+# ============================================================================
+
+intro: "Call, email or visit. If you're not sure who to ask, start with the office and we'll get you to the right person."
+
+routes:
+  - title: "A Problem at Work"
+    text: "Your steward is the fastest first call. For contract questions, discipline and grievances, ask your contract specialist."
+    links:
+      - { title: "Find My Steward", url: "https://ofnhp.aft.org/steward-roster" }
+      - { title: "Contract Specialists", url: "/contract-specialists/" }
+  - title: "A Specific Staff Member"
+    text: "Organizers, communications and office staff, with direct phone numbers and email."
+    links:
+      - { title: "Union Staff", url: "/union-staff/" }
+  - title: "Your Elected Leaders"
+    text: "Officers and bargaining unit chairs."
+    links:
+      - { title: "Leadership", url: "/leadership/" }
+  - title: "Joining OFNHP"
+    text: "New to your job? Start with orientation, or join now."
+    links:
+      - { title: "New Employee Orientation", url: "/orientation/" }
+      - { title: "Become a Member", url: "https://ofnhp.aft.org/member-benefits/review-your-union-rights-and-become-member" }
+
+offices_title: "Our Offices"
+offices_note: ""

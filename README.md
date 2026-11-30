@@ -44,6 +44,7 @@ Under the hood, nearly everything you'd want to change is a list in the **`_data
 | Leadership (officers, chairs, open seats) | `_data/leadership.yml` |
 | Contract specialists (units covered, unit emails, bios) | `_data/contract_specialists.yml` |
 | Union staff (groups, titles, phones, emails) | `_data/staff.yml` |
+| Contact Us intro and 'Who to Contact' boxes | `_data/contact.yml` (contact details themselves: `_data/site.yml`) |
 | Events Calendar | **Google Calendar** (not this repo). `tools/build_events.py` turns its feed into `_data/events.json` on every build |
 | Event categories (filter buttons), how far ahead to show | `tools/build_events.py` → `CATEGORIES`, `WINDOW_DAYS` |
 | How the site is built and published (hourly, and on every push) | `.github/workflows/pages.yml` |
