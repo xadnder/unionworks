@@ -33,9 +33,9 @@ offices:
   - name: Tigard
     street: 11560 SW 67th Ave
     city: Tigard, OR 97223
-    note: >-
-      Admin generally staffed Mon–Fri 9–5. If needing a specific staff member,
-      please email them directly. 
+    note: |-
+      Admin generally staffed Mon–Fri 9–5. 
+      If needing a specific staff member, please email them directly. 
   - name: Vancouver
     street: 316 SE 123rd Ave A-1
     city: Vancouver, WA 98683
