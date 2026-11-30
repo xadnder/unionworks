@@ -1,26 +1,3 @@
-# ============================================================================
-# Contract specialists. Drives /contract-specialists/.
-# Source: https://ofnhp.aft.org/contract-specialists and
-#         https://ofnhp.aft.org/contract-specialists/bernadette-yauney (checked 2026-11-29)
-#
-# HOW IT'S ORGANIZED
-#   One entry per specialist. Each lists the bargaining units they cover
-#   ("covers"), and each unit carries its OWN email address.
-#   WHY the email sits on the unit, not the person: the cs… mailboxes belong to
-#   the unit (csinpatientrn, cstech…). When a specialist changes, the mailbox
-#   stays with the unit, so you move the unit to the new person and the
-#   address comes with it.
-#
-#   The "Find Yours" list at the top of the page is built from "covers", in
-#   the order written here: specialists in order, then their units in order.
-#
-# Bios are shortened from the live site's versions to keep the page scannable.
-# Bernadette's full bio is on her own live page, so she has a "full bio" link.
-#
-# ⚠ Bernadette's phone and email are on her profile page but NOT on the live
-#   list page. Copied from her profile here.
-# ============================================================================
-
 specialists:
   - name: "Bernadette Yauney"
     photo: "https://ofnhp.aft.org/sites/default/files/styles/teaser_288px/public/media/images/2026/bernadette-yauney.png?itok=SMyxOJpW"
