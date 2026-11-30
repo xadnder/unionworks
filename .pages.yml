@@ -444,16 +444,6 @@ content:
       - { name: phone_link, label: Phone (tel link), type: string, description: "Digits with country code (e.g., +15036579974)." }
       - { name: email, label: Email, type: string }
       - { name: fax, label: Fax, type: string }
-      - name: offices
-        label: Offices
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{name}" }
-        fields:
-          - { name: name, label: Office name, type: string, required: true }
-          - { name: street, label: Street address, type: string }
-          - { name: city, label: City / State / ZIP, type: string }
-          - { name: hours, label: Hours, type: string }
       - name: social
         label: Social links
         type: object
@@ -476,7 +466,7 @@ content:
     path: _data/contact.yml
     format: yaml
     fields:
-      - { name: intro, label: Page intro, type: text, description: "1–2 sentences. Phone, email, fax, and office details are managed under Site settings & contact info." }
+      - { name: intro, label: Page intro, type: text, description: "1–2 sentences. Phone, email, fax, and social links are managed under Site settings & contact info; offices are below." }
       - name: routes
         label: Who to Contact cards
         description: "Displayed in listed order."
@@ -495,7 +485,19 @@ content:
               - { name: title, label: Link text, type: string, required: true, description: "Use Title Case." }
               - { name: url, component: link }
       - { name: offices_title, label: Offices section heading, type: string }
-      - { name: offices_note, label: Offices note (optional), type: text, description: "Optional notice (e.g., holiday closures)." }
+      - { name: offices_note, label: Note for all offices (optional), type: text, description: "Shown above the offices (e.g., holiday closures)." }
+      - name: offices
+        label: Offices
+        description: "Shown on this page and in the site footer, in this order."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Office name, type: string, required: true }
+          - { name: street, label: Street address, type: string }
+          - { name: city, label: City / State / ZIP, type: string }
+          - { name: hours, label: Hours, type: string, description: "Short; also shown in the footer (e.g., By appointment, Mon–Fri 9–5)." }
+          - { name: note, label: Scheduling note (optional), type: text, description: "Contact page only (e.g., how to book a visit, parking, entrance)." }
 
   - name: nav
     label: Navigation
