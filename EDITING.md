@@ -1,117 +1,101 @@
-# Editing the OFNHP site
+# Editing Guide
 
-You can change the homepage, staffing forms, contracts list, leadership page, menu and contact info through **Pages CMS**, a free editing screen with labeled boxes. No code, and no GitHub account needed for editors.
+Site content is managed through **Pages CMS** (`app.pagescms.org`), which turns the data files in `_data/` into web forms. No coding or Git knowledge is required for day-to-day updates.
 
-Every **Save** goes live about **one minute** later.
+Saving a form commits the change to GitHub and triggers a site rebuild. Updates appear on the live site in about **1 minute**.
 
----
+## Initial Setup
 
-## One-time setup (Joshua, about 10 minutes)
+1. Go to **app.pagescms.org** and sign in with GitHub.
+2. Install the **Pages CMS GitHub App** on the account owning this repository and grant access to this repository.
+3. Open the repository in Pages CMS to load the configuration from `.pages.yml`.
+4. Invite content editors by email under **Collaborators** in Pages CMS (invited editors do not need GitHub accounts).
+5. Make a small test edit, save, and verify that the workflow in the repository's **Actions** tab completes with a green check.
 
-1. Go to **app.pagescms.org** and **sign in with GitHub**.
-2. When asked, **install the Pages CMS GitHub App** on the account that owns this repo, and give it access to this repository only.
-3. Open the repository. Pages CMS finds the `.pages.yml` file in the repo and shows the editing menu: Homepage, Staffing forms, Contracts, Leadership, Banner & contact info, Main menu.
-4. **Invite editors by email** from the repository's **Collaborators** settings in Pages CMS. Invited editors don't need a GitHub account. (If the option isn't where you expect, see pagescms.org/docs/configuration/collaborators/.)
-5. Make one small test edit, such as a word in a campaign card. Then check the repo's **Actions** tab for a green check, and look at the live site.
+## Routine Editing
 
----
+1. Sign in at **app.pagescms.org** and select the OFNHP repository.
+2. Choose a section from the left sidebar.
+3. Expand list items (campaigns, news cards, leaders) to edit them, drag rows to reorder, or use the add/delete controls.
+4. Click **Save** and wait about one minute before refreshing the live site.
 
-## Everyday editing
+### Content Locations
 
-1. Open **app.pagescms.org**, sign in, and open the OFNHP site.
-2. Pick a section from the menu on the left.
-3. Lists (campaigns, news, leaders) show as collapsed rows. Click a row to open it, drag rows to reorder them, and use the add and delete buttons to add or remove one.
-4. Click **Save**. Wait a minute, then refresh the site.
-
-### What lives where
-
-| To change… | Open |
+| To Update | Section in Pages CMS |
 |---|---|
-| Campaign cards (add, retire, "urgent") | **Homepage → Active campaigns** |
-| The three news cards | **Homepage → News cards** |
-| Banner headline, photo | **Banner & contact info → Homepage banner** |
-| Which form each workplace uses for staffing reports | **Staffing forms** |
-| Employers on Find My Contract | **Contracts** |
-| Officers, chairs, vice chairs, open seats | **Leadership** |
-| Contract specialists: who covers which unit, phones, unit emails, bios | **Contract specialists** |
-| Union staff: organizers, communications, operations | **Union staff** |
-| Contact Us page: intro, 'Who to Contact' boxes, offices note | **Contact Us page** (phone, email, fax, offices, social are in **Banner & contact info**) |
-| Orientation steps, video, documents | **New employee orientation** |
+| Active campaign cards | **Homepage → Active campaigns** |
+| Homepage news cards | **Homepage → News cards** |
+| Primary homepage task buttons | **Homepage → Primary task buttons** |
+| Banner headline and hero photo | **Site settings & contact info → Homepage banner** |
+| Main phone, email, fax, office hours, social links | **Site settings & contact info** |
+| Unsafe staffing form routing | **Staffing forms** |
+| Employer contract links | **Contracts** |
+| Executive officers, unit chairs, vice chairs, open seats | **Leadership** |
+| Contract specialists, covered units, unit emails, bios | **Contract specialists** |
+| Union staff directory | **Union staff** |
+| Contact Us intro and routing cards | **Contact Us page** |
+| New employee orientation steps, video, and documents | **New employee orientation** |
 | Member benefits cards | **Member benefits** |
-| Phone, email, offices, social links | **Banner & contact info** |
-| The menu at the top of every page | **Main menu** |
+| Top navigation bar and footer About links | **Navigation** |
 
-### House rules
+### Editorial Guidelines
 
-- **Anything that stands alone uses Title Case:** headings, card titles, news headlines, menu items, buttons and link wording ("Choose Your Employer →"). Capitalize every word except *a, an, the, and, or, for, to, of, in, on, at, by*, unless it's the first or last word: "Benefits Come With Membership", "Stronger Together, Safer for Patients". Keep acronyms and web addresses as they are (OFNHP, KSMC, ofnhp.aft.org). **Full sentences stay in sentence case:** summaries, descriptions, and links inside a sentence.
+- **Title Case:** Use Title Case for headings, card titles, news headlines, menu items, and standalone buttons/links (e.g., *"Choose Your Employer →"*). Capitalize all words except *a, an, the, and, or, for, to, of, in, on, at, by* unless first, last, or after a colon. Keep acronyms (`OFNHP`, `KSMC`) as written. Keep full sentences and descriptions in sentence case.
+- **News cards:** Maintain 3 cards ordered newest first. Write concise 2–3 sentence summaries ending on a complete sentence.
+- **Urgent campaigns:** Reserve the **Urgent** toggle for time-sensitive member actions such as contract votes or filing deadlines.
+- **Leadership seats:** Each unit lists one **Chair** followed by **Vice chairs**. To list a vacancy, check **Open seat** and leave **Name** blank; the seat automatically moves to the Open Seats section.
+- **Links:** Internal links must start with `/` (e.g., `/staffing/`). External links must start with `https://`.
 
-- **News:** keep three cards, newest first. Write the summary yourself and end on a full sentence.
-- **Photos:** see *Photos* below. Always fill in the photo description: say what's in the picture, not the file name.
-- **Urgent campaigns:** only for something members must act on now, like a vote or a deadline. If everything is urgent, nothing stands out.
-- **Leadership:** each bargaining unit has one **Chair** and any number of **Vice chairs**; the page always shows the chair first. For an empty seat, tick **Open seat** and leave the name blank. It moves to the "Open seats" box automatically.
-- **Links:** start with `https://`, or with `/` for a page on this site (`/staffing/`). The box won't save anything else.
+## Photos & Framing
 
-### Photos
+Photos can be added in two ways (if both are filled, the uploaded file takes precedence):
+1. **Upload photo:** Upload an image file directly into the repository's `photos/` folder.
+2. **Image URL:** Paste a direct image address (e.g., right-click an image on `ofnhp.aft.org` → *Copy image address*).
 
-Photos appear in the **homepage banner**, the **news cards**, and as optional **headshots** on the Leadership page.
+### Recommended Dimensions
 
-**Adding a photo: two ways** (if both are filled, the upload is used):
-1. **Upload a photo:** click the upload box and choose a file from your computer or phone, or pick one uploaded before. Uploads are saved into the site's `photos/` folder.
-2. **…or paste a photo address:** any image on the web. On ofnhp.aft.org, right-click the photo → *Copy image address*.
+Resize large smartphone photos before uploading to keep mobile page loads fast:
+- **Homepage banner:** ~2000 px wide
+- **News cards:** ~1200 px wide
+- **Headshots:** ~600 × 600 px square
 
-**Size before uploading:** photos straight off a phone are often 4–8 MB and make the page slow on phones. Shrink them first: about **2000 px wide** for the banner, **1200 px** for news, **600 px square** for headshots. The easiest way is the Photo Framer (below), which does it for you. (Or by hand: Mac, open in Preview → *Tools → Adjust Size*; Windows, open in Photos → *… → Resize image*.)
+### Focal Point Framing
 
-**Framing ("Keep in view"):** the site doesn't cut a fixed crop, because the same photo shows in different shapes:
+Because images adapt across desktop banners, mobile screens, cards, and circular avatars, the site uses CSS focal points rather than fixed crops:
+- Use the **Focal point** dropdown (*Center*, *Top*, *Right*, etc.) to keep faces or key subjects visible.
+- Use **Custom focal point** (`X% Y%`, e.g., `62% 30%`) when finer adjustment is needed.
+- Always fill in **Alt text** with a clear description of what is in the photo.
 
-| Where | On a computer | On a phone |
-|---|---|---|
-| Homepage banner | a wide strip | a tall slice |
-| News cards | a short wide strip | a 16:10 rectangle |
-| Headshots | a circle | a circle |
+### Using the Photo Framer (`/photo-framer/`)
 
-So you choose **which part must stay visible**, and the site keeps it in view in every shape. Pick from **Keep in view**: Center suits most photos; choose *Top* for faces near the top, *Right* if the action is on the right, and so on. After saving, check the page **on a computer and on a phone**.
+Bookmark `itsmyunion.org/photo-framer/` (hidden from public navigation) to preview and resize images before uploading:
+1. Load an image from your device or paste an image URL.
+2. Select the target slot (*Homepage Banner*, *News Card*, or *Headshot*).
+3. Click the subject that must remain in frame to preview desktop and mobile crops simultaneously.
+4. Copy the generated coordinates into **Custom focal point** (or select the suggested **Focal point** preset).
+5. For local files, click **Download** to save an optimized copy, then upload that file in Pages CMS. *(Headshots are cropped to a square automatically and need no focal-point coordinates.)*
 
-**Exact position (advanced):** if none of the nine choices is quite right, type two percentages: first left→right, then top→bottom. `50% 50%` is the center, `70% 60%` is a bit right of center and a bit low. Leave it blank to use the dropdown; when filled, it overrides the dropdown.
+Remove unused images periodically from the **Media** section in Pages CMS.
 
-**The Photo Framer: itsmyunion.org/photo-framer/** (not in the menu; bookmark it). Use it whenever you're not sure how a photo will crop:
+## Events Calendar
 
-1. **Choose the photo:** pick one from your device, or paste its address.
-2. **Say what it's for:** Homepage Banner, News Card, or Headshot.
-3. **Click the most important spot** (a face, a sign). The previews show the photo in every shape it will appear in, on a computer and on a phone.
-4. **Copy the position** it gives you (e.g. `62% 30%`) into **Exact position (advanced, optional)** in the editor. It also tells you the closest **Keep in view** choice if you'd rather use the dropdown.
-5. **For photos from your device, click Download** to get a copy shrunk to the right size, then upload that copy in the editor.
+Events are synced automatically from OFNHP's public Google Calendar ("Events Calendar") every hour—do not edit them in Pages CMS.
 
-**Headshots** work a little differently: the Framer cuts a square around the face (use the zoom slider to get closer) and downloads it ready to upload. A cut photo needs no position, so leave the position boxes empty.
+- **Titles:** Automatically converted to Title Case on build.
+- **Locations:** Street addresses generate a **Map** button. Prefix virtual meetings with `Virtual` or `Zoom` (or `Virtual / Room Name` for hybrid events).
+- **Zoom links:** Paste standard Zoom invitations into the calendar event description; the build script extracts the join URL for a **Join on Zoom** button and strips boilerplate dial-in text.
+- **Category filters:** Events are categorized automatically by title keywords (*Steward Council*, *Labor Council*, *Membership Meeting*, *Committee* / *Executive Board* / *E-Board* / *PEAC*). Events without those keywords appear under **Events & Actions** and populate the **Coming Up** spotlight.
 
-**Photos pasted by address** can be framed and previewed, but not downloaded: browsers won't let one website copy pixels from another. Nothing you put into the Framer leaves your device.
+To trigger an immediate sync outside the hourly schedule, open **Actions → Build and deploy site → Run workflow** on GitHub. *(Note: GitHub pauses scheduled workflows if a repository has no commits for 60 days; re-enable it from the Actions tab if the calendar displays an out-of-date warning.)*
 
-**Old uploads** stay in `photos/` even after you stop using them. Delete unused ones now and then from the Media section of Pages CMS.
+## Troubleshooting
 
-### Events Calendar
+- **Changes not visible yet:** Wait 60 seconds for GitHub Actions to finish deploying, then hard-refresh (`Ctrl+Shift+R` or `Cmd+Shift+R`).
+- **Build failed:** Check the **Actions** tab on GitHub for error details. The live site continues serving the previous successful build until the issue is fixed.
+- **Revert a change:** Every save creates a Git commit and can be rolled back in GitHub repository history.
 
-**Events are not edited here.** Add, change or cancel them in OFNHP's Google Calendar ("Events Calendar") the same way as always. The website picks up changes within about an hour.
+## Maintainer Notes
 
-To make events look their best on the site:
-- **Title:** the event's name. The site puts it in Title Case for you. (Spelling it can't fix: "Social Justice Committe" shows as written.)
-- **Location:** a street address gets a **Map** button. Start with "Virtual" or "Zoom" for online meetings; "Virtual/ room name" shows as *Online or in person*.
-- **Zoom link:** paste Zoom's invitation into the description as usual. The site pulls out the join link for a **Join on Zoom** button and hides the rest of the invitation text.
-- **Which filter it lands in** comes from words in the title: *Steward Council*, *Labor Council*, *Membership Meeting*, *Committee* / *Executive Board* / *E-Board* / *PEAC*. Anything else is **Events & Actions**, and the next few of those are spotlighted at the top of the page as **Coming Up**. So give rallies, trainings and celebrations a title without those words.
-
-**Need it to update right now?** On GitHub: **Actions** tab → **Build and deploy site** → **Run workflow**.
-
-**The page says "This list may be out of date":** the hourly update has stopped. GitHub pauses it when the repo has gone 60 days without changes. Go to **Actions** → **Build and deploy site** and click **Enable workflow** if you see it, then **Run workflow**.
-
-### If something looks wrong
-
-- **The change didn't appear:** wait another minute, then hard-refresh (Ctrl+Shift+R, or Cmd+Shift+R on a Mac).
-- **The site didn't update at all:** the build may have failed. The repo's **Actions** tab shows a red ✗ and the reason, and the live site keeps the last good version. Undo your last change in Pages CMS, or ask Joshua.
-- **Undo:** every save is recorded in GitHub's history, so nothing is ever lost.
-
----
-
-## For whoever maintains this later
-
-- The forms are defined in `.pages.yml`. **Every key in a `_data/*.yml` file must have a field there**, or saving through the editor may drop it. If you add a key to a data file, add its field too.
-- Saving through the editor **rewrites the YAML file and removes `#` comments** in it. The editor-facing guidance lives in the `description:` lines in `.pages.yml`; the reasoning lives in `DECISIONS.md` and `BRIEF.md`.
-- **The site is built by a workflow** (`.github/workflows/pages.yml`), not GitHub's built-in branch build, because the Events Calendar has to be downloaded before each build. Settings → Pages → Source must stay on **GitHub Actions**. `_data/events.json` is made by `tools/build_events.py` on every build; don't edit it, and it isn't in the editor.
-- Pages CMS is open source (MIT License). The hosted app at app.pagescms.org is the easy option; it can also be self-hosted.
+- Every key present in `_data/*.yml` must have a matching field definition in `.pages.yml`, or saving in Pages CMS will omit the unmapped key.
+- Pages CMS strips `#` comments from YAML files on save; keep editor guidance inside `.pages.yml` `description` fields.
+- Keep **Settings → Pages → Source** set to **GitHub Actions** so `tools/build_events.py` generates `_data/events.json` prior to each Jekyll build.
