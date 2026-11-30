@@ -150,3 +150,21 @@
 
 **Links:** Leadership and Find My Contract now point here. The menu and the homepage resources list still point at the live page until changed in the editor (they're data, and this update doesn't overwrite data files).
 
+## D-18: Events Calendar built from the Google Calendar feed by a GitHub workflow (2026-11-29)
+
+**Decision:** OFNHP keeps entering events in its public Google Calendar. A GitHub workflow (`.github/workflows/pages.yml`) runs `tools/build_events.py` before every build (each push, hourly, or by hand). It downloads the calendar's public feed, expands repeating events for the next 3 months, cleans them, and writes `_data/events.json`. Jekyll then builds `/events/` from that file like any other data. Because of this, the site is now published by the workflow (Settings → Pages → Source: **GitHub Actions**) instead of GitHub's built-in branch build.
+
+**Why build-time, not in the visitor's browser:** a browser can't read Google's feed directly (Google blocks it), so the in-browser route needs the Calendar API, a Google Cloud account and a key to look after, and it sends every visitor to Google. Building it ahead of time needs no key or account, works with scripts off, loads instantly, and keeps visitors' requests on our site, the same privacy line as click-to-play video (D-12).
+
+**Why a workflow that publishes, not one that commits the file:** GitHub's own docs say commits pushed by a workflow's built-in token don't trigger a Pages build. A committing bot would also add a commit to the history every few hours. Publishing straight from the workflow avoids both. `_data/events.json` is in `.gitignore`.
+
+**Cleanup happens once, in the script** (normalize data once): Title Case via `tools/titlecase.py`, a category from title words (`CATEGORIES`), readable times ("6 – 7:30 PM"), repeat text ("Monthly, 3rd Thursday"), online / in person / both from the Location, a map link only for street addresses, the Zoom join link pulled out of Zoom's pasted invitation (old dates, meeting ID and passcode text dropped), and description HTML reduced to safe basics (paragraphs, lists, links).
+
+**Failure behavior:**
+- If Google doesn't answer, the script still writes the file with `"ok": false`. The page shows a Google Calendar link and the rest of the site still deploys.
+- In the browser, `events.js` hides events that already ended today. If *every* event has ended (the hourly runs stopped, e.g. GitHub's 60-day pause), the page says the list may be out of date and links to Google.
+
+**Trade-offs accepted:** changes show within about an hour, not instantly (GitHub sometimes runs scheduled jobs late); the site now depends on a workflow file and two Python packages (`tools/requirements.txt`, version-pinned to a major release).
+
+**Open question for OFNHP:** several descriptions publish Zoom links that include the passcode, and the old Google embed already showed them. The new page shows the same links as a "Join on Zoom" button, so exposure is unchanged. The Executive Board's "email us for the link" approach is safer if zoombombing becomes a concern.
+

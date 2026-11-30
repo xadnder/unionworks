@@ -85,6 +85,20 @@ So you choose **which part must stay visible**, and the site keeps it in view in
 
 **Old uploads** stay in `photos/` even after you stop using them. Delete unused ones now and then from the Media section of Pages CMS.
 
+### Events Calendar
+
+**Events are not edited here.** Add, change or cancel them in OFNHP's Google Calendar ("Events Calendar") the same way as always. The website picks up changes within about an hour.
+
+To make events look their best on the site:
+- **Title:** the event's name. The site puts it in Title Case for you. (Spelling it can't fix: "Social Justice Committe" shows as written.)
+- **Location:** a street address gets a **Map** button. Start with "Virtual" or "Zoom" for online meetings; "Virtual/ room name" shows as *Online or in person*.
+- **Zoom link:** paste Zoom's invitation into the description as usual. The site pulls out the join link for a **Join on Zoom** button and hides the rest of the invitation text.
+- **Which filter it lands in** comes from words in the title: *Steward Council*, *Labor Council*, *Membership Meeting*, *Committee* / *Executive Board* / *E-Board* / *PEAC*. Anything else is **Events & Actions**, and the next few of those are spotlighted at the top of the page as **Coming Up**. So give rallies, trainings and celebrations a title without those words.
+
+**Need it to update right now?** On GitHub: **Actions** tab → **Build and deploy site** → **Run workflow**.
+
+**The page says "This list may be out of date":** the hourly update has stopped. GitHub pauses it when the repo has gone 60 days without changes. Go to **Actions** → **Build and deploy site** and click **Enable workflow** if you see it, then **Run workflow**.
+
 ### If something looks wrong
 
 - **The change didn't appear:** wait another minute, then hard-refresh (Ctrl+Shift+R, or Cmd+Shift+R on a Mac).
@@ -97,4 +111,5 @@ So you choose **which part must stay visible**, and the site keeps it in view in
 
 - The forms are defined in `.pages.yml`. **Every key in a `_data/*.yml` file must have a field there**, or saving through the editor may drop it. If you add a key to a data file, add its field too.
 - Saving through the editor **rewrites the YAML file and removes `#` comments** in it. The editor-facing guidance lives in the `description:` lines in `.pages.yml`; the reasoning lives in `DECISIONS.md` and `BRIEF.md`.
+- **The site is built by a workflow** (`.github/workflows/pages.yml`), not GitHub's built-in branch build, because the Events Calendar has to be downloaded before each build. Settings → Pages → Source must stay on **GitHub Actions**. `_data/events.json` is made by `tools/build_events.py` on every build; don't edit it, and it isn't in the editor.
 - Pages CMS is open source (MIT License). The hosted app at app.pagescms.org is the easy option; it can also be self-hosted.

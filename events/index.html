@@ -1,0 +1,124 @@
+---
+layout: page
+title: "Events Calendar"
+eyebrow: "Get involved"
+lede: "Union meetings, trainings and actions from OFNHP and our community partners. Times are Pacific."
+description: "Upcoming OFNHP meetings, steward councils, trainings and actions, with Zoom and map links and one-click add to your calendar."
+scripts: ["events.js"]
+---
+{%- comment -%}
+  WHERE THE EVENTS COME FROM
+  Nobody edits events here. They're added in OFNHP's Google Calendar as always.
+  Before each build, tools/build_events.py downloads that calendar's public
+  feed and writes _data/events.json (every hour, plus on every push).
+  All the cleanup (Title Case, categories, times, Zoom links, maps) happens
+  there, so this template only lays out what it's given.
+
+  If events.json is missing or the download failed ("ok": false), the page
+  shows a link to Google Calendar instead of an empty list.
+
+  events.js (optional, the page works without it) adds the filter buttons
+  and hides events that ended earlier today.
+{%- endcomment -%}
+{%- assign EV = site.data.events -%}
+
+{%- if EV and EV.ok %}
+
+<div class="ev-subscribe" aria-labelledby="sub-title">
+  <p id="sub-title"><strong>Get every event in your own calendar.</strong> New and changed events show up there by themselves.</p>
+  <div class="ev-subscribe__btns">
+    <a class="btn btn-outline btn-sm" href="{{ EV.subscribe.google }}">Google Calendar</a>
+    <a class="btn btn-outline btn-sm" href="{{ EV.subscribe.webcal }}">Apple or Outlook App</a>
+    <a class="btn btn-outline btn-sm" href="{{ EV.subscribe.outlook }}">Outlook.com</a>
+  </div>
+</div>
+
+{%- if EV.highlights.size > 0 %}
+<section class="ev-highlights" aria-labelledby="hl-title">
+  <h2 id="hl-title">Coming Up</h2>
+  <div class="ev-highlights__grid">
+    {%- for e in EV.highlights %}
+    <a class="ev-hl" href="#{{ e.id }}">
+      <span class="ev-hl__date">{{ e.date_long }}</span>
+      <span class="ev-hl__title">{{ e.title }}</span>
+      <span class="ev-hl__meta">{{ e.time }}{% if e.place != "" %} · {{ e.place | split: "," | first }}{% elsif e.mode == "online" %} · Online{% endif %}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="ev-list" aria-labelledby="all-title">
+  <h2 id="all-title">All Events</h2>
+
+  {%- comment -%} Filter buttons: hidden until events.js shows them (they do nothing without it) {%- endcomment %}
+  <div class="ev-filters" role="group" aria-label="Show only" hidden>
+    <button type="button" class="ev-chip" data-filter="all" aria-pressed="true">All</button>
+    {%- for c in EV.categories %}
+    <button type="button" class="ev-chip" data-filter="{{ c.key }}" aria-pressed="false">{{ c.label }}</button>
+    {%- endfor %}
+  </div>
+  {%- comment -%} Shown by events.js only if every listed event has already ended: the hourly update has stopped {%- endcomment %}
+  <p class="ev-stale" hidden>This list may be out of date. See all upcoming events on <a href="{{ EV.subscribe.view }}">Google Calendar</a>.</p>
+  <p class="ev-empty" hidden>Nothing in this group in the next three months. Try <button type="button" class="ev-linkbtn" data-filter="all">all events</button>.</p>
+
+  {%- if EV.months.size == 0 %}
+  <p class="ev-none">Nothing is scheduled in the next three months yet. Check back soon, or subscribe above so new events reach you.</p>
+  {%- endif %}
+
+  {%- for m in EV.months %}
+  <section class="ev-month" aria-labelledby="m-{{ m.key }}">
+    <h3 class="ev-month__title" id="m-{{ m.key }}">{{ m.label }}</h3>
+    <ol class="ev-items">
+      {%- for e in m.events %}
+      <li class="ev" id="{{ e.id }}" data-cat="{{ e.category }}" data-end="{{ e.end }}">
+        <div class="ev-date" aria-hidden="true">
+          <span class="ev-date__wd">{{ e.weekday }}</span>
+          <span class="ev-date__d">{{ e.day }}</span>
+          <span class="ev-date__m">{{ e.month_short }}</span>
+        </div>
+        <div class="ev-body">
+          <span class="ev-cat ev-cat--{{ e.category }}">{{ e.category_label }}</span>
+          <h4 class="ev-title">{{ e.title }}</h4>
+          <p class="ev-when"><span class="visually-hidden">{{ e.date_long }}, </span>{{ e.time }}{% if e.repeats != "" %}<span class="ev-repeats"> · {{ e.repeats }}</span>{% endif %}</p>
+          {%- if e.mode != "" or e.place != "" %}
+          <p class="ev-where">
+            {%- if e.mode == "online" %}<span class="ev-mode">Online</span>
+            {%- elsif e.mode == "hybrid" %}<span class="ev-mode">Online or in person</span>
+            {%- endif %}
+            {%- if e.place != "" %} <span class="ev-place">{{ e.place }}</span>{% endif -%}
+          </p>
+          {%- endif %}
+
+          {%- if e.description != "" %}
+          {%- assign short = e.description | strip_html | size %}
+          {%- if short < 180 %}
+          <div class="ev-desc">{{ e.description }}</div>
+          {%- else %}
+          <details class="ev-details"><summary>Details</summary><div class="ev-desc">{{ e.description }}</div></details>
+          {%- endif %}
+          {%- endif %}
+
+          <div class="ev-actions">
+            {%- if e.join_url != "" %}<a class="btn btn-red btn-sm" href="{{ e.join_url }}" rel="noopener">Join on Zoom</a>{% endif %}
+            {%- if e.map_url != "" %}<a class="btn btn-outline btn-sm" href="{{ e.map_url }}" rel="noopener">Map<span class="visually-hidden"> to {{ e.place }}</span></a>{% endif %}
+            <a class="ev-add" href="{{ e.add_url }}" rel="noopener">Add to Google Calendar<span class="visually-hidden">: {{ e.title }}, {{ e.date_long }}</span></a>
+          </div>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+
+  <p class="ev-footnote">Showing the next three months. Updated {{ EV.updated_label }}. Something wrong or missing? Email <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>.</p>
+</section>
+
+{%- else %}
+
+{%- comment -%} No feed: events.json missing (e.g. before the workflow has run) or Google didn't answer. {%- endcomment %}
+<aside class="callout">
+  <p><strong>The calendar is being updated.</strong> In the meantime, see all upcoming events on <a href="https://calendar.google.com/calendar/embed?src={{ site.events_calendar_id | url_encode }}&amp;ctz=America%2FLos_Angeles&amp;mode=AGENDA">Google Calendar</a>.</p>
+</aside>
+
+{%- endif %}
