@@ -1,89 +1,155 @@
-bylaws_url: "https://ofnhp.aft.org/sites/default/files/constitution_cmte_2017_proposal_.pdf"
-
+bylaws_url: https://ofnhp.aft.org/sites/default/files/constitution_cmte_2017_proposal_.pdf
 executive:
-  - { name: "Sarina Roher",   role: "President",      email: "sroher@ofnhp.org" }
-  - { name: "Jeremy Gardner", role: "Vice President", email: "jgardener@ofnhp.org" }
-  - { name: "Joshua Holt",    role: "Treasurer",      email: "jholt@ofnhp.org" }
-  - { name: "Nicholas Eng",   role: "Secretary",      email: "Neng@ofnhp.org" }
-
+  - role: President
+    name: Sarina Roher
+    email: sroher@ofnhp.org
+  - role: Vice President
+    name: Jeremy Gardner
+    email: jgardner@ofnhp.org
+  - role: Treasurer
+    name: Joshua Holt
+    email: jholt@ofnhp.org
+  - role: Secretary
+    name: Nicholas Eng
+    email: Neng@ofnhp.org
 employers:
-  - name: "Kaiser Permanente"
+  - name: Kaiser Permanente
     sites:
-      - name: ""
-        units:
-          - name: "Registered Nurses"
-            chair: { name: "Katie Johnson", email: "kjohnson@ofnhp.org" }
+      - units:
+          - name: Registered Nurses
+            chair:
+              open: false
+              name: Katie Johnson
+              email: kjohnson@ofnhp.org
             vice_chairs:
-              - { name: "Mary Coffelt", email: "mcoffelt@ofnhp.org" }
-              - { name: "Geoffrey Nighswonger", email: "gnightswonger@ofnhp.org" }
-          - name: "ONA Nurses"
-            chair: { name: "Rachel Scholz", email: "rsholz@ofnhp.org" }
-          - name: "Professional Employees"
-            chair: { name: "Dylan West", email: "dylan.c.west@outlook.com" }
+              - open: false
+                name: Mary Coffelt
+                email: mcoffelt@ofnhp.org
+              - open: false
+                name: Geoffrey Nighswonger
+                email: gnightswonger@ofnhp.org
+          - name: ONA Nurses
+            chair:
+              open: false
+              name: Rachel Scholz
+              email: rsholz@ofnhp.org
+          - name: Professional Employees
+            chair:
+              open: false
+              name: Dylan West
+              email: dylan.c.west@outlook.com
             vice_chairs:
-              - { name: "Kristen Rohde", email: "krohde@ofnhp.org" }
-          - name: "Technical Employees"
-            chair: { name: "Rhea Hindemit", email: "RHindemit@ofnhp.org" }
+              - open: false
+                name: Kristen Rohde
+                email: krohde@ofnhp.org
+          - name: Technical Employees
+            chair:
+              open: false
+              name: Rhea Hindemit
+              email: RHindemit@ofnhp.org
             vice_chairs:
-              - { name: "Kellie Brewer", email: "kbrewer@ofnhp.org" }
-          - name: "Lab Professionals"
-            chair: { name: "Gina Mann", email: "gmann@ofnhp.org" }
-          - name: "Dental Hygienists"
-            chair: { name: "Maarof Sadiq", email: "msadiq@ofnhp.org" }
-
-  - name: "PeaceHealth"
+              - open: false
+                name: Kellie Brewer
+                email: kbrewer@ofnhp.org
+          - name: Lab Professionals
+            chair:
+              open: false
+              name: Gina Mann
+              email: gmann@ofnhp.org
+          - name: Dental Hygienists
+            chair:
+              open: false
+              name: Maarof Sadiq
+              email: msadiq@ofnhp.org
+  - name: PeaceHealth
     sites:
-      - name: "Southwest Medical Center"
+      - name: Southwest Medical Center
         units:
-          - name: "Technical Employees"
-            chair: { name: "Brian Adair", email: "BAdair@ofnhp.org" }
-          - name: "Service & Maintenance"
-            chair: { name: "Jodi Atteberry", email: "jatteberry@ofnhp.org" }
+          - name: Technical Employees
+            chair:
+              open: false
+              name: Brian Adair
+              email: BAdair@ofnhp.org
+          - name: Service & Maintenance
+            chair:
+              open: false
+              name: Jodi Atteberry
+              email: jatteberry@ofnhp.org
             vice_chairs:
-              - { name: "Conor Daniels", email: "cdaniels@ofnhp.org" }
-      - name: "Sacred Heart RiverBend / University District"
+              - open: false
+                name: Conor Daniels
+                email: cdaniels@ofnhp.org
+      - name: Sacred Heart RiverBend / University District
         units:
-          - name: "Technical Employees"
-            chair: { name: "Robin Hendrix", email: "rhendrix@ofnhp.org" }
-      - name: "St. John Medical Center"
+          - name: Technical Employees
+            chair:
+              open: false
+              name: Robin Hendrix
+              email: rhendrix@ofnhp.org
+      - name: St. John Medical Center
         units:
-          - name: "Lab Professionals"
-            chair: { open: true }
-
-  - name: "Legacy"
+          - name: Lab Professionals
+            chair:
+              open: true
+  - name: Legacy
     sites:
-      - name: "Legacy Meridian Park"
+      - name: Legacy Meridian Park
         units:
-          - name: "Technical Employees"
-            chair: { name: "Sean Weiss", email: "sweiss@ofnhp.org" }
-
-  - name: "St. Charles"
+          - name: Technical Employees
+            chair:
+              open: false
+              name: Sean Weiss
+              email: sweiss@ofnhp.org
+  - name: St. Charles
     sites:
-      - name: "Bend St. Charles Medical Center"
+      - name: Bend St. Charles Medical Center
         units:
-          - name: "Technical Employees"
-            chair: { name: "Tom Stewart", email: "stewart@ofnhp.org" }
-
-  - name: "Adventist Health"
+          - name: Technical Employees
+            chair:
+              open: false
+              name: Tom Stewart
+              email: stewart@ofnhp.org
+  - name: Adventist Health
     sites:
-      - name: "Mid-Columbia Medical Center"
+      - name: Mid-Columbia Medical Center
         units:
-          - name: "Technical Employees"
-            chair: { open: true }
-
-  - name: "Labcorp"
+          - name: Technical Employees
+            chair:
+              open: true
+  - name: Labcorp
     sites:
-      - name: "Central Lab"
-        units: [ { name: "Labcorp", chair: { open: true } } ]
-      - name: "Halsey"
-        units: [ { name: "Labcorp", chair: { open: true } } ]
-      - name: "Legacy Meridian Park, Tualatin, Bridgeport & Woodburn"
-        units: [ { name: "Labcorp", chair: { open: true } } ]
-      - name: "Legacy Emanuel (Inpatient & Outpatient), Cedar Hills & Cornell"
-        units: [ { name: "Labcorp", chair: { open: true } } ]
-      - name: "Legacy Salmon Creek & Camas"
-        units: [ { name: "Labcorp", chair: { open: true } } ]
-      - name: "Mt. Hood (Inpatient & Outpatient)"
-        units: [ { name: "Labcorp", chair: { open: true } } ]
-      - name: "Good Samaritan"
-        units: [ { name: "Labcorp", chair: { open: true } } ]
+      - name: Central Lab
+        units:
+          - name: Labcorp
+            chair:
+              open: true
+      - name: Halsey
+        units:
+          - name: Labcorp
+            chair:
+              open: true
+      - name: Legacy Meridian Park, Tualatin, Bridgeport & Woodburn
+        units:
+          - name: Labcorp
+            chair:
+              open: true
+      - name: Legacy Emanuel (Inpatient & Outpatient), Cedar Hills & Cornell
+        units:
+          - name: Labcorp
+            chair:
+              open: true
+      - name: Legacy Salmon Creek & Camas
+        units:
+          - name: Labcorp
+            chair:
+              open: true
+      - name: Mt. Hood (Inpatient & Outpatient)
+        units:
+          - name: Labcorp
+            chair:
+              open: true
+      - name: Good Samaritan
+        units:
+          - name: Labcorp
+            chair:
+              open: true
