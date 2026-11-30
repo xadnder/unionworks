@@ -6,19 +6,6 @@ lede_from: contact
 lede: "Call, email or visit. If you're not sure who to ask, start with the office and we'll get you to the right person."
 description: "How to reach OFNHP: phone, email, fax, and our Tigard, Vancouver and Springfield offices."
 ---
-{%- comment -%}
-  Two data files, both editable in Pages CMS:
-    _data/contact.yml ("Contact Us page"): the intro and the Who to Contact boxes.
-    _data/site.yml ("Banner & contact info"): phone, email, fax, offices and
-      social links, shared with the header and footer, so a phone number is
-      changed in one place and every page follows.
-
-  WHY no embedded maps: a Google map embed loads Google on every visit, before
-  anyone asks for it (the same privacy line as click-to-play video, D-12).
-  "Directions" links open Google Maps only when someone taps them.
-  WHY no contact form: this site has no server to receive one; email does the
-  same job without a third-party form service.
-{%- endcomment -%}
 {%- assign S = site.data.site -%}
 {%- assign C = site.data.contact -%}
 
