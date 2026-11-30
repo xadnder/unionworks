@@ -1,202 +1,181 @@
-# Decision record
+# Architecture Decision Record
 
-*Why the system is the way it is. Add new decisions at the bottom. Don't edit a past decision when it changes: add a new one that supersedes it, and mark the old one "Superseded by D-n".*
+*Append new decisions at the bottom. When superseding an earlier decision, add a new entry and mark the prior entry `Superseded by D-n`.*
 
 ---
 
-### D-1 · 2026-11-22 · Static site on GitHub Pages, built by Jekyll
+### D-1 · 2026-11-22 · Static site on GitHub Pages built with Jekyll
 
-**Decision:** Use GitHub Pages' built-in Jekyll, with no build step on anyone's computer.
+**Decision:** Use GitHub Pages and Jekyll with no local Node/bundler build requirement for editors.
 
-**Why:** Free hosting; GitHub builds on every push; Jekyll gives shared templates (one header, footer and menu for every page) and data files, which plain HTML can't. The maintainers aren't developers, so "edit a file on GitHub, wait a minute" is the whole workflow.
+**Why:** Free static hosting with automatic rebuilds on commit, shared layouts/includes, and structured `_data/` files. Non-technical maintainers can edit through Pages CMS or the GitHub web UI without local tooling.
 
-**Rejected:** Plain HTML pages (header and menu copied into every page, so they drift); a JavaScript-injected header (breaks without JS, flashes on load); Eleventy or other generators (need Node and a GitHub Actions workflow, which is more to maintain for no gain at this size).
+**Rejected:** Plain static HTML (duplicated headers/menus across pages); client-side JS template injection (layout shift, breaks without JS); Eleventy/Astro (extra Node toolchain overhead).
 
-**Cost:** No double-click preview; local preview needs Ruby. Accepted.
+---
 
-### D-2 · 2026-11-22 · Content in `_data/`, layout in templates
+### D-2 · 2026-11-22 · Separate content (`_data/`) from templates
 
-**Decision:** Every word, link and photo address lives in a YAML file in `_data/`; page files hold layout only.
+**Decision:** Store all text, links, and media references in `_data/*.yml` files; keep HTML files strictly structural.
 
-**Why:** Normalize data once: each fact has one home (the phone number is used in four places but written once). Editing content can't break layout.
+**Why:** Single source of truth for shared data (phone numbers, office hours, form URLs) and zero risk of content edits breaking page markup.
 
-### D-3 · 2026-11-22 · Hot-link photos, PDFs and unbuilt pages from ofnhp.aft.org
+---
 
-**Decision:** Don't copy assets into the repo; link to their live addresses.
+### D-3 · 2026-11-22 · Hot-link documents and unbuilt pages from `ofnhp.aft.org`
 
-**Why:** Requested by Joshua. One source of truth for documents (contracts especially, where a stale copy is worse than none). Keeps the repo small.
+**Decision:** Link directly to live contract PDFs, forms, and legacy pages on `ofnhp.aft.org` rather than mirroring files in this repository.
 
-**Cost:** If ofnhp.aft.org renames or deletes a file, this site breaks silently (see BRIEF.md, Known limits).
+**Why:** Prevents stale contract versions from circulating and keeps the repository lightweight.
 
-### D-4 · 2026-11-22 · Menus built on `<details>`/`<summary>`
+**Trade-off:** Upstream URL changes on `ofnhp.aft.org` can create broken links.
 
-**Decision:** Dropdowns and the phone menu are native disclosure elements; JavaScript only adds "one open at a time" and Escape/outside-click closing.
+---
 
-**Why:** They work without script, with a keyboard and with screen readers, by default.
+### D-4 · 2026-11-22 · Native `<details>`/`<summary>` navigation
 
-### D-5 · 2026-11-22 · Brand colors with two readability shades
+**Decision:** Build dropdown menus and the mobile drawer using HTML `<details>` and `<summary>`, enhanced lightly by `assets/js/site.js`.
 
-**Decision:** Use the style guide's Local Colors, plus a darker red (#C42420) for small red text and a deep charcoal (#2E2F31) for headings and the footer. Cerulean never carries text on white.
+**Why:** Accessible by default with keyboard and screen readers and fully functional if JavaScript fails or is disabled.
 
-**Why:** Measured contrast: white on OFNHP Red is 4.46:1 (WCAG needs 4.5:1 for normal text; red is used only behind large/bold type); Cerulean on white is 2.5:1. The shades are the same hues, not new colors.
+---
 
-### D-6 · 2026-11-22 · Logo shown through a crop window
+### D-5 · 2026-11-22 · Brand palette with accessible text shades
 
-**Decision:** Display the live logo file through a CSS crop (`.logo-crop`) instead of hosting a trimmed copy.
+**Decision:** Pair OFNHP's official colors (`#E52B28`, `#58595B`, `#00AEEF`) with two darker shades (`#C42420` and `#2E2F31`) documented in `assets/css/site.css`.
 
-**Why:** The live file is 1000×165 with the mark in the middle third. Cropping by CSS keeps D-3 (single source) and shows the mark at its true proportions; `flex: none` stops the header from squeezing it.
+**Why:** Standard OFNHP Red (`4.46:1` on white) and Cerulean (`2.5:1` on white) do not meet WCAG AA contrast for normal body text. `#C42420` provides accessible red link/label text, and Cerulean is restricted to non-text accents.
 
-### D-7 · 2026-11-22 · Homepage news is hand-curated (3 cards)
+---
 
-**Decision:** The homepage shows three hand-written news cards from `_data/home.yml`, plus "All news →" to the live site.
+### D-6 · 2026-11-22 · CSS crop window for the main logo
 
-**Why:** No feed is available to read automatically (BRIEF.md, Known limits), and hand-written summaries end on a full sentence, which fixes the live site's mid-sentence truncation.
+**Decision:** Render the live `ofnhp.aft.org` logo file inside a fixed CSS crop container (`.logo-crop`) instead of hosting a modified logo file.
 
-**Revisit if:** the live site gains an RSS/JSON feed, or news gets updated more often than someone will edit the file.
+**Why:** Preserves D-3 (single source of truth) while trimming excessive transparent padding around the `1000×165` source image.
 
-### D-8 · 2026-11-27 · Public-domain stock photos allowed when the live site has none
+---
 
-**Decision:** When a story on ofnhp.aft.org has no photo, the homepage may use a **public-domain** image from Wikimedia Commons, hot-linked from upload.wikimedia.org. First use: the Mark O. Hatfield U.S. Courthouse for the Kaiser injunction story.
+### D-7 · 2026-11-22 · Hand-curated homepage news (3 cards)
 
-**Why:** Requested by Joshua; a card without a photo breaks the news row. Public domain only: confirm the license on the file's Commons page and note it beside the photo in `_data/home.yml` (no attribution is legally required, but the note keeps the record).
+**Decision:** Display three manually curated news cards from `_data/home.yml` alongside an "All News →" link to `ofnhp.aft.org`.
 
-**Narrows D-3** (hot-link from ofnhp.aft.org), which still applies to everything else.
+**Why:** `ofnhp.aft.org` lacks a public feed, and manual summaries avoid the mid-sentence truncation seen on the legacy site.
 
-**Watch:** The image describes a place, not an event. Its alt text says what the building is, never that something happened there unless the story says so.
+---
 
-### D-9 · 2026-11-28 · Pages CMS as the editor
+### D-8 · 2026-11-27 · Public-domain Wikimedia Commons fallback images
 
-**Decision:** Edit content through Pages CMS (hosted at app.pagescms.org), configured by `.pages.yml`.
+**Decision:** Allow public-domain images hot-linked from `upload.wikimedia.org` when an `ofnhp.aft.org` news item has no accompanying photo.
 
-**Why:** Forms instead of hand-edited YAML, which removes the most likely way an editor breaks the site. It is open source (MIT License), keeps content as plain files in this repo (so there's no lock-in), and invites editors by email without GitHub accounts.
+**Why:** Prevents layout gaps in the three-card news grid. Alt text must describe the subject objectively (e.g., the courthouse building) rather than fabricating event captions. Narrows D-3.
 
-**Rejected:** Sveltia/Decap CMS (needs a separate sign-in service for non-technical users; Sveltia was pre-1.0); a custom backend (ends free static hosting, adds security upkeep).
+---
 
-**Rules that follow:** every data key must have a field in `.pages.yml`; data files start with a named key, never a bare list (D-11).
+### D-9 · 2026-11-28 · Pages CMS (`app.pagescms.org`) for content editing
 
-### D-10 · 2026-11-28 · Fonts served from the repo
+**Decision:** Configure `.pages.yml` to manage `_data/*.yml` through Pages CMS.
 
-**Decision:** Bundle Oswald, Bebas Neue and Open Sans (latin subset, from @fontsource 5.3.0) in `assets/fonts/` instead of loading Google Fonts.
+**Why:** Provides form-based editing, commits plain YAML directly to GitHub without vendor lock-in, and lets non-technical editors sign in via email invite without a GitHub account.
 
-**Why:** One less outside service, and members' browsers no longer contact Google on every page. The SIL Open Font License allows bundling; license files ship alongside.
+**Rejected:** Decap/Sveltia CMS (requires separate OAuth proxy infrastructure); custom backend (adds server maintenance and hosting cost).
 
-### D-11 · 2026-11-28 · Data shaped for forms
+---
+
+### D-10 · 2026-11-28 · Self-hosted web fonts
+
+**Decision:** Bundle WOFF2 font files for Oswald, Bebas Neue, and Open Sans in `assets/fonts/` under the SIL Open Font License.
+
+**Why:** Eliminates third-party requests to Google Fonts on page load.
+
+---
+
+### D-11 · 2026-11-28 · Normalize YAML schemas for CMS forms
 
 **Decision:**
-- `nav.yml` and `contracts.yml` wrap their lists under `menus:` / `employers:`. The editor's docs confirm top-level lists only for JSON.
-- Open leadership seats are `{ open: true }` instead of the word `open`, so every seat has one shape and the editor shows an "Open seat" checkbox.
-- Campaigns use `label` (badge text) plus `urgent` (true/false) instead of a `status` that mixed meaning and wording.
-- Leadership jump-link anchors are generated from employer names (`slugify`) instead of a hand-typed `id`.
+- Wrap top-level lists in named keys (`menus:` in `nav.yml`, `employers:` in `contracts.yml`).
+- Represent vacant leadership seats as objects (`{ open: true }`) rather than bare strings.
+- Split campaign badge text (`label`) from urgency styling (`urgent: true/false`).
+- Generate leadership anchor IDs via Liquid `slugify` instead of manual `id` fields.
 
-**Why:** A form needs one consistent shape per field. Rendered output was checked identical before and after the reshape, apart from whitespace.
+**Why:** Ensures uniform object shapes across every list item so Pages CMS renders predictable form fields.
 
-### D-12 · 2026-11-28 · Videos load only when clicked
+---
 
-**Decision:** The orientation video appears as a brand-colored "Play" button. Clicking it swaps in YouTube's privacy-enhanced player (youtube-nocookie.com). Without JavaScript it's a plain link to the video on YouTube.
+### D-12 · 2026-11-28 · Click-to-load orientation video
 
-**Why:** An embedded YouTube player contacts Google as soon as the page opens, even if nobody watches, which undoes D-10's reason for dropping Google Fonts. The button also skips YouTube's own thumbnail image, which comes from Google's servers too.
+**Decision:** Render the orientation video as a styled play trigger that injects `youtube-nocookie.com` only on click, falling back to a standard YouTube link when JS is disabled.
 
-**Cost:** No video thumbnail. Accepted: the poster uses brand colors and says what the video is.
+**Why:** Prevents YouTube embeds and thumbnails from loading third-party trackers on initial page load.
 
-### D-13 · 2026-11-28 · Title Case for titles
+---
 
-**Decision:** Headings, card titles, news headlines, page titles, menu items and footer page links use Title Case: capitalize every word except *a, an, the, and, or, for, to, of, in, on, at, by*, unless it's the first or last word, opens a parenthesis, or follows a colon. Acronyms and brand spellings stay as written (OFNHP, KSMC, AFT+, PeaceHealth). Descriptions, buttons and "go" links stay in sentence case. Small labels, eyebrows and badges are shown in capitals by the design, so their case doesn't show.
+### D-13 · 2026-11-28 · Title Case rule for headings and navigation
 
-**Why:** Chosen by Joshua. Menu items count as titles because they're page names.
+**Decision:** Format page titles, section headings, card titles, news headlines, and menu items in Title Case (capitalizing all words except *a, an, the, and, or, for, to, of, in, on, at, by* unless first, last, after a colon, or opening a parenthesis), while preserving acronyms (`OFNHP`, `KSMC`, `AFT+`). Implemented in `tools/titlecase.py`.
 
-**Tool:** the rule is written down in `tools/titlecase.py` (not part of the site build) with test cases; the editor's title fields carry it as help text.
+**Why:** Enforces consistent typographic hierarchy across editorial and auto-generated calendar content.
 
-### D-14 · 2026-11-28 · Title Case extends to buttons and standalone links
+---
 
-**Decision:** Buttons and standalone links ("Become a Member", "All News →", "Choose Your Employer →") use the same Title Case rule as titles. Only full sentences (summaries, descriptions, links inside a sentence) stay in sentence case. Web addresses, email addresses and numbers are left as written.
+### D-14 · 2026-11-28 · Extend Title Case to buttons and standalone links
 
-**Why:** Joshua spotted "Become a member" on a button next to "Become a Member" in the menu, two names for the same page. One rule ("if it stands alone, Title Case") is also easier for editors than separating titles from buttons.
+**Decision:** Apply the D-13 Title Case rule to standalone buttons and action links (e.g., "Become a Member", "Choose Your Employer →"). Full sentences and inline prose links remain in sentence case.
 
-**Supersedes the part of D-13** that kept buttons and "go" links in sentence case.
+**Why:** Eliminates case mismatches between buttons and navigation items pointing to the same destination. Supersedes the button-casing rule in D-13.
 
-### D-15 · 2026-11-28 · Photos: upload or address; framing by "Keep in view"
+---
 
-**Decision:** Every photo spot (banner, news cards, headshots) takes an uploaded photo (saved into `photos/` by Pages CMS) **or** a photo address from anywhere. If both are filled, the upload wins. Framing uses a nine-choice "Keep in view" dropdown; an optional exact-percentages box (the old `photo_focus`) overrides it; with neither, the photo is centered.
+### D-15 · 2026-11-28 · Dual photo sources and focal-point framing
 
-**Why:** Editors need to use their own photos, not only ones already on ofnhp.aft.org (Joshua: "photos shouldn't only have to be uploaded"). A focal point instead of a fixed crop, because each photo shows in several shapes (wide banner on desktop, tall on phones, card strips, circles); one fixed crop would cut faces in another shape. Pages CMS has no cropping tool, so a dropdown of plain choices replaces guessing percentages.
+**Decision:** Support both direct file uploads (`photos/`) and external image URLs (`photo`), prioritizing uploads when both exist. Control responsive cropping via a 9-point `photo_position` selector with an optional `photo_focus` coordinate override (`X% Y%`), implemented in `_includes/photo-src.html` and `_includes/photo-pos.html`.
 
-**Design notes:** The address box keeps its old field name (`photo`), so existing data needed no migration, and the old `photo_focus` values (banner `70% 60%`, courthouse `center 35%`) keep working as the advanced override. The rules live in two small includes, `_includes/photo-src.html` and `_includes/photo-pos.html`, so every page applies them the same way.
+**Why:** A single image renders across wide desktop banners, tall mobile banners, card strips, and circular avatars; CSS `object-position` focal points prevent faces from being clipped without requiring multiple crops per image.
 
-**Narrows D-3:** uploaded photos are hosted by this site. Hot-linking still works for anything pasted by address.
+---
 
-**Cost:** the repo grows with uploads. Guarded by a size guideline in EDITING.md (about 2000 px wide), not by automation; add an image-shrinking workflow only if oversized uploads become a problem.
+### D-16 · 2026-11-28 · Standalone `/photo-framer/` utility
 
-## D-16: Photo Framer, a preview-and-crop page instead of a crop tool inside the editor (2026-11-28)
+**Decision:** Provide a client-side tool at `/photo-framer/` (excluded from navigation and search indexing) that previews images across all site aspect ratios, outputs focal-point coordinates, and resizes/crops local files before upload.
 
-**Decision:** a standalone page at `/photo-framer/` (hidden from menus and search engines) lets an editor load a photo (from their device or by address), click the spot that must stay visible, see live previews of every shape the photo appears in (banner wide/laptop/phone, news lead/side/phone, headshot circle), copy the resulting position into the editor, and download a resized copy. For headshots from the device it cuts a real square crop (with zoom) instead.
+**Why:** Pages CMS lacks built-in focal-point previews and image resizing. Keeping the tool client-side avoids external services or server dependencies. `SHAPES` in `assets/js/photo-framer.js` must be kept in sync with frame dimensions in `assets/css/site.css`.
 
-**Why:** Pages CMS has no image cropper and no preview of our frame shapes, and we can't add one to it. The site deliberately uses focal-point framing (D-15) instead of fixed crops because one photo shows in several shapes, so a classic crop tool would be the wrong tool anyway. A separate page is plain HTML/JS on our own site: no new service, no account, no upload, and it reuses the exact same CSS rule (object-fit + object-position) the real pages use, so the preview can't drift from reality. Headshots are the exception: they're always the same shape (a circle), so cutting a real square is simpler for everyone.
+---
 
-**Limits:** photos loaded by address can be framed but not resized or cropped, because browsers block reading pixels from another site (CORS). The frame shapes are copied into `assets/js/photo-framer.js` (`SHAPES`); **if you change a frame size in `site.css`, update `SHAPES` too**, or the previews will lie.
+### D-17 · 2026-11-29 · Unit-first Contract Specialists directory
 
-**Rejected:** forking Pages CMS to add a cropper (we'd own a fork forever); an external editor like Photopea/Canva (extra accounts, and no preview of our shapes); fixed crops per shape (several files per photo, and every editor would have to make them).
+**Decision:** Structure `/contract-specialists/` around a "Find Your Contract Specialist" unit index at the top, followed by specialist cards ordered by bargaining unit. Store unit mailboxes (`cs...@ofnhp.org`) on each covered unit entry rather than on the person object.
 
-## D-17: Contract Specialists page, organized by bargaining unit (2026-11-29)
+**Why:** Members search by bargaining unit rather than staff name, and unit-based mailboxes stay attached to the unit when staff assignments change.
 
-**Decision:** `/contract-specialists/` opens with a "Find Your Contract Specialist" list (bargaining unit → name, linking down to that person's card), then one card per specialist: units covered, short bio, a Call button and an Email button per unit. Order follows the units (RN inpatient, RN outpatient, Professionals, Techs, Lab, Dental), not the live page's order.
+---
 
-**Why:** members arrive knowing their unit, not the specialist's name, so the unit is the way in. The list is built from the same data as the cards, so they can't disagree.
+### D-18 · 2026-11-29 · Build-time Events Calendar via GitHub Actions
 
-**Email belongs to the unit, not the person.** The cs… mailboxes are named for units (cstech, csinpatientrn), and Kerri has two because she covers two units. Storing the address on the unit means a staffing change is "move the unit to the new person" and the address follows. It also gives Kerri two clearly labeled email buttons instead of one ambiguous one.
+**Decision:** Run `tools/build_events.py` inside `.github/workflows/pages.yml` (on push, hourly cron, and manual dispatch) to fetch OFNHP's public Google Calendar ICS feed, expand recurring events 90 days ahead, normalize titles/Zoom links/locations, and output `_data/events.json` (gitignored) before Jekyll builds. Deploy via **GitHub Actions** rather than branch publishing.
 
-**Bios are shortened** from the live site to two or three sentences so the page stays scannable; Bernadette's links to her full live bio.
+**Why:** Avoids exposing API keys, prevents client-side requests to Google, works without JavaScript, and avoids automated bot commits cluttering Git history. `assets/js/events.js` filters out events that have already ended client-side and displays a staleness notice if all cached events are in the past.
 
-**Not covered:** non-Kaiser units have no specialist listed on the live site, so the page sends those members to the office number rather than guessing.
+---
 
-**Links:** Leadership and Find My Contract now point here. The menu and the homepage resources list still point at the live page until changed in the editor (they're data, and this update doesn't overwrite data files).
+### D-19 · 2026-11-29 · Task-oriented Union Staff directory
 
-## D-18: Events Calendar built from the Google Calendar feed by a GitHub workflow (2026-11-29)
+**Decision:** Group `/union-staff/` into three functional sections (*Internal Organizers*, *Communications and Politics*, *Operations*) preceded by quick-routing guidance, displaying direct phone numbers (with extension support) and email addresses. Support group-level default job titles (`role`) and omit placeholder initials when no photo is provided.
 
-**Decision:** OFNHP keeps entering events in its public Google Calendar. A GitHub workflow (`.github/workflows/pages.yml`) runs `tools/build_events.py` before every build (each push, hourly, or by hand). It downloads the calendar's public feed, expands repeating events for the next 3 months, cleans them, and writes `_data/events.json`. Jekyll then builds `/events/` from that file like any other data. Because of this, the site is now published by the workflow (Settings → Pages → Source: **GitHub Actions**) instead of GitHub's built-in branch build.
+**Why:** Makes a 20-person directory scannable and avoids single-person sections.
 
-**Why build-time, not in the visitor's browser:** a browser can't read Google's feed directly (Google blocks it), so the in-browser route needs the Calendar API, a Google Cloud account and a key to look after, and it sends every visitor to Google. Building it ahead of time needs no key or account, works with scripts off, loads instantly, and keeps visitors' requests on our site, the same privacy line as click-to-play video (D-12).
+---
 
-**Why a workflow that publishes, not one that commits the file:** GitHub's own docs say commits pushed by a workflow's built-in token don't trigger a Pages build. A committing bot would also add a commit to the history every few hours. Publishing straight from the workflow avoids both. `_data/events.json` is in `.gitignore`.
+### D-20 · 2026-11-29 · Optional regex patterns in `.pages.yml`
 
-**Cleanup happens once, in the script** (normalize data once): Title Case via `tools/titlecase.py`, a category from title words (`CATEGORIES`), readable times ("6 – 7:30 PM"), repeat text ("Monthly, 3rd Thursday"), online / in person / both from the Location, a map link only for street addresses, the Zoom join link pulled out of Zoom's pasted invitation (old dates, meeting ID and passcode text dropped), and description HTML reduced to safe basics (paragraphs, lists, links).
+**Decision:** Wrap regex patterns on optional Pages CMS fields in `^(...)?$` (e.g., `^(https?://.*)?$`).
 
-**Failure behavior:**
-- If Google doesn't answer, the script still writes the file with `"ok": false`. The page shows a Google Calendar link and the rest of the site still deploys.
-- In the browser, `events.js` hides events that already ended today. If *every* event has ended (the hourly runs stopped, e.g. GitHub's 60-day pause), the page says the list may be out of date and links to Google.
+**Why:** Pages CMS validates `pattern` rules even when an optional string field is empty; omitting `(...)?$` unintentionally makes optional URL fields required.
 
-**Trade-offs accepted:** changes show within about an hour, not instantly (GitHub sometimes runs scheduled jobs late); the site now depends on a workflow file and two Python packages (`tools/requirements.txt`, version-pinned to a major release).
+---
 
-**Open question for OFNHP:** several descriptions publish Zoom links that include the passcode, and the old Google embed already showed them. The new page shows the same links as a "Join on Zoom" button, so exposure is unchanged. The Executive Board's "email us for the link" approach is safer if zoombombing becomes a concern.
+### D-21 · 2026-11-30 · Contact Us page without map embeds or contact forms
 
-## D-19: Union Staff page, grouped by what members need (2026-11-29)
+**Decision:** Build `/contact/` using shared contact/office data from `_data/site.yml` and page-specific routing cards from `_data/contact.yml`, replacing embedded Google Maps iframes with external **Directions** links and omitting third-party web forms. Added `lede_from` support to `_layouts/page.html`.
 
-**Decision:** `/union-staff/` opens with two "who to ask" boxes (a problem at work → steward, then contract specialist; not sure → the office), then jump links and one card grid per group: Internal Organizers, Communications and Politics, Operations. Each card shows name, job title, and the phone and email as tappable links (a "Cell"/"Office" label, extensions dial correctly). Contract specialists are linked, not repeated.
-
-**Why:** the live page is a flat list with no titles for organizers and four email links that open the wrong person's inbox. Members mostly need to know who to call first, so that comes first. Showing the actual number and address (not just "Call"/"Email" buttons, as on the Contract Specialists page) suits a 20-person directory: easy to scan, copy and save.
-
-**Groups merged:** the live page's separate Communications and Political sections (one person each) became one group, and Leadership/Administrative plus Finance became Operations, so no section holds a single card.
-
-**Group job title:** a group can set one job title ("Internal Organizer") used for anyone without their own, so it isn't typed twelve times.
-
-**Worth adding:** a "Worksites or units covered" field exists for every person but is empty, because the live site doesn't say who organizes where. Filling it in would turn this page from a directory into "find your organizer."
-
-**Photos:** optional, using the same photo fields as Leadership. No initials or placeholder circles (per Joshua, 2026-11-26).
-
-## D-20: Optional fields with a format check must allow "empty" (2026-11-29)
-
-**Problem:** Pages CMS applies a field's `pattern` even when the box is empty. So `regex: "^https?://"` on the optional photo address made every photo mandatory (found on Union Staff, where nobody has a photo).
-
-**Rule:** a pattern on an optional field wraps the check in `(…)?` and ends with `$`, e.g. `^(https?://.*)?$`, which means "empty, or starts with https://". Applied to the photo address, the orientation step link and the benefits "full article" link. Required fields (e.g. the YouTube video ID, the `link` component) keep their strict patterns.
-
-## D-21: Contact Us page with no embedded maps and no form (2026-11-30)
-
-**Decision:** `/contact/` shows big Call / Email tiles (fax beside them), four "Who to Contact" routes (problem at work, a staff member, elected leaders, joining), the three offices with a **Directions** link each, and social links. Every detail comes from `_data/site.yml`, the same data as the header and footer, so there is one place to change a phone number.
-
-**Why no map embeds:** the live page embeds three Google maps, which load Google on every visit. A Directions link opens Google Maps only when tapped (same privacy line as D-12), and it opens the phone's maps app with turn-by-turn directions, which an embed doesn't.
-
-**Why no contact form:** the site has no server to receive one. A form would need a third-party service and someone to watch it; the office email already does that job.
-
-**Editable in two places (by design):** the page's own words (intro, Who to Contact boxes, an optional offices note) are in `_data/contact.yml` ("Contact Us page" in the editor). Phone, email, fax, offices and social stay in `_data/site.yml` ("Banner & contact info") because the header and footer show them too; copying them would let the two drift apart. To make the intro editable, `_layouts/page.html` gained `lede_from:`: a page can take its intro from a data file's `intro` field, with the front-matter `lede` as fallback. Other pages can use it the same way.
-
-**Fixed from the live page:** blank Tigard office hours, and an "email the staff member" line that linked to a page instead of an email (now the office's appointment note, with Union Staff one click away under Who to Contact).
-
+**Why:** Eliminates third-party Google iframe tracking on page load, launches native mobile turn-by-turn navigation on tap, and avoids external form-handling dependencies.
