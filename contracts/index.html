@@ -5,9 +5,6 @@ eyebrow: "My contract"
 lede: "Pick your employer. Each page has your bargaining unit's contract, wage scale and side letters."
 description: "Find your OFNHP union contract, wage scale and side letters by employer."
 ---
-{%- comment -%}
-  Employers come from _data/contracts.yml. Edit them there, not here.
-{%- endcomment -%}
 <ul class="employers">
   {%- for e in site.data.contracts.employers %}
   <li>
