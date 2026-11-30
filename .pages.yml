@@ -36,9 +36,11 @@ components:
     label: …or paste a photo address
     type: string
     description: "Any image address, e.g. from ofnhp.aft.org: right-click the photo → Copy image address."
+    # The "|^$" lets the box stay EMPTY. Pages CMS checks the pattern even when
+    # nothing is typed, so "^https?://" alone made every photo address mandatory.
     pattern:
-      regex: "^https?://"
-      message: "Paste a full address starting with https://"
+      regex: "^(https?://.*)?$"
+      message: "Leave empty, or paste a full address starting with https://"
   photo_position:
     label: Keep in view
     type: select
@@ -395,8 +397,8 @@ content:
             type: string
             description: "A page (/contracts/), a full address, '#video' for the video on this page, or tel:+1… for a phone number."
             pattern:
-              regex: "^(https?://|/|mailto:|tel:|#)"
-              message: "Start with https://, /, #, mailto: or tel:"
+              regex: "^((https?://|/|mailto:|tel:|#).*)?$"
+              message: "Leave empty, or start with https://, /, #, mailto: or tel:"
           - { name: go, label: Link wording, type: string, description: "Title Case, like titles: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
       - name: documents
         label: Documents
@@ -447,8 +449,8 @@ content:
                 label: Full article on the current site (optional)
                 type: string
                 pattern:
-                  regex: "^https?://"
-                  message: "Start with https://"
+                  regex: "^(https?://.*)?$"
+                  message: "Leave empty, or start with https://"
       - name: join
         label: "'Not a member yet?' panel"
         type: object
