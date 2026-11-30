@@ -105,7 +105,7 @@ menus:
         lead: false
         divider: false
       - title: Events Calendar
-        url: https://ofnhp.aft.org/events-calendar
+        url: /events/
         lead: false
         divider: false
   - title: Membership
