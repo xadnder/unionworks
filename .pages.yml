@@ -510,6 +510,34 @@ content:
       - { name: favicon, label: Browser-tab icon address, type: string, readonly: true }
 
   # --------------------------------------------------------------------------
+  - name: contact
+    label: Contact Us page
+    type: file
+    path: _data/contact.yml
+    format: yaml
+    fields:
+      - { name: intro, label: Intro (under the page title), type: text, description: "One or two sentences. Phone, email, fax, offices and social links are edited in 'Banner & contact info', because the header and footer use them too." }
+      - name: routes
+        label: "'Who to Contact' boxes"
+        description: "Shown in this order, side by side on a computer."
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Heading, type: string, required: true, description: "Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)." }
+          - { name: text, label: Sentence, type: text }
+          - name: links
+            label: Links
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Link wording, type: string, required: true, description: "Title Case, like headings." }
+              - { name: url, component: link }
+      - { name: offices_title, label: Offices heading, type: string }
+      - { name: offices_note, label: Note under the offices heading (optional), type: text, description: "e.g. holiday closures. Each office's own hours are in 'Banner & contact info'." }
+
+  # --------------------------------------------------------------------------
   - name: nav
     label: Main menu
     type: file
