@@ -19,7 +19,7 @@
     <div>
       <h2>Offices</h2>
       <div class="offices">
-        {%- for office in s.offices %}
+        {%- for office in site.data.contact.offices %}
         <address><strong>{{ office.name }}</strong>{{ office.street }}<br>{{ office.city }}<br>{{ office.hours }}</address>
         {%- endfor %}
       </div>

@@ -27,13 +27,13 @@ Saving a form commits the change to GitHub and triggers a site rebuild. Updates 
 | Homepage news cards | **Homepage → News cards** |
 | Primary homepage task buttons | **Homepage → Primary task buttons** |
 | Banner headline and hero photo | **Site settings & contact info → Homepage banner** |
-| Main phone, email, fax, office hours, social links | **Site settings & contact info** |
+| Main phone, email, fax, social links | **Site settings & contact info** |
 | Unsafe staffing form routing | **Staffing forms** |
 | Employer contract links | **Contracts** |
 | Executive officers, unit chairs, vice chairs, open seats | **Leadership** |
 | Contract specialists, covered units, unit emails, bios | **Contract specialists** |
 | Union staff directory | **Union staff** |
-| Contact Us intro and routing cards | **Contact Us page** |
+| Contact Us intro, routing cards, offices (addresses, hours, scheduling notes) | **Contact Us page** |
 | New employee orientation steps, video, and documents | **New employee orientation** |
 | Member benefits cards | **Member benefits** |
 | Top navigation bar and footer About links | **Navigation** |

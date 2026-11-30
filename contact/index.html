@@ -52,12 +52,13 @@ description: "How to reach OFNHP: phone, email, fax, and our Tigard, Vancouver a
   <h2 id="offices">{{ C.offices_title | default: "Our Offices" }}</h2>
   {%- if C.offices_note and C.offices_note != "" %}<p class="contact-offices__note">{{ C.offices_note }}</p>{% endif %}
   <ul class="contact-offices__list">
-    {%- for o in S.offices %}
+    {%- for o in C.offices %}
     {%- capture addr %}{{ o.street }}, {{ o.city }}{% endcapture %}
     <li class="office">
       <h3>{{ o.name }}</h3>
       <address>{{ o.street }}<br>{{ o.city }}</address>
       {%- if o.hours and o.hours != "" %}<p class="office__hours">{{ o.hours }}</p>{% endif %}
+      {%- if o.note and o.note != "" %}<p class="office__note">{{ o.note }}</p>{% endif %}
       <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query={{ addr | url_encode }}" rel="noopener">Directions<span class="visually-hidden"> to the {{ o.name }} office</span></a>
     </li>
     {%- endfor %}

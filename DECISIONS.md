@@ -179,3 +179,11 @@
 **Decision:** Build `/contact/` using shared contact/office data from `_data/site.yml` and page-specific routing cards from `_data/contact.yml`, replacing embedded Google Maps iframes with external **Directions** links and omitting third-party web forms. Added `lede_from` support to `_layouts/page.html`.
 
 **Why:** Eliminates third-party Google iframe tracking on page load, launches native mobile turn-by-turn navigation on tap, and avoids external form-handling dependencies.
+
+---
+
+### D-22 · 2026-11-30 · Offices are edited on the Contact Us page
+
+**Decision:** Move `offices` from `_data/site.yml` to `_data/contact.yml` (**Contact Us page** in Pages CMS). Each office has `hours` (short; shown on the contact page and in the footer) and an optional `note` (longer scheduling instructions; contact page only). The footer now reads `site.data.contact.offices`.
+
+**Why:** Editors look for office details on the Contact Us page, not in site settings. Splitting hours from the scheduling note keeps the footer short while allowing full instructions on the contact page. Offices still live in one file, so the footer and contact page cannot drift apart.

@@ -23,7 +23,7 @@ All site copy and structured lists live in `_data/` rather than HTML templates:
 
 | Content Area | Data File |
 |---|---|
-| Homepage banner, phone, email, offices, social links | `_data/site.yml` |
+| Homepage banner, phone, email, social links | `_data/site.yml` |
 | Homepage task buttons, campaigns, news, resources | `_data/home.yml` |
 | Unsafe staffing form routing by workplace | `_data/staffing.yml` |
 | Employer contract links | `_data/contracts.yml` |
@@ -31,7 +31,7 @@ All site copy and structured lists live in `_data/` rather than HTML templates:
 | Executive officers and bargaining unit leaders | `_data/leadership.yml` |
 | Contract specialists and unit assignments | `_data/contract_specialists.yml` |
 | Union staff directory | `_data/staff.yml` |
-| Contact Us intro and routing cards | `_data/contact.yml` |
+| Contact Us intro, routing cards, offices (also used by the footer) | `_data/contact.yml` |
 | New employee orientation steps, video, and documents | `_data/orientation.yml` |
 | Member benefits | `_data/benefits.yml` |
 | Events Calendar | Google Calendar feed (compiled at build time into `_data/events.json` via `tools/build_events.py`) |

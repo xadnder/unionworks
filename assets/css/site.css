@@ -592,6 +592,7 @@ a.contact-big:hover { background: var(--red-dark); }
 .office { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; align-items: flex-start; }
 .office h3 { font-size: 26px; margin: 0 0 6px; }
 .office address { font-style: normal; margin: 0 0 6px; }
+.office__note { margin: -8px 0 14px; font-size: 15px; }
 .office__hours { margin: 0 0 14px; color: var(--charcoal); font-size: 15px; }
 .office .btn { margin-top: auto; }
 .contact-social__list { display: flex; flex-wrap: wrap; gap: 10px; }
