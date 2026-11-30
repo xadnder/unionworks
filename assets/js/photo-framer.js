@@ -1,25 +1,8 @@
-/* ==========================================================================
-   Photo Framer (editor tool at /photo-framer/)
-
-   What it does: load a photo (from this device or by address), click the
-   spot that must stay visible, see it in every shape the site uses, copy the
-   position for Pages CMS, and download a resized copy (or a square headshot
-   crop) for photos from this device.
-
-   WHY previews use <img> + object-fit/object-position: that's exactly how the
-   site frames photos (see _includes/photo-pos.html), so the previews show
-   the real result, not an approximation.
-
-   Nothing leaves the browser. Photos loaded by address can be previewed but
-   not resized: browsers block reading pixels from other websites ("tainted
-   canvas"), so downloads are offered only for photos from this device.
-   ========================================================================== */
+/* Photo Framer (/photo-framer/) */
 (function () {
   "use strict";
 
-  // Frame shapes, width ÷ height, measured from the live layout on 2026-11-28.
-  // ⚠ If photo frame sizes change in assets/css/site.css (.hero, .card .ph,
-  //   .person .photo), update these to match.
+  // Keep ratios in sync with .hero, .card .ph, and .person .photo in assets/css/site.css
   var SHAPES = {
     banner: [
       { label: "Banner on a wide monitor", ratio: 3.06, overlay: "desktop" },
@@ -35,7 +18,6 @@
       { label: "Headshot", ratio: 1, circle: true }
     ]
   };
-  // Longest side of the downloaded copy, per use (see EDITING.md, Photos).
   var TARGET = { banner: 2000, news: 1200, headshot: 600 };
   var JPEG_QUALITY = 0.85;
 
@@ -51,7 +33,6 @@
 
   var state = { src: null, local: false, name: "photo", bytes: 0, w: 0, h: 0, fx: 50, fy: 50, zoom: 1, mode: "banner", objectUrl: null };
 
-  // ---------- Loading ----------
   function say(text) { el.msg.textContent = text || ""; }
 
   function loadSrc(src, opts) {
@@ -103,7 +84,6 @@
     r.addEventListener("change", function () { state.mode = r.value; render(); });
   });
 
-  // ---------- Choosing the spot ----------
   function setSpot(fx, fy) {
     state.fx = Math.round(Math.min(100, Math.max(0, fx)));
     state.fy = Math.round(Math.min(100, Math.max(0, fy)));
@@ -122,9 +102,6 @@
   });
   el.zoom.addEventListener("input", function () { state.zoom = parseFloat(el.zoom.value); render(); });
 
-  // ---------- Headshot square crop (photos from this device only) ----------
-  // The square is centred on the chosen spot, sized by the zoom, and kept
-  // inside the photo. Returned in the photo's own pixels.
   function headshotCrop() {
     var side = Math.min(state.w, state.h) / state.zoom;
     var cx = state.fx / 100 * state.w, cy = state.fy / 100 * state.h;
@@ -134,7 +111,6 @@
   }
   var cropMode = function () { return state.mode === "headshot" && state.local; };
 
-  // ---------- Drawing ----------
   function position() { return state.fx + "% " + state.fy + "%"; }
 
   function nearestChoice() {
@@ -154,7 +130,6 @@
     el.marker.style.top = state.fy + "%";
     el.stage.setAttribute("aria-valuetext", "Spot at " + state.fx + "% across, " + state.fy + "% down");
 
-    // Crop box on the photo (headshots from this device)
     el.zoomRow.hidden = !cropMode();
     el.crop.hidden = !cropMode();
     if (cropMode()) {
@@ -165,7 +140,6 @@
       el.crop.style.height = c.side / state.h * 100 + "%";
     }
 
-    // Previews
     el.previews.innerHTML = "";
     SHAPES[state.mode].forEach(function (shape) {
       var fig = document.createElement("figure");
@@ -174,7 +148,6 @@
       frame.className = "framer-frame";
       frame.style.aspectRatio = String(shape.ratio);
       if (shape.circle && cropMode()) {
-        // Show the exact square that will be downloaded
         var cv = document.createElement("canvas"), c2 = headshotCrop();
         cv.width = cv.height = 240;
         cv.getContext("2d").drawImage(el.img, c2.x, c2.y, c2.side, c2.side, 0, 0, 240, 240);
@@ -191,10 +164,9 @@
       el.previews.appendChild(fig);
     });
 
-    // Step 5: what to paste, and the download
     el.value.value = position();
     el.nearest.textContent = nearestChoice();
-    el.outPos.hidden = cropMode();       // a cropped headshot is already framed
+    el.outPos.hidden = cropMode();
 
     var t = TARGET[state.mode], big = Math.max(state.w, state.h);
     if (!state.local) {
@@ -218,16 +190,14 @@
     }
   }
 
-  // ---------- Copy ----------
   el.copy.addEventListener("click", function () {
     var v = el.value.value;
     function done() { el.copy.textContent = "Copied"; setTimeout(function () { el.copy.textContent = "Copy"; }, 1500); }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(v).then(done, function () { el.value.select(); });
-    } else { el.value.select(); try { document.execCommand("copy"); done(); } catch (e) { /* text stays selected */ } }
+    } else { el.value.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
   });
 
-  // ---------- Download ----------
   el.download.addEventListener("click", function () {
     if (!state.local) return;
     var canvas = document.createElement("canvas"), ctx = canvas.getContext("2d"), t = TARGET[state.mode], suffix;
