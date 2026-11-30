@@ -1,31 +1,12 @@
-# ============================================================================
-# OFNHP site — Jekyll settings (read by GitHub Pages on every push)
-#
-# baseurl: where the site lives under its web address.
-#   - Custom domain (itsmyunion.org): the site is at the root, so baseurl is "".
-#   - Without a custom domain, GitHub serves it at
-#     https://<username>.github.io/<repo-name>/, and baseurl must be "/<repo-name>".
-# Wrong value = page loads with no styling and inner pages 404.
-# ============================================================================
-
 title: "OFNHP, AFT Local 5017"
 description: "OFNHP (AFT Local 5017) represents 7,000 nurses and health professionals across Oregon and Southwest Washington. Find your contract, report unsafe staffing, reach your steward, or join."
 baseurl: ""
 lang: en
 
-# Photos and documents stay on the live site; this is where they come from.
 live: "https://ofnhp.aft.org"
-
-# Social-share image (shown when someone posts a link on Facebook, text, etc.)
 share_image: "https://ofnhp.aft.org/sites/default/files/media/images/2024/dsc03223_2.jpg"
-
-# Events Calendar (/events/). The ID of OFNHP's public Google Calendar.
-# tools/build_events.py reads this, downloads the calendar's public feed and
-# writes _data/events.json before each build (see .github/workflows/pages.yml).
-# Find the ID in Google Calendar: the calendar's Settings → "Integrate calendar".
 events_calendar_id: "vljlcvthob1f1fi6bad0aaba3o@group.calendar.google.com"
 
-# Files that are for us, not for the public site.
 exclude:
   - README.md
   - BRIEF.md
