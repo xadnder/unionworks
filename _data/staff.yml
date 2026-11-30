@@ -52,7 +52,6 @@ groups:
         phone: 503-424-7925
         phone_label: Cell
   - title: Communications
-    intro: Press, member communications, elections and community campaigns.
     people:
       - name: Shane Burley
         title: Communications Organizer
