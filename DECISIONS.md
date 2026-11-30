@@ -168,3 +168,17 @@
 
 **Open question for OFNHP:** several descriptions publish Zoom links that include the passcode, and the old Google embed already showed them. The new page shows the same links as a "Join on Zoom" button, so exposure is unchanged. The Executive Board's "email us for the link" approach is safer if zoombombing becomes a concern.
 
+## D-19: Union Staff page, grouped by what members need (2026-11-29)
+
+**Decision:** `/union-staff/` opens with two "who to ask" boxes (a problem at work → steward, then contract specialist; not sure → the office), then jump links and one card grid per group: Internal Organizers, Communications and Politics, Operations. Each card shows name, job title, and the phone and email as tappable links (a "Cell"/"Office" label, extensions dial correctly). Contract specialists are linked, not repeated.
+
+**Why:** the live page is a flat list with no titles for organizers and four email links that open the wrong person's inbox. Members mostly need to know who to call first, so that comes first. Showing the actual number and address (not just "Call"/"Email" buttons, as on the Contract Specialists page) suits a 20-person directory: easy to scan, copy and save.
+
+**Groups merged:** the live page's separate Communications and Political sections (one person each) became one group, and Leadership/Administrative plus Finance became Operations, so no section holds a single card.
+
+**Group job title:** a group can set one job title ("Internal Organizer") used for anyone without their own, so it isn't typed twelve times.
+
+**Worth adding:** a "Worksites or units covered" field exists for every person but is empty, because the live site doesn't say who organizes where. Filling it in would turn this page from a directory into "find your organizer."
+
+**Photos:** optional, using the same photo fields as Leadership. No initials or placeholder circles (per Joshua, 2026-11-26).
+

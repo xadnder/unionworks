@@ -602,3 +602,26 @@ section.block.news { background: var(--mist); }
   .ev-month__title { top: 70px; }
   .ev-subscribe .ev-subscribe__btns { width: 100%; }
 }
+
+/* ===== Union Staff (/union-staff/) ========================================
+   Two "who to ask" boxes, jump links, then a card grid per group.
+   Built from _data/staff.yml. Photos are optional (no placeholders, by request). */
+.staff-route { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-bottom: 30px; }
+.staff-route__item { background: var(--mist); border-radius: var(--radius); padding: 20px 22px; border-top: 4px solid var(--red); }
+.staff-route__item h2 { font-size: 24px; color: var(--ink); margin: 0 0 6px; }
+.staff-route__item p { margin: 0; }
+.staff-group { margin: 0 0 44px; scroll-margin-top: 100px; }
+.staff-group > h2 { font-size: clamp(30px, 3.4vw, 40px); color: var(--ink); margin-bottom: 6px; }
+.staff-group__intro { max-width: 46em; margin: 0 0 18px; color: var(--charcoal); }
+.staff-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.staff-card { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; scroll-margin-top: 100px; }
+.staff-card:target { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-tint); }
+.staff-card__photo { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--mist); }
+.staff-card__body { min-width: 0; }
+.staff-card h3 { font-size: 22px; margin: 0 0 2px; }
+.staff-card__role { margin: 0 0 2px; color: var(--charcoal); font-size: 15px; }
+.staff-card__covers { margin: 0; font-size: 15px; font-weight: 600; color: var(--red-dark); }
+.staff-card__contact { list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; display: grid; gap: 4px; }
+.staff-card__contact a { font-weight: 600; overflow-wrap: anywhere; }
+.staff-card__label { display: inline-block; min-width: 3.6em; color: var(--charcoal); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }

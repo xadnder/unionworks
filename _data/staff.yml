@@ -1,0 +1,59 @@
+# ============================================================================
+# Union staff. Drives /union-staff/.
+# Source: https://ofnhp.aft.org/union-staff/meet-our-union-staff (checked 2026-11-29)
+#
+# HOW IT'S ORGANIZED
+#   groups → people. Groups show in this order, people in the order written.
+#   A person's "title" is optional: if blank, the group's "role" is shown
+#   (so twelve organizers don't each need "Internal Organizer" typed in).
+#   "covers" (optional) says which worksites or units someone is assigned to.
+#   It's empty for everyone now because the live site doesn't say. Filling it
+#   in for organizers would be the single most useful improvement to this page.
+#
+# ⚠ Fixed or flagged while copying from the live page (tell the office):
+#   - Live email LINKS were wrong for Randy Montgomery, David Oppenheimer,
+#     Hannah Winchester and Athena Rae (they opened other people's addresses),
+#     and Lauren Nelson's link was broken. Here the address SHOWN on the live
+#     page is used for both the text and the link.
+#   - Randy's shown address is "rmontgomeryt@": the trailing "t" looks like a
+#     typo. Kept as shown until confirmed.
+#   - Athena Rae's address is shown as "jrae@". Kept as shown until confirmed.
+#   - Alli Schisler Blizzard had no email of her own on the live page; the
+#     cell number 503-424-7925 sat under her name. Email left blank until confirmed.
+# ============================================================================
+
+groups:
+  - title: "Internal Organizers"
+    role: "Internal Organizer"
+    intro: "Organizers work with members and stewards at each worksite: building the union, running campaigns, and helping you take action together."
+    people:
+      - { name: "April Barnes", phone: "503-791-9426", email: "abarnes@ofnhp.org" }
+      - { name: "Randy Montgomery", phone: "503-847-7148", email: "rmontgomeryt@ofnhp.org" }
+      - { name: "Ian Jackson", phone: "503-953-2033", email: "ijackson@ofnhp.org" }
+      - { name: "Alli Sayre", phone: "503-781-7569", email: "asayre@ofnhp.org" }
+      - { name: "Niky Jones", phone: "503-816-5020", email: "njones@ofnhp.org" }
+      - { name: "Keri Ferraro", phone: "503-724-8716", email: "kferraro@ofnhp.org" }
+      - { name: "Leslie McKenna", phone: "503-741-7950", email: "lmckenna@ofnhp.org" }
+      - { name: "Seth Mooney", phone: "503-780-0168", email: "smooney@ofnhp.org" }
+      - { name: "Ryan Olds", phone: "971-440-5010", email: "rolds@ofnhp.org" }
+      - { name: "David Oppenheimer", phone: "971-496-9130", email: "doppenheimer@ofnhp.org" }
+      - { name: "Lauren Nelson", phone: "971-440-7187", email: "lnelson@ofnhp.org" }
+      - { name: "Alli Schisler Blizzard", phone: "503-424-7925", email: "" }
+
+  - title: "Communications and Politics"
+    role: ""
+    intro: "Press, member communications, elections and community campaigns."
+    people:
+      - { name: "Shane Burley", title: "Communications Organizer", phone: "503-875-4228", email: "sburley@ofnhp.org" }
+      - { name: "Hannah Winchester", title: "Political and Community Organizer", phone: "503-791-9422", email: "hwinchester@ofnhp.org" }
+
+  - title: "Operations"
+    role: ""
+    intro: "Keeping the union running: administration, finances, data and the office."
+    people:
+      - { name: "Kellen Wilson", title: "Chief of Staff", phone: "503-724-4444", email: "kwilson@ofnhp.org" }
+      - { name: "Zenaido Gonzalez Reyna", title: "Finance Director", phone: "(503) 657-9974 ext. 8621", phone_label: "Office", email: "" }
+      - { name: "Marika Zimmerly-Beck", title: "Operations Manager", phone: "503-791-5423", email: "mzimmerly-beck@ofnhp.org" }
+      - { name: "Susan Dyson", title: "Executive Assistant", phone: "503-875-6244", email: "execassistant@ofnhp.org" }
+      - { name: "Athena Rae", title: "Admin Assistant", phone: "971-496-9131", email: "jrae@ofnhp.org" }
+      - { name: "Joe Karpan", title: "Data Analyst", phone: "503-577-1650", email: "jkarpan@ofnhp.org" }
