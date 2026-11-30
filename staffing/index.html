@@ -5,9 +5,6 @@ eyebrow: "Get help"
 lede: "Short-staffed, missed a break, or mandated to stay? Pick where you work. Every report builds the record the union uses to enforce staffing standards, and it documents that you objected to the assignment."
 description: "Report unsafe staffing, missed breaks or mandatory overtime: the right OHA, ADO or ONA form for every OFNHP workplace."
 ---
-{%- comment -%}
-  The routes come from _data/staffing.yml. Edit them there, not here.
-{%- endcomment -%}
 <div class="route-grid">
   {%- for group in site.data.staffing.groups %}
   <section class="route-group" aria-labelledby="g{{ forloop.index }}">
