@@ -1,12 +1,3 @@
-# ============================================================================
-# Employers for /contracts/. Each links to that employer's page on the live
-# site, where the contract PDFs, wage scales and side letters live.
-# Source: https://ofnhp.aft.org/contracts/find-your-contract-below (checked 2026-11-22)
-#
-# units: the bargaining units at that employer, as short labels.
-# ============================================================================
-# (Wrapped under "employers:" so the Pages CMS editor can open it.)
-
 employers:
   - name: "Kaiser Permanente"
     units: "RN · ONA RN · PRO · TECH · LABPRO · RDH"
