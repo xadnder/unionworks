@@ -1,10 +1,3 @@
-{%- comment -%}
-  Turns a url from _data into a working link.
-  WHY: our own pages ("/staffing/") need the site's baseurl in front on
-  GitHub Pages; outside links (https://…), email/phone links and in-page
-  links ("#video") must be left exactly as they are.
-  Usage: {% include href.html url=item.url %}
-{%- endcomment -%}
 {%- assign first_char = include.url | slice: 0 -%}
 {%- if include.url contains "://" or include.url contains "mailto:" or include.url contains "tel:" or first_char == "#" -%}
 {{ include.url }}
