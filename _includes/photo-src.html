@@ -1,10 +1,3 @@
-{%- comment -%}
-  Prints the address of a photo. Usage: {% include photo-src.html item=n %}
-  WHY two sources: editors can upload a photo (Pages CMS saves it into
-  /photos/ and writes its path into photo_upload) OR paste the address of a
-  photo hosted anywhere (photo). An upload wins if both are filled.
-  Prints nothing if neither is set.
-{%- endcomment -%}
 {%- assign i = include.item -%}
 {%- if i.photo_upload and i.photo_upload != "" -%}
 {{ i.photo_upload | relative_url }}
