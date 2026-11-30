@@ -1,17 +1,11 @@
 ---
 layout: default
 ---
-{%- comment -%}
-  Homepage. The words live in _data/site.yml (banner) and _data/home.yml
-  (tasks, campaigns, news, get involved, resources). This file is layout only.
-{%- endcomment -%}
 {%- assign hero = site.data.site.hero -%}
 {%- assign home = site.data.home -%}
 
-<!-- Banner -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-photo">
-    {%- comment -%} Photo source and framing rules: _includes/photo-src.html, photo-pos.html {%- endcomment %}
     <img src="{% include photo-src.html item=hero %}" alt="" fetchpriority="high" style="object-position: {% include photo-pos.html item=hero %}">
   </div>
   <div class="wrap">
@@ -27,7 +21,6 @@ layout: default
   </div>
 </section>
 
-<!-- The four reasons members visit: right under the headline, on every screen size -->
 <section class="tasks" aria-label="Member quick links">
   <div class="wrap task-grid">
     {%- for task in home.tasks %}
@@ -41,7 +34,6 @@ layout: default
   </div>
 </section>
 
-<!-- Active campaigns -->
 {%- if home.campaigns.size > 0 %}
 <section class="campaigns" aria-labelledby="camp-title">
   <div class="wrap">
@@ -63,7 +55,6 @@ layout: default
 </section>
 {%- endif %}
 
-<!-- News -->
 <section class="block news" aria-labelledby="news-title">
   <div class="wrap">
     <div class="section-head">
@@ -86,7 +77,6 @@ layout: default
   </div>
 </section>
 
-<!-- Staffing callout: the full router lives on /staffing/ -->
 <section class="block staffing-band" aria-labelledby="staff-title">
   <div class="wrap staffing-band__inner">
     <div>
@@ -98,7 +88,6 @@ layout: default
   </div>
 </section>
 
-<!-- Get involved -->
 <section class="block involved" aria-labelledby="inv-title">
   <div class="wrap">
     <div class="section-head">
@@ -113,7 +102,6 @@ layout: default
   </div>
 </section>
 
-<!-- Member resources -->
 <section class="block resources" aria-labelledby="res-title">
   <div class="wrap">
     <div class="section-head">
@@ -128,7 +116,6 @@ layout: default
   </div>
 </section>
 
-<!-- Join -->
 <section class="block join" aria-labelledby="join-title">
   <div class="wrap">
     <h2 id="join-title">Stronger Together, Safer for Patients</h2>
