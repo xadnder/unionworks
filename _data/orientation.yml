@@ -1,17 +1,6 @@
-# ============================================================================
-# New Employee Orientation page (/orientation/).
-# Source: https://ofnhp.aft.org/new-employee-orientation-0 (checked 2026-11-28)
-# Edit through Pages CMS → "New employee orientation".
-# ============================================================================
-
-# The orientation video. Only the YouTube video ID: the part after "v=" in
-# https://www.youtube.com/watch?v=bIFZa2TKC-8
 video_id: "bIFZa2TKC-8"
 video_title: "OFNHP New Employee Orientation"
 
-# Numbered steps, shown in this order. "url" can be a page on this site
-# ("/contracts/"), a full address, a PDF, "#video" (the video on this page),
-# or "tel:+1…" for a phone number.
 steps:
   - title: "Watch the Orientation Video"
     text: "A short introduction to OFNHP, your contract and how your union works."
@@ -38,7 +27,6 @@ steps:
     url: "tel:+15036579974"
     go: "Call (503) 657-9974"
 
-# Documents from orientation. "audience" is optional, e.g. "Kaiser employees".
 documents:
   - title: "Welcome Packet"
     text: "Everything from orientation in one place."
