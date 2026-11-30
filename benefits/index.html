@@ -5,11 +5,6 @@ eyebrow: "Membership"
 lede: "What your membership gets you, beyond a strong contract. Look for the label on each card to see who it's for."
 description: "OFNHP member benefits: liability insurance, AFT+ discounts, the Pro Ed Fund and more, with direct links to forms and guides."
 ---
-{%- comment -%}
-  Content comes from _data/benefits.yml. Edit it there or in Pages CMS.
-  Layout: one section per audience group → benefit cards (label, summary,
-  key fact, buttons) → "not a member yet?" panel.
-{%- endcomment -%}
 {%- assign B = site.data.benefits -%}
 
 {%- for g in B.groups %}
