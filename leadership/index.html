@@ -5,12 +5,6 @@ eyebrow: "About OFNHP"
 lede: "OFNHP is run by its members. Every officer on this page is a working nurse or health professional elected by their coworkers."
 description: "OFNHP's elected officers and bargaining unit leaders, by employer, with how to reach them."
 ---
-{%- comment -%}
-  Names, seats and emails come from _data/leadership.yml. Edit them there.
-  Order on the page = order in the data: units as listed, and within each unit
-  the chair first, then vice chairs. Open seats are gathered into one panel
-  per employer as an invitation to run.
-{%- endcomment -%}
 {%- assign L = site.data.leadership -%}
 
 <section class="lead-section" aria-labelledby="exec">
@@ -33,12 +27,10 @@ description: "OFNHP's elected officers and bargaining unit leaders, by employer,
   </nav>
 
   {%- for e in L.employers %}
-  {%- comment -%} Jump-link anchor made from the name, so adding an employer needs no extra field {%- endcomment -%}
   {%- assign eid = e.name | slugify %}
   <section class="employer-block" id="{{ eid }}" aria-labelledby="{{ eid }}-h">
     <h3 class="employer-name" id="{{ eid }}-h">{{ e.name }}</h3>
 
-    {%- comment -%} Filled seats, by worksite. A site with only open seats prints nothing here. {%- endcomment -%}
     {%- for s in e.sites %}
     {%- assign filled = false -%}
     {%- for u in s.units %}
@@ -62,7 +54,6 @@ description: "OFNHP's elected officers and bargaining unit leaders, by employer,
     {%- endif %}
     {%- endfor %}
 
-    {%- comment -%} Every open seat at this employer, gathered into one invitation {%- endcomment -%}
     {%- assign has_open = false -%}
     {%- for s in e.sites %}{% for u in s.units %}
       {%- if u.chair.open %}{% assign has_open = true %}{% endif -%}
