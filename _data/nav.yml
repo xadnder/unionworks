@@ -155,7 +155,7 @@ menus:
         lead: false
         divider: false
       - title: Union Staff
-        url: https://ofnhp.aft.org/union-staff
+        url: /union-staff/
         lead: false
         divider: false
       - title: Contact Us
