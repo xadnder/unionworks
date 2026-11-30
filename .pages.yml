@@ -52,7 +52,7 @@ components:
         label: Email
         type: string
         description: "e.g., jdoe@ofnhp.org"
-      - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best. Overrides Image URL if set." }
+      - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
       - { name: photo, component: photo_address, label: Headshot URL (optional) }
       - { name: photo_position, component: photo_position }
 
@@ -218,7 +218,7 @@ content:
             options: { values: [President, Vice President, Treasurer, Secretary] }
           - { name: name, label: Name, type: string, required: true }
           - { name: email, label: Email, type: string }
-          - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best. Overrides Image URL if set." }
+          - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
           - { name: photo, component: photo_address, label: Headshot URL (optional) }
           - { name: photo_position, component: photo_position }
 
@@ -259,7 +259,7 @@ content:
                         description: "Check if vacant (leave Name blank). Displays in the Open Seats section."
                       - { name: name, label: Name, type: string }
                       - { name: email, label: Email, type: string, description: "e.g., jdoe@ofnhp.org" }
-                      - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best. Overrides Image URL if set." }
+                      - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
                       - { name: photo, component: photo_address, label: Headshot URL (optional) }
                       - { name: photo_position, component: photo_position }
 
@@ -290,7 +290,7 @@ content:
               - { name: email, label: Unit email, type: string, description: "e.g., cstech@ofnhp.org" }
           - { name: bio, label: Short bio, type: text, description: "2–3 concise sentences." }
           - { name: bio_url, label: Full bio URL (optional), type: string }
-          - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best. Overrides Image URL if set." }
+          - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
           - { name: photo, component: photo_address, label: Headshot URL (optional) }
           - { name: photo_position, component: photo_position }
           - { name: photo_focus, component: photo_focus }
@@ -327,7 +327,7 @@ content:
                 default: Cell
                 options: { values: [Cell, Office, Phone] }
               - { name: email, label: Email, type: string, description: "e.g., name@ofnhp.org" }
-              - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best. Overrides Image URL if set." }
+              - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
               - { name: photo, component: photo_address, label: Headshot URL (optional) }
               - { name: photo_position, component: photo_position }
               - { name: photo_focus, component: photo_focus }
@@ -436,7 +436,7 @@ content:
           - { name: eyebrow, label: Eyebrow text, type: string }
           - { name: headline, label: Headline, type: string, required: true }
           - { name: text, label: Subheadline, type: text }
-          - { name: photo_upload, component: photo_upload, description: "Landscape photos (1600–2000px wide) work best. Overrides Image URL if set." }
+          - { name: photo_upload, component: photo_upload, description: "Landscape photos (1600–2000px wide) work best; resize at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
           - { name: photo, component: photo_address }
           - { name: photo_position, component: photo_position }
           - { name: photo_focus, component: photo_focus }
