@@ -51,7 +51,7 @@ menus:
     items:
       - title: Report Unsafe Staffing
         url: /staffing/
-        note: Missed breaks, mandatory overtime, ADO
+        note: Missed breaks, mandatory overtime, Assignment Despite Objection (ADO)
         lead: true
         divider: false
       - title: File a Grievance
@@ -62,7 +62,7 @@ menus:
         url: https://ofnhp.aft.org/steward-roster
         lead: true
         divider: false
-      - title: Contract Specialists
+      - title: Kaiser Contract Specialists
         url: /contract-specialists/
         lead: false
         divider: true
@@ -156,6 +156,10 @@ menus:
         divider: false
       - title: Union Staff
         url: /union-staff/
+        lead: false
+        divider: false
+      - title: Constitution & Bylaws
+        url: https://ofnhp.aft.org/key-documents
         lead: false
         divider: false
       - title: Contact Us
