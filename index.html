@@ -64,7 +64,13 @@ layout: default
     <div class="news-grid">
       {%- for n in home.news limit:3 %}
       <a class="card{% if forloop.first %} lead{% endif %}" href="{% include href.html url=n.url %}">
-        <div class="ph"><img src="{% include photo-src.html item=n %}" alt="{{ n.alt }}" loading="lazy" style="object-position: {% include photo-pos.html item=n %}"></div>
+        {%- capture src %}{% include photo-src.html item=n %}{% endcapture %}{% assign src = src | strip %}
+        {%- if src != "" %}
+        <div class="ph"><img src="{{ src }}" alt="{{ n.alt }}" loading="lazy" style="object-position: {% include photo-pos.html item=n %}"></div>
+        {%- else %}
+        {%- comment %} No photo: a brand panel instead of a broken image {% endcomment %}
+        <div class="ph ph--none" aria-hidden="true"><span>{{ site.data.site.name | default: "OFNHP" }}<small>{{ site.data.site.local }}</small></span></div>
+        {%- endif %}
         <div class="body">
           <span class="eyebrow">{{ n.tag }}</span>
           <h3>{{ n.title }}</h3>

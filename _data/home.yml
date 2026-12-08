@@ -20,16 +20,24 @@ campaigns:
     action: See What's in the TA
     url: https://ofnhp.aft.org/news/whats-legacy-meridian-park-2026-tentative-agreement
 news:
-  - title: OFNHP Files for a Federal Injunction to Stop Kaiser's Layoffs
+  - title: PeaceHealth Community Forum, December 15
+    tag: PeaceHealth Southwest
+    summary: Patients, caregivers and local leaders talk about staffing and care
+      at PeaceHealth Southwest, and we share the results of our patient survey.
+      Tuesday, December 15, 5:30–7 p.m., Vancouver Firefighters Hall. RSVP to
+      save your seat.
+    url: https://ofnhp.aft.org/news/peacehealth-community-forum-patients-and-caregivers-speak-out
+    photo: https://ofnhp.aft.org/sites/default/files/media/images/2026/675119475_1378656964285270_5322376573180650404_n.jpg
+    photo_focus: 54% 34%
+    alt: PeaceHealth Southwest caregivers holding a Compassion Includes Caregivers
+      sign
+  - title: Kaiser Nurses Step Back From Magnet Until the Contract Is Honored
     tag: Kaiser Permanente
-    summary: Kaiser plans to eliminate about 50 local patient-care jobs, including
-      RTMC support agents and care coordinators, by January 12 and move the work
-      to Georgia. We've asked a federal court to block it because it violates
-      our ratified contract.
-    url: https://ofnhp.aft.org/news/ofnhp-files-federal-injunction-against-kaisers-layoffs
-    photo: https://upload.wikimedia.org/wikipedia/commons/6/69/Hatfieldcourthouse.jpg
-    photo_focus: 54% 54%
-    alt: The Mark O. Hatfield U.S. Courthouse in downtown Portland
+    summary: RN, Pro and ONA members are pausing voluntary Magnet activities until
+      Kaiser fully implements the contract we won. It isn't a work stoppage, and
+      patient care continues.
+    url: https://ofnhp.aft.org/news/kaiser-nurses-refuse-magnet-until-contract-implemented
+    alt: ""
   - title: Sacred Heart Techs Ratify Their New Contract
     tag: PeaceHealth Sacred Heart
     summary: Nearly 85% voted yes. The three-year deal brings raises of 4%, 4% and
@@ -40,14 +48,6 @@ news:
     photo_position: Bottom
     photo_focus: 47% 23%
     alt: PHSH Techs holding a Union Strong sign signed by their coworkers
-  - title: PeaceHealth Must Invest in Caregivers, Not Corporate Profits
-    tag: PeaceHealth Southwest
-    summary: Nearly 250 professionals, joined by community supporters and labor
-      leaders, walked the picket line on November 10 for a fair first contract.
-    url: https://ofnhp.aft.org/news/peacehealth-must-invest-caregivers-not-corporate-profits
-    photo: https://ofnhp.aft.org/sites/default/files/media/images/2026/675119475_1378656964285270_5322376573180650404_n.jpg
-    photo_focus: 54% 34%
-    alt: PeaceHealth Professionals holding a Compassion Includes Caregivers sign
 tasks:
   - icon: contract
     title: Find My Contract

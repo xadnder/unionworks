@@ -187,3 +187,11 @@
 **Decision:** Move `offices` from `_data/site.yml` to `_data/contact.yml` (**Contact Us page** in Pages CMS). Each office has `hours` (short; shown on the contact page and in the footer) and an optional `note` (longer scheduling instructions; contact page only). The footer now reads `site.data.contact.offices`.
 
 **Why:** Editors look for office details on the Contact Us page, not in site settings. Splitting hours from the scheduling note keeps the footer short while allowing full instructions on the contact page. Offices still live in one file, so the footer and contact page cannot drift apart.
+
+---
+
+### D-23 · 2026-12-07 · News cards without a photo
+
+**Decision:** A news card with no photo (no upload and no Image URL) shows a red OFNHP panel instead of an empty image box.
+
+**Why:** Many ofnhp.aft.org stories have no image (e.g., the December 2026 Magnet story). A brand panel looks intentional; a broken image does not. Leave Alt text empty for these cards.
