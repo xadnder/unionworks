@@ -5,7 +5,14 @@ on:
     branches: [main]
   schedule:
     - cron: "17 * * * *"
+  # Also run by the "Update Site Now" button in Pages CMS, which sends a
+  # "payload" input. Optional, so "Run workflow" on GitHub still works too.
   workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context (JSON). Leave empty when running by hand.
+        required: false
+        type: string
 
 permissions:
   contents: read
