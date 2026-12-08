@@ -72,7 +72,7 @@ description: "New to OFNHP? Your first steps: watch the orientation video, read 
   </div>
   <div class="neo-help__actions">
     <a class="btn btn-red" href="https://ofnhp.aft.org/steward-roster">Find My Steward</a>
-    <a class="btn btn-outline" href="tel:{{ S.phone_link }}">{{ S.phone }}</a>
+    <a class="btn btn-outline" href="tel:{% include tel.html number=S.phone %}">{{ S.phone }}</a>
     <a class="neo-help__email" href="mailto:{{ S.email }}">{{ S.email }}</a>
   </div>
 </aside>

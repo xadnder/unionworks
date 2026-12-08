@@ -22,7 +22,7 @@ description: "OFNHP's contract specialists for Kaiser Permanente bargaining unit
     {%- endfor %}
     {%- endfor %}
   </ul>
-  <p class="cs-finder__note"><strong>Not at Kaiser Permanente?</strong> Call the office at <a href="tel:{{ site.data.site.phone_link }}">{{ site.data.site.phone }}</a> and we'll connect you with the right person.</p>
+  <p class="cs-finder__note"><strong>Not at Kaiser Permanente?</strong> Call the office at <a href="tel:{% include tel.html number=site.data.site.phone %}">{{ site.data.site.phone }}</a> and we'll connect you with the right person.</p>
 </section>
 
 <aside class="callout">
@@ -35,7 +35,6 @@ description: "OFNHP's contract specialists for Kaiser Permanente bargaining unit
     {%- for s in CS %}
     {%- assign sid = s.name | slugify %}
     {%- assign first = s.name | split: " " | first %}
-    {%- assign tel = s.phone | remove: "(" | remove: ")" | remove: "-" | remove: " " | remove: "." %}
     <article class="cs-card" id="{{ sid }}">
       {%- capture photo_src %}{% include photo-src.html item=s %}{% endcapture %}
       {%- assign photo_src = photo_src | strip %}
@@ -54,7 +53,7 @@ description: "OFNHP's contract specialists for Kaiser Permanente bargaining unit
         {%- endif %}
         <ul class="cs-card__contact">
           {%- if s.phone and s.phone != "" %}
-          <li><a class="btn btn-red" href="tel:+1{{ tel }}">Call {{ first }}</a><span class="cs-card__detail">{{ s.phone }} (cell)</span></li>
+          <li><a class="btn btn-red" href="tel:{% include tel.html number=s.phone %}">Call {{ first }}</a><span class="cs-card__detail">{{ s.phone }} (cell)</span></li>
           {%- endif %}
           {%- for c in s.covers %}{% if c.email and c.email != "" %}
           <li><a class="btn btn-outline" href="mailto:{{ c.email }}">Email {{ first }}{% if s.covers.size > 1 %}: {{ c.unit }}{% endif %}</a><span class="cs-card__detail">{{ c.email }}</span></li>

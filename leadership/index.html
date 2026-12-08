@@ -63,7 +63,7 @@ description: "OFNHP's elected officers and bargaining unit leaders, by employer,
     <div class="open-seats">
       <div class="open-seats__text">
         <span class="eyebrow">Open seats</span>
-        <p><strong>These seats need a leader. It could be you.</strong> Chairs speak for their coworkers on the Executive Board. Talk to a steward or call the office at <a href="tel:{{ site.data.site.phone_link }}">{{ site.data.site.phone }}</a> to learn what's involved.</p>
+        <p><strong>These seats need a leader. It could be you.</strong> Chairs speak for their coworkers on the Executive Board. Talk to a steward or call the office at <a href="tel:{% include tel.html number=site.data.site.phone %}">{{ site.data.site.phone }}</a> to learn what's involved.</p>
       </div>
       <ul>
         {%- for s in e.sites %}{% for u in s.units %}

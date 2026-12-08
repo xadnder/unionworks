@@ -11,7 +11,7 @@ description: "How to reach OFNHP: phone, email, fax, and our Tigard, Vancouver a
 
 <section class="contact-main" aria-labelledby="reach">
   <h2 id="reach" class="visually-hidden">Reach the Union Office</h2>
-  <a class="contact-big" href="tel:{{ S.phone_link }}">
+  <a class="contact-big" href="tel:{% include tel.html number=S.phone %}">
     <span class="contact-big__label">Call</span>
     <span class="contact-big__value">{{ S.phone }}</span>
   </a>

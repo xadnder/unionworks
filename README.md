@@ -23,7 +23,8 @@ All site copy and structured lists live in `_data/` rather than HTML templates:
 
 | Content Area | Data File |
 |---|---|
-| Homepage banner, phone, email, social links | `_data/site.yml` |
+| Homepage banner | `_data/home.yml` (`hero`) |
+| Phone, email, fax, social links | `_data/site.yml` |
 | Homepage task buttons, campaigns, news, resources | `_data/home.yml` |
 | Unsafe staffing form routing by workplace | `_data/staffing.yml` |
 | Employer contract links | `_data/contracts.yml` |

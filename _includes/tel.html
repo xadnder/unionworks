@@ -1,0 +1,12 @@
+{%- comment -%}
+  Turns a phone number as people write it into a tel: link value.
+  Usage: href="tel:{% include tel.html number=site.data.site.phone %}"
+  "(503) 657-9974"           -> +15036579974
+  "503-657-9974 ext. 8621"   -> +15036579974,8621  (dials, waits, dials the extension)
+  WHY: editors type the number once; nobody has to keep a second "link" copy in step.
+{%- endcomment -%}
+{%- assign parts = include.number | downcase | split: "ext" -%}
+{%- assign digits = parts[0] | remove: "(" | remove: ")" | remove: "-" | remove: " " | remove: "." | remove: "+" -%}
+{%- if digits.size == 11 and digits.first == "1" %}{% assign digits = digits | slice: 1, 10 %}{% endif -%}
++1{{ digits }}
+{%- if parts.size > 1 %},{{ parts[1] | remove: "." | remove: " " | remove: ":" }}{% endif -%}

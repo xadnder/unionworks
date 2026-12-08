@@ -21,36 +21,42 @@ Saving a form commits the change to GitHub and triggers a site rebuild. Updates 
 
 ### Content Locations
 
+The sidebar is grouped: **Homepage** on its own, then **Pages**, **People** and **Whole Site**.
+
 | To Update | Section in Pages CMS |
 |---|---|
-| Active campaign cards | **Homepage → Active campaigns** |
+| Banner headline, sentence and photo | **Homepage → Banner (top of the homepage)** |
+| Campaign cards | **Homepage → Campaign cards** |
 | Homepage news cards | **Homepage → News cards** |
-| Primary homepage task buttons | **Homepage → Primary task buttons** |
-| Banner headline and hero photo | **Site settings & contact info → Homepage banner** |
-| Main phone, email, fax, social links | **Site settings & contact info** |
-| Unsafe staffing form routing | **Staffing forms** |
-| Employer contract links | **Contracts** |
-| Executive officers, unit chairs, vice chairs, open seats | **Leadership** |
-| Contract specialists, covered units, unit emails, bios | **Contract specialists** |
-| Union staff directory | **Union staff** |
-| Contact Us intro, routing cards, offices (addresses, hours, scheduling notes) | **Contact Us page** |
-| New employee orientation steps, video, and documents | **New employee orientation** |
-| Member benefits cards | **Member benefits** |
-| Top navigation bar and footer About links | **Navigation** |
+| The four big buttons under the banner | **Homepage → Four main buttons** |
+| Contact Us intro, Who to Contact boxes, offices (addresses, hours, scheduling notes) | **Pages → Contact Us** |
+| Member benefits cards | **Pages → Member Benefits** |
+| New employee orientation steps, video, and documents | **Pages → New Employee Orientation** |
+| Unsafe staffing form routing | **Pages → Staffing Forms** |
+| Employer contract links | **Pages → Contracts** |
+| Executive officers, unit chairs, vice chairs, open seats | **People → Leadership** |
+| Contract specialists, covered units, unit emails, bios | **People → Contract Specialists** |
+| Union staff directory | **People → Union Staff** |
+| Top menus and footer About links | **Whole Site → Menus** |
+| Main phone, email, fax, social links | **Whole Site → Site Settings & Contact Info** |
+
+**Update Site Now** (sidebar button) rebuilds the site immediately, which also pulls in Google Calendar changes. Saving already rebuilds, so it's only needed for calendar edits.
+
+**Phone numbers:** type them as people should see them. Every Call link is worked out from that, extensions included; there is no separate "link" copy to keep in step.
 
 ### Editorial Guidelines
 
 - **Title Case:** Use Title Case for headings, card titles, news headlines, menu items, and standalone buttons/links (e.g., *"Choose Your Employer →"*). Capitalize all words except *a, an, the, and, or, for, to, of, in, on, at, by* unless first, last, or after a colon. Keep acronyms (`OFNHP`, `KSMC`) as written. Keep full sentences and descriptions in sentence case.
 - **News cards:** Maintain 3 cards ordered newest first. Write concise 2–3 sentence summaries ending on a complete sentence.
 - **Urgent campaigns:** Reserve the **Urgent** toggle for time-sensitive member actions such as contract votes or filing deadlines.
-- **Leadership seats:** Each unit lists one **Chair** followed by **Vice chairs**. To list a vacancy, check **Open seat** and leave **Name** blank; the seat automatically moves to the Open Seats section.
+- **Leadership seats:** Each unit lists one **Chair** followed by **Vice chairs**. To list a vacancy, tick **This seat is open** and leave **Name** blank; the seat automatically moves to the Open Seats section.
 - **Links:** Internal links must start with `/` (e.g., `/staffing/`). External links must start with `https://`.
 
 ## Photos & Framing
 
 Photos can be added in two ways (if both are filled, the uploaded file takes precedence):
-1. **Upload photo:** Upload an image file directly into the repository's `photos/` folder.
-2. **Image URL:** Paste a direct image address (e.g., right-click an image on `ofnhp.aft.org` → *Copy image address*).
+1. **Upload a photo:** Upload an image file directly into the repository's `photos/` folder.
+2. **…or paste a photo's web address:** Paste a direct image address (e.g., right-click an image on `ofnhp.aft.org` → *Copy image address*).
 
 ### Recommended Dimensions
 
@@ -62,9 +68,9 @@ Resize large smartphone photos before uploading to keep mobile page loads fast:
 ### Focal Point Framing
 
 Because images adapt across desktop banners, mobile screens, cards, and circular avatars, the site uses CSS focal points rather than fixed crops:
-- Use the **Focal point** dropdown (*Center*, *Top*, *Right*, etc.) to keep faces or key subjects visible.
-- Use **Custom focal point** (`X% Y%`, e.g., `62% 30%`) when finer adjustment is needed.
-- Always fill in **Alt text** with a clear description of what is in the photo.
+- Use the **Keep in view** dropdown (*Center*, *Top*, *Right*, etc.) to keep faces or key subjects visible.
+- Use **Exact position (optional)** (`X% Y%`, e.g., `62% 30%`) when finer adjustment is needed.
+- Always fill in **Photo description** with a clear description of what is in the photo.
 
 ### Using the Photo Framer (`/photo-framer/`)
 
@@ -72,7 +78,7 @@ Bookmark `itsmyunion.org/photo-framer/` (hidden from public navigation) to previ
 1. Load an image from your device or paste an image URL.
 2. Select the target slot (*Homepage Banner*, *News Card*, or *Headshot*).
 3. Click the subject that must remain in frame to preview desktop and mobile crops simultaneously.
-4. Copy the generated coordinates into **Custom focal point** (or select the suggested **Focal point** preset).
+4. Copy the generated coordinates into **Exact position (optional)** (or pick the suggested **Keep in view** choice).
 5. For local files, click **Download** to save an optimized copy, then upload that file in Pages CMS. *(Headshots are cropped to a square automatically and need no focal-point coordinates.)*
 
 Remove unused images periodically from the **Media** section in Pages CMS.

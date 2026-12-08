@@ -5,7 +5,7 @@
       <a class="foot-logo" href="{{ '/' | relative_url }}"><span class="logo-crop"><img src="{{ s.logo }}" alt="{{ s.name }}, {{ s.local }}"></span></a>
       <p>{{ s.full_name }}, {{ s.local }}.</p>
       <ul>
-        <li>Phone: <a href="tel:{{ s.phone_link }}">{{ s.phone }}</a></li>
+        <li>Phone: <a href="tel:{% include tel.html number=s.phone %}">{{ s.phone }}</a></li>
         <li>Email: <a href="mailto:{{ s.email }}">{{ s.email }}</a></li>
         <li>Fax: {{ s.fax }}</li>
       </ul>

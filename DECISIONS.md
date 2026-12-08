@@ -195,3 +195,21 @@
 **Decision:** A news card with no photo (no upload and no Image URL) shows a red OFNHP panel instead of an empty image box.
 
 **Why:** Many ofnhp.aft.org stories have no image (e.g., the December 2026 Magnet story). A brand panel looks intentional; a broken image does not. Leave Alt text empty for these cards.
+
+---
+
+### D-24 · 2026-12-07 · Editor polish: grouped sidebar, plain labels, one phone field
+
+**Decision:**
+- Sidebar grouped: **Homepage**, then **Pages**, **People**, **Whole Site** (`type: group`). Each file has an icon (Hugeicons names checked against `@hugeicons/core-free-icons` 4.4.0, the version Pages CMS ships; groups themselves take no icon). Validated with Pages CMS's own `validateConfigurationSource`: no errors or warnings.
+- `operations: false` on every file, so a data file can't be renamed or deleted from the editor.
+- Labels in plain words ("Photo description", "Keep in view", "Small line above the headline"); help text uses Markdown, so the Photo Framer is a clickable link.
+- `maxlength` on card text so an editor can't overflow a card; limits are set above every current value.
+- Banner data moved from `site.yml` to `home.yml` (`hero`), so it's edited under **Homepage** where people look for it.
+- `phone_link` removed. `_includes/tel.html` builds every tel: link from the number as written (handles "ext."), replacing three separate copies of that logic.
+- **Update Site Now** action runs `pages.yml`; the workflow takes an optional `payload` input (required by Pages CMS actions, optional so GitHub's own Run workflow still works). The payload isn't used.
+- Fixed: the news **Photo description** was required, which blocked saving any card without a photo.
+- `tools/check_pages_config.py` now walks groups, and checks required fields, maxlengths, and patterns on empty values.
+
+**Why:** Editors are volunteers using this a few times a month. Each change removes a way to get stuck or to break the site without noticing.
+
