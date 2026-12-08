@@ -1,5 +1,13 @@
 # Pages CMS configuration (app.pagescms.org)
 # Docs: https://pagescms.org/docs/configuration/
+# Editor's guide for the people using this: see EDITING.md ("Editor guide").
+#
+# Conventions in this file (keep them when adding fields):
+#   - Labels are plain words an editor would use ("Photo description"), not web terms ("Alt text").
+#   - Optional fields with a pattern must also accept empty: ^(...)?$  (DECISIONS D-20).
+#   - Every key in a data file needs a field here, or a save can drop it.
+#   - Sidebar groups take no icon (Pages CMS ignores it); the files inside them do.
+#   - operations: false on every file, so nobody can rename or delete a whole data file by accident.
 
 media:
   input: photos
@@ -7,116 +15,154 @@ media:
   rename: safe
   extensions: [jpg, jpeg, png, webp]
 
+# Button in the sidebar: rebuilds the site now, which also pulls in Google Calendar changes.
+# Runs .github/workflows/pages.yml (it accepts the "payload" input Pages CMS sends).
+actions:
+  - name: rebuild
+    label: Update Site Now
+    icon: Refresh
+    workflow: pages.yml
+    confirm:
+      title: Update the site now?
+      message: "Rebuilds itsmyunion.org and pulls in the latest events from Google Calendar. It takes about two minutes. Saving already does this, so you only need it for calendar changes."
+      button: Update Now
+
 components:
   photo_upload:
-    label: Upload photo
+    label: Upload a photo
     type: image
-    description: "Upload a file or choose an existing image. Overrides the URL field below if both are set. Resize large photos at itsmyunion.org/photo-framer/ before uploading."
+    description: "From your computer or phone, or pick one uploaded before. Used instead of the web address below if both are filled in. Big phone photos: shrink them first with the [Photo Framer](https://itsmyunion.org/photo-framer/)."
   photo_address:
-    label: Image URL
+    label: …or paste a photo's web address
     type: string
-    description: "Direct URL to an image (e.g., from ofnhp.aft.org)."
+    description: "For a photo already online, e.g. on ofnhp.aft.org: right-click it, choose **Copy image address**, paste here."
     pattern:
       regex: "^(https?://.*)?$"
-      message: "Leave empty or enter a valid https:// URL."
+      message: "Leave empty, or paste a full address starting with https://"
   photo_position:
-    label: Focal point
+    label: Keep in view
     type: select
-    description: "Area to keep visible when cropped across screen sizes. Preview at itsmyunion.org/photo-framer/."
+    description: "Which part of the photo stays visible when the site trims it to fit. Not sure? Try it in the [Photo Framer](https://itsmyunion.org/photo-framer/)."
     options:
-      values: [Center, Top left, Top, Top right, Left, Right, Bottom left, Bottom, Bottom right]
+      placeholder: Center (suits most photos)
+      values:
+        - { value: Center, label: Center }
+        - { value: Top left, label: Top left }
+        - { value: Top, label: Top (faces near the top) }
+        - { value: Top right, label: Top right }
+        - { value: Left, label: Left }
+        - { value: Right, label: Right }
+        - { value: Bottom left, label: Bottom left }
+        - { value: Bottom, label: Bottom }
+        - { value: Bottom right, label: Bottom right }
   photo_focus:
-    label: Custom focal point (optional)
+    label: Exact position (optional)
     type: string
-    description: "Overrides Focal point. Enter X and Y percentages (e.g., '70% 60%') from the Photo Framer."
+    description: "Two percentages, across then down, e.g. `70% 30%`. The [Photo Framer](https://itsmyunion.org/photo-framer/) gives you this: click the spot, copy, paste. Used instead of **Keep in view**."
+    pattern:
+      regex: "^(\\d{1,3}% \\d{1,3}%)?$"
+      message: "Two percentages with a space between, e.g. 70% 30%"
 
   link:
     label: Link
     type: string
     required: true
+    description: "A page on this site starts with `/` (e.g. `/contracts/`). Anywhere else starts with `https://`."
     pattern:
-      regex: "^(https?://|/|mailto:|tel:)"
-      message: "Must start with https://, /, mailto:, or tel:."
+      regex: "^(https?://|/|mailto:|tel:|#)"
+      message: "Start with https:// or / (or mailto: / tel:)"
+
+  title_case:
+    type: string
+    description: "Title Case: capitalize every word except a, an, the, and, or, for, to, of, in, on, at, by (unless first or last)."
 
   person:
     type: object
     fields:
       - name: open
-        label: Open seat
+        label: This seat is open
         type: boolean
-        description: "Check if vacant (leave Name blank). Displays in the Open Seats section."
-      - name: name
-        label: Name
-        type: string
-      - name: email
-        label: Email
-        type: string
-        description: "e.g., jdoe@ofnhp.org"
-      - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
-      - { name: photo, component: photo_address, label: Headshot URL (optional) }
+        description: "Tick if nobody holds it, and leave Name blank. It moves to the **Open Seats** box."
+      - { name: name, label: Name, type: string }
+      - { name: email, label: Email, type: string, description: "e.g. jdoe@ofnhp.org" }
+      - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The [Photo Framer](https://itsmyunion.org/photo-framer/) crops one around the face for you. Used instead of the web address below if both are filled in." }
+      - { name: photo, component: photo_address, label: …or paste a headshot's web address }
       - { name: photo_position, component: photo_position }
 
 content:
+  # ------------------------------------------------------------------ Homepage
   - name: home
     label: Homepage
+    icon: Home01
     type: file
     path: _data/home.yml
     format: yaml
+    operations: false
     fields:
+      - name: hero
+        label: Banner (top of the homepage)
+        type: object
+        fields:
+          - { name: eyebrow, label: Small line above the headline, type: string, options: { maxlength: 40 } }
+          - { name: headline, label: Headline, type: string, required: true, options: { maxlength: 40 }, description: "A few words. Title Case." }
+          - { name: text, label: Sentence under the headline, type: text, options: { maxlength: 200 } }
+          - { name: photo_upload, component: photo_upload, description: "Wide, landscape photos (about 2000 pixels across) work best. Shrink and frame them in the [Photo Framer](https://itsmyunion.org/photo-framer/). Used instead of the web address below if both are filled in." }
+          - { name: photo, component: photo_address }
+          - { name: photo_position, component: photo_position }
+          - { name: photo_focus, component: photo_focus }
+
       - name: campaigns
-        label: Active campaigns
-        description: "Displays up to 3 cards cleanly (max 6)."
+        label: Campaign cards
+        description: "Three fit the row best (six at most). Drag to reorder."
         type: object
         list:
           max: 6
-          collapsible: { collapsed: true, summary: "{title} ({label})" }
+          collapsible: { collapsed: true, summary: "{title} · {label}" }
         fields:
-          - { name: title, label: Title, type: string, required: true, description: "Use Title Case." }
+          - { name: title, component: title_case, label: Title, required: true, options: { maxlength: 40 } }
           - name: label
-            label: Badge
+            label: Status badge
             type: string
             required: true
-            description: "Short status badge in Title Case (e.g., Bargaining, In Court, Vote Now)."
+            options: { maxlength: 20 }
+            description: "One or two words, Title Case: Bargaining, In Court, Vote Now, TA Reached."
           - name: urgent
             label: Urgent
             type: boolean
-            description: "Highlights the card in dark styling for immediate member action (votes, deadlines)."
-          - { name: text, label: Summary, type: text, required: true }
+            default: false
+            description: "Makes the card stand out. Only for something members must act on now (a vote, a deadline), and one card at a time."
+          - { name: text, label: Summary, type: text, required: true, options: { maxlength: 160 }, description: "One sentence." }
           - name: action
-            label: Link text
+            label: Button wording
             type: string
-            description: "Action-oriented label in Title Case (e.g., Follow Bargaining)."
+            options: { maxlength: 30 }
+            description: "What they'll get, in Title Case: Follow Bargaining, See the TA and How to Vote."
           - { name: url, component: link }
 
       - name: news
         label: News cards
-        description: "Ordered newest first; displays 3 cards (first card is featured)."
+        description: "Newest at the top. The homepage shows these three, and the first one is shown larger."
         type: object
         list:
           max: 3
-          collapsible: { collapsed: true, summary: "{title}" }
+          collapsible: { collapsed: true, summary: "{index}. {title}" }
         fields:
-          - { name: title, label: Headline, type: string, required: true, description: "Use Title Case." }
-          - { name: tag, label: Category tag, type: string, description: "Employer or topic (e.g., Kaiser Permanente, Politics)." }
-          - name: summary
-            label: Summary
-            type: text
-            required: true
-            description: "2–3 complete sentences."
-          - { name: url, component: link }
+          - { name: title, component: title_case, label: Headline, required: true, options: { maxlength: 90 } }
+          - { name: tag, label: Employer or topic, type: string, options: { maxlength: 30 }, description: "e.g. Kaiser Permanente, PeaceHealth Southwest, Politics." }
+          - { name: summary, label: Summary, type: text, required: true, options: { maxlength: 300 }, description: "Two or three sentences." }
+          - { name: url, component: link, label: Link to the full story }
           - { name: photo_upload, component: photo_upload }
           - { name: photo, component: photo_address }
           - { name: photo_position, component: photo_position }
           - { name: photo_focus, component: photo_focus }
           - name: alt
-            label: Alt text
+            label: Photo description
             type: string
-            required: true
-            description: "Describe the image content for screen readers."
+            description: "What the photo shows, for members who can't see it: *Nurses rallying outside the courthouse.* Not the file name. Leave empty only if there's no photo (the card then shows a red OFNHP panel)."
 
       - name: tasks
-        label: Primary task buttons
-        description: "Top-level member actions on the homepage."
+        label: Four main buttons
+        description: "The big buttons under the banner. Keep these four."
         type: object
         list:
           max: 4
@@ -125,10 +171,15 @@ content:
           - name: icon
             label: Icon
             type: select
-            options: { values: [contract, staffing, steward, grievance] }
-          - { name: title, label: Title, type: string, required: true, description: "Use Title Case." }
-          - { name: text, label: Description, type: text }
-          - { name: go, label: Link text, type: string, description: "Use Title Case." }
+            options:
+              values:
+                - { value: contract, label: Contract (document) }
+                - { value: staffing, label: Staffing (clipboard) }
+                - { value: steward, label: Steward (person) }
+                - { value: grievance, label: Grievance (flag) }
+          - { name: title, component: title_case, label: Title, required: true, options: { maxlength: 30 } }
+          - { name: text, label: Sentence, type: text, options: { maxlength: 120 } }
+          - { name: go, label: Button wording, type: string, options: { maxlength: 30 }, description: "Title Case." }
           - { name: url, component: link }
 
       - name: involved
@@ -137,390 +188,421 @@ content:
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
-          - { name: title, label: Title, type: string, required: true, description: "Use Title Case." }
-          - { name: text, label: Description, type: text }
+          - { name: title, component: title_case, label: Title, required: true }
+          - { name: text, label: Sentence, type: text }
           - { name: url, component: link }
 
       - name: resources
-        label: Member resources
+        label: Member resources links
         type: object
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
-          - { name: title, label: Title, type: string, required: true, description: "Use Title Case." }
+          - { name: title, component: title_case, label: Link wording, required: true }
           - { name: url, component: link }
 
-  - name: staffing
-    label: Staffing forms
-    type: file
-    path: _data/staffing.yml
-    format: yaml
-    fields:
-      - name: groups
-        label: Employer groups
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{name}" }
+  # ------------------------------------------------------------------ Pages
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: contact
+        label: Contact Us
+        icon: ContactBook
+        type: file
+        path: _data/contact.yml
+        format: yaml
+        operations: false
         fields:
-          - { name: name, label: Group name, type: string, required: true }
+          - { name: intro, label: Intro (under the page title), type: text, options: { maxlength: 250 }, description: "One or two sentences. Phone, email, fax and social links are in **Site Settings & Contact Info**." }
           - name: routes
-            label: Workplaces
+            label: Who to Contact boxes
+            description: "Shown side by side, in this order."
             type: object
             list:
-              collapsible: { collapsed: true, summary: "{who} → {form}" }
+              collapsible: { collapsed: true, summary: "{title}" }
             fields:
-              - { name: who, label: Bargaining unit / workplace, type: string, required: true }
-              - { name: note, label: Note, type: string }
-              - name: form
-                label: Form type
-                type: select
-                options: { values: ["OHA form", "ADO form", "ONA form"] }
-                description: "OHA form displays with a highlighted badge."
-              - { name: url, component: link }
-
-  - name: contracts
-    label: Contracts
-    type: file
-    path: _data/contracts.yml
-    format: yaml
-    fields:
-      - name: employers
-        label: Employers
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{name}" }
-        fields:
-          - { name: name, label: Employer, type: string, required: true }
-          - { name: units, label: Bargaining units (optional), type: string, description: "e.g., RN · PRO · TECH" }
-          - { name: note, label: Note (optional), type: string }
-          - { name: url, component: link, description: "Link to the contract page on ofnhp.aft.org or direct PDF." }
-
-  - name: leadership
-    label: Leadership
-    type: file
-    path: _data/leadership.yml
-    format: yaml
-    fields:
-      - name: bylaws_url
-        label: Constitution & Bylaws URL
-        type: string
-
-      - name: executive
-        label: Executive officers
-        type: object
-        list:
-          max: 4
-          collapsible: { collapsed: true, summary: "{role}: {name}" }
-        fields:
-          - name: role
-            label: Office
-            type: select
-            options: { values: [President, Vice President, Treasurer, Secretary] }
-          - { name: name, label: Name, type: string, required: true }
-          - { name: email, label: Email, type: string }
-          - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
-          - { name: photo, component: photo_address, label: Headshot URL (optional) }
-          - { name: photo_position, component: photo_position }
-
-      - name: employers
-        label: Bargaining unit leaders
-        description: "Organized by employer, worksite, and bargaining unit."
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{name}" }
-        fields:
-          - { name: name, label: Employer, type: string, required: true }
-          - name: sites
-            label: Worksites
-            description: "Leave blank if the employer has a single leadership group."
+              - { name: title, component: title_case, label: Heading, required: true, options: { maxlength: 40 } }
+              - { name: text, label: Sentence, type: text, options: { maxlength: 200 } }
+              - name: links
+                label: Links
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields:
+                  - { name: title, component: title_case, label: Link wording, required: true }
+                  - { name: url, component: link }
+          - { name: offices_title, label: Offices heading, type: string }
+          - { name: offices_note, label: Note for all offices (optional), type: text, description: "Shown above the offices, e.g. a holiday closure." }
+          - name: offices
+            label: Offices
+            description: "Shown on this page and at the bottom of every page, in this order."
             type: object
             list:
               collapsible: { collapsed: true, summary: "{name}" }
             fields:
-              - { name: name, label: Worksite, type: string }
-              - name: units
-                label: Bargaining units
+              - { name: name, label: Office name, type: string, required: true }
+              - { name: street, label: Street address, type: string }
+              - { name: city, label: "City, state and ZIP", type: string }
+              - { name: hours, label: Hours, type: string, options: { maxlength: 40 }, description: "Short: it also shows at the bottom of every page. e.g. By appointment, Mon–Fri 9–5." }
+              - { name: note, label: Scheduling note (optional), type: text, description: "Contact page only: how to book a visit, parking, which entrance." }
+
+      - name: benefits
+        label: Member Benefits
+        icon: Gift
+        type: file
+        path: _data/benefits.yml
+        format: yaml
+        operations: false
+        fields:
+          - name: groups
+            label: Benefit groups
+            description: "One section per audience (e.g. all members, Kaiser members)."
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, component: title_case, label: Group heading, required: true }
+              - name: benefits
+                label: Benefits
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields:
+                  - { name: title, component: title_case, label: Benefit name, required: true, options: { maxlength: 50 } }
+                  - { name: for, label: Who it's for, type: string, description: "e.g. All members, Kaiser Pro unit." }
+                  - { name: summary, label: Summary, type: text, required: true, options: { maxlength: 260 }, description: "One or two sentences." }
+                  - { name: highlight, label: Highlight (optional), type: string, options: { maxlength: 60 }, description: "A number that sells it, e.g. $1,200 a year." }
+                  - name: links
+                    label: Buttons
+                    description: "The first button is red; the rest are outlined."
+                    type: object
+                    list:
+                      collapsible: { collapsed: true, summary: "{title}" }
+                    fields:
+                      - { name: title, component: title_case, label: Button wording, required: true, options: { maxlength: 40 } }
+                      - { name: url, component: link }
+                  - name: details
+                    label: Full article link (optional)
+                    type: string
+                    pattern:
+                      regex: "^(https?://.*)?$"
+                      message: "Leave empty, or paste a full address starting with https://"
+          - name: join
+            label: Not a Member Yet panel
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: rights_url, label: Know Your Rights link, component: link }
+              - { name: form_url, label: Membership form link, component: link }
+
+      - name: orientation
+        label: New Employee Orientation
+        icon: UserAdd01
+        type: file
+        path: _data/orientation.yml
+        format: yaml
+        operations: false
+        fields:
+          - name: video_id
+            label: YouTube video code
+            type: string
+            required: true
+            description: "Only the code after `v=` in the YouTube address. For `youtube.com/watch?v=bIFZa2TKC-8` that's `bIFZa2TKC-8`."
+            pattern:
+              regex: "^[A-Za-z0-9_-]{6,20}$"
+              message: "Just the code after v=, not the whole address"
+          - { name: video_title, label: Video title, type: string, required: true }
+          - name: steps
+            label: First steps
+            description: "Shown as a numbered list. About six works best."
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{index}. {title}" }
+            fields:
+              - { name: title, component: title_case, label: Step, required: true, options: { maxlength: 50 } }
+              - { name: text, label: Sentence, type: text }
+              - name: url
+                label: Link (optional)
+                type: string
+                description: "A page on this site (`/contracts/`), a web address (`https://…`), `#video` for the video above, or a phone number (`tel:+15036579974`)."
+                pattern:
+                  regex: "^((https?://|/|mailto:|tel:|#).*)?$"
+                  message: "Leave empty, or start with https://, /, #, mailto: or tel:"
+              - { name: go, label: Button wording, type: string, description: "Title Case." }
+          - name: documents
+            label: Documents
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, component: title_case, label: Document name, required: true }
+              - { name: text, label: Short description (optional), type: string }
+              - { name: audience, label: Who it's for (optional), type: string, description: "e.g. Kaiser employees." }
+              - { name: url, component: link }
+
+      - name: staffing
+        label: Staffing Forms
+        icon: Hospital01
+        type: file
+        path: _data/staffing.yml
+        format: yaml
+        operations: false
+        fields:
+          - name: groups
+            label: Employers
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Employer, type: string, required: true }
+              - name: routes
+                label: Workplaces
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{who} → {form}" }
+                fields:
+                  - { name: who, label: Unit or workplace, type: string, required: true }
+                  - { name: note, label: Note (optional), type: string }
+                  - name: form
+                    label: Which form
+                    type: select
+                    options: { values: ["OHA form", "ADO form", "ONA form"] }
+                    description: "OHA forms get a highlighted badge."
+                  - { name: url, component: link }
+
+      - name: contracts
+        label: Contracts
+        icon: File01
+        type: file
+        path: _data/contracts.yml
+        format: yaml
+        operations: false
+        fields:
+          - name: employers
+            label: Employers
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Employer, type: string, required: true }
+              - { name: units, label: Units (optional), type: string, description: "e.g. RN · PRO · TECH" }
+              - { name: note, label: Note (optional), type: string }
+              - { name: url, component: link, description: "The contract's page on ofnhp.aft.org, or the PDF itself." }
+
+  # ------------------------------------------------------------------ People
+  - name: people
+    label: People
+    type: group
+    items:
+      - name: leadership
+        label: Leadership
+        icon: UserStar01
+        type: file
+        path: _data/leadership.yml
+        format: yaml
+        operations: false
+        fields:
+          - name: bylaws_url
+            label: Constitution & Bylaws link
+            type: string
+            pattern:
+              regex: "^(https?://.*)?$"
+              message: "Leave empty, or paste a full address starting with https://"
+
+          - name: executive
+            label: Executive officers
+            type: object
+            list:
+              max: 4
+              collapsible: { collapsed: true, summary: "{role}: {name}" }
+            fields:
+              - name: role
+                label: Office
+                type: select
+                options: { values: [President, Vice President, Treasurer, Secretary] }
+              - { name: name, label: Name, type: string, required: true }
+              - { name: email, label: Email, type: string }
+              - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The [Photo Framer](https://itsmyunion.org/photo-framer/) crops one around the face for you. Used instead of the web address below if both are filled in." }
+              - { name: photo, component: photo_address, label: …or paste a headshot's web address }
+              - { name: photo_position, component: photo_position }
+
+          - name: employers
+            label: Unit chairs and vice chairs
+            description: "By employer, then worksite, then bargaining unit."
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Employer, type: string, required: true }
+              - name: sites
+                label: Worksites
+                description: "Leave the worksite name blank if the employer has one leadership group."
                 type: object
                 list:
                   collapsible: { collapsed: true, summary: "{name}" }
                 fields:
-                  - { name: name, label: Bargaining unit, type: string, required: true, description: "e.g., Registered Nurses, Technical Employees" }
-                  - { name: chair, label: Chair, component: person }
-                  - name: vice_chairs
-                    label: Vice chairs
-                    description: "Displayed after the chair in listed order."
+                  - { name: name, label: Worksite, type: string }
+                  - name: units
+                    label: Bargaining units
                     type: object
                     list:
                       collapsible: { collapsed: true, summary: "{name}" }
                     fields:
-                      - name: open
-                        label: Open seat
-                        type: boolean
-                        description: "Check if vacant (leave Name blank). Displays in the Open Seats section."
-                      - { name: name, label: Name, type: string }
-                      - { name: email, label: Email, type: string, description: "e.g., jdoe@ofnhp.org" }
-                      - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
-                      - { name: photo, component: photo_address, label: Headshot URL (optional) }
-                      - { name: photo_position, component: photo_position }
+                      - { name: name, label: Bargaining unit, type: string, required: true, description: "e.g. Registered Nurses, Technical Employees." }
+                      - { name: chair, label: Chair, component: person }
+                      - name: vice_chairs
+                        label: Vice chairs
+                        description: "Shown after the chair, in this order."
+                        type: object
+                        list:
+                          collapsible: { collapsed: true, summary: "{name}" }
+                        fields:
+                          - name: open
+                            label: This seat is open
+                            type: boolean
+                            description: "Tick if nobody holds it, and leave Name blank. It moves to the **Open Seats** box."
+                          - { name: name, label: Name, type: string }
+                          - { name: email, label: Email, type: string, description: "e.g. jdoe@ofnhp.org" }
+                          - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The [Photo Framer](https://itsmyunion.org/photo-framer/) crops one around the face for you. Used instead of the web address below if both are filled in." }
+                          - { name: photo, component: photo_address, label: …or paste a headshot's web address }
+                          - { name: photo_position, component: photo_position }
 
-  - name: contract_specialists
-    label: Contract specialists
-    type: file
-    path: _data/contract_specialists.yml
-    format: yaml
-    fields:
-      - name: specialists
-        label: Contract specialists
-        description: "The top directory index is generated automatically from the units entered below."
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{name}" }
+      - name: contract_specialists
+        label: Contract Specialists
+        icon: Agreement02
+        type: file
+        path: _data/contract_specialists.yml
+        format: yaml
+        operations: false
         fields:
-          - { name: name, label: Name, type: string, required: true }
-          - { name: phone, label: Cell phone, type: string, description: "e.g., 503-555-0123" }
-          - name: covers
-            label: Bargaining units covered
-            description: "Assign each unit's shared mailbox here so contact routing follows the unit."
-            type: object
-            list:
-              collapsible: { collapsed: true, summary: "{unit}" }
-            fields:
-              - { name: unit, label: Bargaining unit, type: string, required: true, description: "Use Title Case (e.g., Technical Employees)." }
-              - { name: focus, label: Focus (optional), type: string, description: "e.g., Inpatient RNs (when multiple specialists share a unit)." }
-              - { name: email, label: Unit email, type: string, description: "e.g., cstech@ofnhp.org" }
-          - { name: bio, label: Short bio, type: text, description: "2–3 concise sentences." }
-          - { name: bio_url, label: Full bio URL (optional), type: string }
-          - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
-          - { name: photo, component: photo_address, label: Headshot URL (optional) }
-          - { name: photo_position, component: photo_position }
-          - { name: photo_focus, component: photo_focus }
-
-  - name: staff
-    label: Union staff
-    type: file
-    path: _data/staff.yml
-    format: yaml
-    fields:
-      - name: groups
-        label: Staff groups
-        description: "Displayed in listed order. Contract specialists are managed separately."
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{title}" }
-        fields:
-          - { name: title, label: Group name, type: string, required: true, description: "Use Title Case (e.g., Internal Organizers)." }
-          - { name: role, label: Default job title (optional), type: string, description: "Applied to staff members in this group who do not have an individual title." }
-          - { name: intro, label: Group description (optional), type: text, description: "One-sentence overview." }
-          - name: people
-            label: Staff members
+          - name: specialists
+            label: Contract specialists
+            description: "The **Find Your Contract Specialist** list at the top of the page is built from the units below, so enter each unit once."
             type: object
             list:
               collapsible: { collapsed: true, summary: "{name}" }
             fields:
               - { name: name, label: Name, type: string, required: true }
-              - { name: title, label: Job title (optional), type: string, description: "Overrides the group default title." }
-              - { name: covers, label: Worksites or units covered (optional), type: string, description: "e.g., Kaiser Westside, PeaceHealth Southwest" }
-              - { name: phone, label: Phone, type: string, description: "e.g., 503-555-0123 or (503) 657-9974 ext. 8621" }
-              - name: phone_label
-                label: Phone type
-                type: select
-                default: Cell
-                options: { values: [Cell, Office, Phone] }
-              - { name: email, label: Email, type: string, description: "e.g., name@ofnhp.org" }
-              - { name: photo_upload, component: photo_upload, label: Upload headshot (optional), description: "Square images work best; crop at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
-              - { name: photo, component: photo_address, label: Headshot URL (optional) }
+              - { name: phone, label: Cell phone, type: string, description: "As it should appear, e.g. 503-555-0123. The Call button dials it." }
+              - name: covers
+                label: Units covered
+                description: "Each unit keeps its own email (e.g. cstech@ofnhp.org). When a specialist changes, move the unit to the new person and the email goes with it."
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{unit}" }
+                fields:
+                  - { name: unit, component: title_case, label: Bargaining unit, required: true }
+                  - { name: focus, label: Focus (optional), type: string, description: "When two specialists share a unit, e.g. Inpatient RNs." }
+                  - { name: email, label: Unit email, type: string, description: "e.g. cstech@ofnhp.org" }
+              - { name: bio, label: Short bio, type: text, options: { maxlength: 400 }, description: "Two or three sentences." }
+              - name: bio_url
+                label: Longer bio link (optional)
+                type: string
+                pattern:
+                  regex: "^(https?://.*)?$"
+                  message: "Leave empty, or paste a full address starting with https://"
+              - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The [Photo Framer](https://itsmyunion.org/photo-framer/) crops one around the face for you. Used instead of the web address below if both are filled in." }
+              - { name: photo, component: photo_address, label: …or paste a headshot's web address }
               - { name: photo_position, component: photo_position }
               - { name: photo_focus, component: photo_focus }
 
-  - name: orientation
-    label: New employee orientation
-    type: file
-    path: _data/orientation.yml
-    format: yaml
-    fields:
-      - name: video_id
-        label: YouTube video ID
-        type: string
-        required: true
-        description: "The ID after v= in the YouTube URL (e.g., bIFZa2TKC-8)."
-        pattern:
-          regex: "^[A-Za-z0-9_-]{6,20}$"
-          message: "Enter only the YouTube video ID, not the full URL."
-      - { name: video_title, label: Video title, type: string, required: true }
-      - name: steps
-        label: Onboarding steps
-        description: "Displayed as a numbered list (recommended: ~6 steps)."
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{title}" }
+      - name: staff
+        label: Union Staff
+        icon: UserMultiple
+        type: file
+        path: _data/staff.yml
+        format: yaml
+        operations: false
         fields:
-          - { name: title, label: Step title, type: string, required: true, description: "Use Title Case." }
-          - { name: text, label: Description, type: text }
-          - name: url
-            label: Link
-            type: string
-            description: "Internal path (/contracts/), https:// URL, #video, or tel:+1..."
-            pattern:
-              regex: "^((https?://|/|mailto:|tel:|#).*)?$"
-              message: "Leave empty or start with https://, /, #, mailto:, or tel:."
-          - { name: go, label: Link text, type: string, description: "Use Title Case." }
-      - name: documents
-        label: Documents
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{title}" }
-        fields:
-          - { name: title, label: Title, type: string, required: true, description: "Use Title Case." }
-          - { name: text, label: Description (optional), type: string }
-          - { name: audience, label: Audience (optional), type: string, description: "e.g., Kaiser employees" }
-          - { name: url, component: link }
-
-  - name: benefits
-    label: Member benefits
-    type: file
-    path: _data/benefits.yml
-    format: yaml
-    fields:
-      - name: groups
-        label: Benefit groups
-        description: "One section per member audience."
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{name}" }
-        fields:
-          - { name: name, label: Group heading, type: string, required: true, description: "Use Title Case." }
-          - name: benefits
-            label: Benefits
+          - name: groups
+            label: Staff groups
+            description: "Shown in this order. Contract specialists have their own section."
             type: object
             list:
               collapsible: { collapsed: true, summary: "{title}" }
             fields:
-              - { name: title, label: Benefit title, type: string, required: true, description: "Use Title Case." }
-              - { name: for, label: Eligibility tag, type: string, description: "e.g., All members, Kaiser Pro unit" }
-              - { name: summary, label: Summary, type: text, required: true, description: "1–2 concise sentences." }
-              - { name: highlight, label: Key highlight (optional), type: string, description: "e.g., $1,200 a year" }
-              - name: links
-                label: Buttons
-                description: "The first button renders in primary red styling."
+              - { name: title, component: title_case, label: Group name, required: true }
+              - { name: role, label: Job title for everyone in this group (optional), type: string, description: "Shown for anyone below with no job title of their own, e.g. Internal Organizer." }
+              - { name: intro, label: One-sentence description (optional), type: text }
+              - name: people
+                label: People
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{name}" }
+                fields:
+                  - { name: name, label: Name, type: string, required: true }
+                  - { name: title, label: Job title (optional), type: string, description: "Only if different from the group's." }
+                  - { name: covers, label: Worksites or units covered (optional), type: string, description: "e.g. Kaiser Westside, PeaceHealth Southwest. How members find their organizer." }
+                  - { name: phone, label: Phone, type: string, description: "As it should appear, e.g. 503-555-0123 or (503) 657-9974 ext. 8621. Tapping it dials." }
+                  - name: phone_label
+                    label: Phone type
+                    type: select
+                    default: Cell
+                    options: { values: [Cell, Office, Phone] }
+                  - { name: email, label: Email, type: string, description: "e.g. name@ofnhp.org" }
+                  - { name: photo_upload, component: photo_upload, label: Upload a headshot (optional), description: "Square photos work best. The [Photo Framer](https://itsmyunion.org/photo-framer/) crops one around the face for you. Used instead of the web address below if both are filled in." }
+                  - { name: photo, component: photo_address, label: …or paste a headshot's web address }
+                  - { name: photo_position, component: photo_position }
+                  - { name: photo_focus, component: photo_focus }
+
+  # ------------------------------------------------------------------ Whole site
+  - name: sitewide
+    label: Whole Site
+    type: group
+    items:
+      - name: nav
+        label: Menus
+        icon: Menu01
+        type: file
+        path: _data/nav.yml
+        format: yaml
+        operations: false
+        fields:
+          - name: menus
+            label: Top menus
+            description: "Shown left to right across the top. The **About** links at the bottom of every page follow the About menu."
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, component: title_case, label: Menu name, required: true }
+              - name: items
+                label: Links in this menu
                 type: object
                 list:
                   collapsible: { collapsed: true, summary: "{title}" }
                 fields:
-                  - { name: title, label: Button text, type: string, required: true, description: "Use Title Case." }
+                  - { name: title, component: title_case, label: Link wording, required: true }
                   - { name: url, component: link }
-              - name: details
-                label: Full article URL (optional)
-                type: string
-                pattern:
-                  regex: "^(https?://.*)?$"
-                  message: "Leave empty or enter a valid https:// URL."
-      - name: join
-        label: Non-member callout panel
-        type: object
-        fields:
-          - { name: title, label: Heading, type: string }
-          - { name: text, label: Body text, type: text }
-          - { name: rights_url, label: Know Your Rights link, component: link }
-          - { name: form_url, label: Membership form link, component: link }
+                  - { name: note, label: Small line under it (optional), type: string }
+                  - { name: lead, label: Make it the main link in this menu, type: boolean }
+                  - { name: divider, label: Line above this link, type: boolean }
 
-  - name: site
-    label: Site settings & contact info
-    type: file
-    path: _data/site.yml
-    format: yaml
-    fields:
-      - name: hero
-        label: Homepage banner
-        type: object
+      - name: site
+        label: Site Settings & Contact Info
+        icon: Settings02
+        type: file
+        path: _data/site.yml
+        format: yaml
+        operations: false
         fields:
-          - { name: eyebrow, label: Eyebrow text, type: string }
-          - { name: headline, label: Headline, type: string, required: true }
-          - { name: text, label: Subheadline, type: text }
-          - { name: photo_upload, component: photo_upload, description: "Landscape photos (1600–2000px wide) work best; resize at itsmyunion.org/photo-framer/. Overrides Image URL if set." }
-          - { name: photo, component: photo_address }
-          - { name: photo_position, component: photo_position }
-          - { name: photo_focus, component: photo_focus }
-      - { name: phone, label: Phone (display), type: string }
-      - { name: phone_link, label: Phone (tel link), type: string, description: "Digits with country code (e.g., +15036579974)." }
-      - { name: email, label: Email, type: string }
-      - { name: fax, label: Fax, type: string }
-      - name: social
-        label: Social links
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{name}" }
-        fields:
-          - { name: name, label: Platform, type: string, required: true }
-          - { name: url, component: link }
-      - { name: join_url, label: Become a Member URL, type: string }
-      - { name: name, label: Short name, type: string, readonly: true }
-      - { name: local, label: Local, type: string, readonly: true }
-      - { name: full_name, label: Full name, type: string, readonly: true }
-      - { name: members, label: Member count, type: string }
-      - { name: logo, label: Logo URL, type: string, readonly: true }
-      - { name: favicon, label: Favicon URL, type: string, readonly: true }
-
-  - name: contact
-    label: Contact Us page
-    type: file
-    path: _data/contact.yml
-    format: yaml
-    fields:
-      - { name: intro, label: Page intro, type: text, description: "1–2 sentences. Phone, email, fax, and social links are managed under Site settings & contact info; offices are below." }
-      - name: routes
-        label: Who to Contact cards
-        description: "Displayed in listed order."
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{title}" }
-        fields:
-          - { name: title, label: Heading, type: string, required: true, description: "Use Title Case." }
-          - { name: text, label: Description, type: text }
-          - name: links
-            label: Links
+          - { name: phone, label: Main phone, type: string, description: "As people should see it, e.g. (503) 657-9974. Every Call link on the site dials this number." }
+          - { name: email, label: Main email, type: string }
+          - { name: fax, label: Fax, type: string }
+          - name: social
+            label: Social media
             type: object
             list:
-              collapsible: { collapsed: true, summary: "{title}" }
+              collapsible: { collapsed: true, summary: "{name}" }
             fields:
-              - { name: title, label: Link text, type: string, required: true, description: "Use Title Case." }
+              - { name: name, label: Platform, type: string, required: true }
               - { name: url, component: link }
-      - { name: offices_title, label: Offices section heading, type: string }
-      - { name: offices_note, label: Note for all offices (optional), type: text, description: "Shown above the offices (e.g., holiday closures)." }
-      - name: offices
-        label: Offices
-        description: "Shown on this page and in the site footer, in this order."
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{name}" }
-        fields:
-          - { name: name, label: Office name, type: string, required: true }
-          - { name: street, label: Street address, type: string }
-          - { name: city, label: City / State / ZIP, type: string }
-          - { name: hours, label: Hours, type: string, description: "Short; also shown in the footer (e.g., By appointment, Mon–Fri 9–5)." }
-          - { name: note, label: Scheduling note (optional), type: text, description: "Contact page only (e.g., how to book a visit, parking, entrance)." }
-
-  - name: nav
-    label: Navigation
-    type: file
-    path: _data/nav.yml
-    format: yaml
-    fields:
-      - name: menus
-        label: Top-level menus
-        description: "Displayed left to right. The footer About column mirrors the About menu."
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{title}" }
-        fields:
-          - { name: title, label: Menu label, type: string, required: true, description: "Use Title Case." }
-          - name: items
-            label: Menu items
-            type: object
-            list:
-              collapsible: { collapsed: true, summary: "{title}" }
-            fields:
-              - { name: title, label: Label, type: string, required: true, description: "Use Title Case." }
-              - { name: url, component: link }
-              - { name: note, label: Subtext (optional), type: string }
-              - { name: lead, label: Highlight as primary item, type: boolean }
-              - { name: divider, label: Show divider above, type: boolean }
+          - { name: join_url, label: Become a Member link, component: link }
+          - { name: members, label: Number of members, type: string, description: "Used in sentences like *7,000 members*." }
+          - { name: name, label: Short name, type: string, readonly: true }
+          - { name: local, label: Local number, type: string, readonly: true }
+          - { name: full_name, label: Full name, type: string, readonly: true }
+          - { name: logo, label: Logo, type: string, readonly: true, description: "Changed only by Joshua." }
+          - { name: favicon, label: Browser tab icon, type: string, readonly: true, description: "Changed only by Joshua." }
