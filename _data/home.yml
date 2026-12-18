@@ -28,34 +28,28 @@ campaigns:
     action: See What's in the TA
     url: https://ofnhp.aft.org/news/whats-legacy-meridian-park-2026-tentative-agreement
 news:
-  - title: PeaceHealth Community Forum, December 15
+  - title: Patients and Caregivers Speak Out at PeaceHealth Forum
     tag: PeaceHealth Southwest
-    summary: Patients, caregivers and local leaders talk about staffing and care
-      at PeaceHealth Southwest, and we share the results of our patient survey.
-      Tuesday, December 15, 5:30–7 p.m., Vancouver Firefighters Hall. RSVP to
-      save your seat.
-    url: https://ofnhp.aft.org/news/peacehealth-community-forum-patients-and-caregivers-speak-out
-    photo: https://ofnhp.aft.org/sites/default/files/media/images/2026/675119475_1378656964285270_5322376573180650404_n.jpg
-    photo_focus: 54% 34%
-    alt: PeaceHealth Southwest caregivers holding a Compassion Includes Caregivers
-      sign
-  - title: Kaiser Nurses Step Back From Magnet Until the Contract Is Honored
-    tag: Kaiser Permanente
-    summary: RN, Pro and ONA members are pausing voluntary Magnet activities until
-      Kaiser fully implements the contract we won. It isn't a work stoppage, and
-      patient care continues.
-    url: https://ofnhp.aft.org/news/kaiser-nurses-refuse-magnet-until-contract-implemented
+    summary: At our December 15 forum, patients and caregivers called on PeaceHealth
+      to put care ahead of profits. In our survey of 1,500+ patients, 75% had little
+      or no trust in executives' priorities. Management was invited and didn't come.
+    url: https://ofnhp.aft.org/news/patients-and-caregivers-speak-out-peacehealth-community-forum
+    photo: https://ofnhp.aft.org/sites/default/files/styles/teaser_608px/public/media/images/2026/screen-shot-2026-12-17-at-2.41.37-pm.png?itok=bOSjwJXb
+    alt: Healthcare professionals presenting at the PeaceHealth community forum
+  - title: PeaceHealth Can't Seem to Keep Central Sterile Fully Operational
+    tag: PeaceHealth Southwest
+    summary: A backlog of 300+ instrument trays, poorly cleaned instruments and
+      canceled surgeries. We're demanding PeaceHealth find out whether patients or
+      staff were put at risk, and share what it finds.
+    url: https://ofnhp.aft.org/news/peacehealth-cant-seem-keep-central-sterile-fully-operational
     alt: ""
-  - title: Sacred Heart Techs Ratify Their New Contract
-    tag: PeaceHealth Sacred Heart
-    summary: Nearly 85% voted yes. The three-year deal brings raises of 4%, 4% and
-      3%, market adjustments for hard-to-fill roles, and higher differentials.
-      Raises start with the next paycheck.
-    url: https://ofnhp.aft.org/news/phsh-techs-ratify-union-contract
-    photo: https://ofnhp.aft.org/sites/default/files/styles/open_graph_image/public/media/images/2026/840133850_18597728746066636_3802888524304629735_n-1.jpg?h=d9386138&itok=NDEpyl9d
-    photo_position: Bottom
-    photo_focus: 47% 23%
-    alt: PHSH Techs holding a Union Strong sign signed by their coworkers
+  - title: Arbitration Win Returns Outpatient Rehab Stewards to Steward Council
+    tag: Kaiser Permanente
+    summary: Management barred outpatient rehab stewards from Steward Council over
+      patient-access metrics in 2024. An arbitrator sustained our grievance and
+      ordered their attendance restored.
+    url: https://ofnhp.aft.org/news/arbitration-victory-allows-outpatient-rehab-stewards-return-steward-council
+    alt: ""
 tasks:
   - icon: contract
     title: Find My Contract
